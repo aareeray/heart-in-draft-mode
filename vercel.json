@@ -1,11 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/googlee427177a47b8e2e6.html",
-      "destination": "/api/google-verify"
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/sign-up",
+      "destination": "/sign-up/index.html"
+    },
+    {
+      "source": "/letters/:slug",
+      "destination": "/letters/:slug/index.html"
     },
     {
       "source": "/_api/forms/subscribe",
