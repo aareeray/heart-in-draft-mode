@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+submissions.jsonl
+.vercel/
+.DS_Store
+Thumbs.db

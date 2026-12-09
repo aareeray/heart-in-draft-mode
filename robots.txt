@@ -1,0 +1,5 @@
+# robots.txt for Heart in Draft Mode — Ayaan
+User-agent: *
+Allow: /
+
+Sitemap: https://heartindraftmode.me/sitemap.xml

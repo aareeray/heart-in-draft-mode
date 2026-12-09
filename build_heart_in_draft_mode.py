@@ -1,0 +1,1574 @@
+"""
+Build Heart in Draft Mode — letters by Ayaan.
+
+Extracts all 23 blog posts and author/image assets from the official
+Heart in Draft Mode source repository:
+  C:\\Users\\letsm\\Downloads\\MY ALL SITES [ SELF-HOSTED]\\Blog Site\\justin3go.com\\docs
+
+Applies them to the cloned editorial Framer design (from ../the-draft),
+rebrands every page, builds all 23 letter pages + 23-row archive + About +
+Sign up + JSON index (posts.json), and removes Framer's hardcoded React
+hydration so all 23 posts render directly with lightweight vanilla JS.
+"""
+
+from __future__ import annotations
+
+import html as html_lib
+import json
+import re
+import shutil
+import ssl
+import unicodedata
+import urllib.request
+from datetime import datetime
+from pathlib import Path
+from typing import Dict, List, Tuple
+
+from bs4 import BeautifulSoup, Tag
+
+SOURCE_BLOG_DOCS = Path(
+    r"C:\Users\letsm\Downloads\MY ALL SITES [ SELF-HOSTED]\Blog Site\justin3go.com\docs"
+)
+SOURCE_POSTS_DIR = SOURCE_BLOG_DOCS / "en" / "posts"
+SOURCE_PUBLIC_DIR = SOURCE_BLOG_DOCS / "public"
+TEMPLATE_DIR = Path(r"c:\Users\letsm\Downloads\game\the-draft")
+OUTPUT_DIR = Path(__file__).resolve().parent
+
+SITE_NAME = "Heart in Draft Mode"
+SITE_URL = "https://heartindraftmode.me"
+AUTHOR_NAME = "Ayaan"
+AUTHOR_LOCATION = "Kolkata, India"
+AUTHOR_EMAIL = "letsmailtoAyaan@gmail.com"
+SOCIAL_INSTAGRAM = "https://www.instagram.com/ayaan.ji_"
+SOCIAL_X = "https://x.com/akaayaan"
+SOCIAL_GITHUB = "https://github.com/aslam-byte"
+
+COVER_IMAGES = [
+    "/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg?width=2400&height=1536",
+    "/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg?width=2400&height=3600",
+    "/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg?width=2400&height=1600",
+    "/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg?width=2400&height=1600",
+    "/images/gh1B2kEvKbfcOglTeyCVos5Ahc.jpg?width=2400&height=4276",
+    "/images/IbAZH9kuCGTtejFwdvuMoZNU.jpg?width=2400&height=1600",
+]
+
+EXTERNAL_MEDIA = {
+    "https://i.gifer.com/GAMC.gif": "images/gifer-gamc.gif",
+    "https://i.gifer.com/7GHO.gif": "images/gifer-7gho.gif",
+}
+
+
+def download_optional(url: str, rel_dest: str) -> None:
+    dest = OUTPUT_DIR / rel_dest
+    if dest.exists():
+        return
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        ctx = ssl.create_default_context()
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, context=ctx, timeout=15) as resp:
+            dest.write_bytes(resp.read())
+        print(f"  [DL] {rel_dest} <- {url}")
+    except Exception as exc:
+        print(f"  [WARN] Could not download {url}: {exc}")
+
+
+def slugify(text: str) -> str:
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+    text = text.lower()
+    text = re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+    return text or "letter"
+
+
+def parse_frontmatter(raw: str) -> Tuple[Dict[str, object], str]:
+    if not raw.startswith("---"):
+        return {}, raw
+    parts = raw.split("---", 2)
+    if len(parts) < 3:
+        return {}, raw
+    fm_text, body = parts[1], parts[2].lstrip("\r\n")
+    meta: Dict[str, object] = {}
+    current_key = None
+    for line in fm_text.splitlines():
+        if re.match(r"^\s*-\s+", line) and current_key:
+            val = re.sub(r"^\s*-\s+", "", line).strip().strip('"').strip("'")
+            meta.setdefault(current_key, [])
+            if isinstance(meta[current_key], list):
+                meta[current_key].append(val)
+            continue
+        m = re.match(r"^([A-Za-z0-9_]+):\s*(.*)$", line)
+        if m:
+            key, val = m.group(1), m.group(2).strip()
+            current_key = key
+            if val == "":
+                meta[key] = []
+            else:
+                meta[key] = val.strip('"').strip("'")
+    return meta, body
+
+
+def strip_html_tags(s: str) -> str:
+    txt = BeautifulSoup(s, "html.parser").get_text(" ", strip=True)
+    return " ".join(txt.split())
+
+
+def format_date_long(date_str: str) -> str:
+    try:
+        dt = datetime.strptime(date_str[:10], "%Y-%m-%d")
+        return dt.strftime("%B %d, %Y").replace(" 0", " ")
+    except Exception:
+        return date_str
+
+
+def format_date_short(date_str: str) -> str:
+    try:
+        dt = datetime.strptime(date_str[:10], "%Y-%m-%d")
+        return dt.strftime("%b %d, %Y").replace(" 0", " ")
+    except Exception:
+        return date_str
+
+
+def inline_md(text: str) -> str:
+    # Preserve inline HTML spans/links while converting markdown emphasis & links
+    # Links: [label](url)
+    text = re.sub(
+        r"\[([^\]]+)\]\(([^)]+)\)",
+        lambda m: f'<a href="{html_lib.escape(m.group(2))}" target="_blank" rel="noopener">{m.group(1)}</a>',
+        text,
+    )
+    # Bold **...**
+    text = re.sub(r"\*\*([^*]+?)\*\*", r"<strong>\1</strong>", text)
+    # Italic *...* (avoid matching inside HTML attributes/tags)
+    text = re.sub(r"(?<![<\w*])\*([^*\n]+?)\*(?![*\w])", r"<em>\1</em>", text)
+    # Inline code `...`
+    text = re.sub(r"`([^`]+?)`", r"<code>\1</code>", text)
+    return text
+
+
+def localize_media_urls(html_text: str) -> str:
+    for ext_url, local_rel in EXTERNAL_MEDIA.items():
+        if (OUTPUT_DIR / local_rel).exists():
+            html_text = html_text.replace(ext_url, "/" + local_rel)
+    return html_text
+
+
+def markdown_to_framer_html(body: str) -> str:
+    # Remove VitePress <link ...> and <style>...</style> blocks
+    body = re.sub(r"<link[^>]*>", "", body)
+    body = re.sub(r"<style[^>]*>.*?</style>", "", body, flags=re.S)
+    body = body.replace("<!-- DESC SEP -->", "")
+    # Remove outer <div class="libre-baskerville"> wrapper if present
+    body = re.sub(r'^\s*<div class="libre-baskerville">\s*', "", body, flags=re.M)
+    # Remove duplicate leading H1 heading (# ...) since letter template renders H1 in header
+    body = re.sub(r"^\s*#\s+[^\r\n]+\r?\n+", "", body, count=1, flags=re.M)
+
+    lines = body.replace("\r\n", "\n").split("\n")
+    out: List[str] = []
+    i = 0
+
+    def is_block_start(ln: str) -> bool:
+        s = ln.strip()
+        return (
+            not s
+            or s.startswith(("#", ">", "---", "***", "<div", "</div", "<p ", "<p>", "</p>", "<img", "<hr"))
+            or bool(re.match(r"^[-*+]\s+", s))
+            or bool(re.match(r"^\d+\.\s+", s))
+        )
+
+    while i < len(lines):
+        line = lines[i]
+        stripped = line.strip()
+
+        if not stripped:
+            i += 1
+            continue
+
+        # Raw HTML block (<p align="center">...</p>, <div ...>...</div>, etc.)
+        if stripped.startswith("<div") or stripped.startswith("<p ") or stripped.startswith("<p>"):
+            block_lines = [line]
+            if stripped.startswith("<div") and "</div>" not in stripped:
+                i += 1
+                while i < len(lines):
+                    block_lines.append(lines[i])
+                    if "</div>" in lines[i]:
+                        break
+                    i += 1
+            elif (stripped.startswith("<p ") or stripped.startswith("<p>")) and "</p>" not in stripped:
+                i += 1
+                while i < len(lines):
+                    block_lines.append(lines[i])
+                    if "</p>" in lines[i]:
+                        break
+                    i += 1
+            raw_block = "\n".join(block_lines)
+            # If it's <div class="libre-baskerville-italic">...</div>, convert inner paragraphs nicely
+            m_div = re.match(
+                r'^\s*<div class="([^"]*)">\s*(.*?)\s*</div>\s*$',
+                raw_block,
+                flags=re.S,
+            )
+            if m_div:
+                cls_name, inner = m_div.group(1), m_div.group(2).strip()
+                if inner:
+                    inner_paras = [p.strip() for p in re.split(r"\n\s*\n", inner) if p.strip()]
+                    rendered = "".join(
+                        f'<p class="framer-text framer-styles-preset-1qjgcj7" dir="auto">{inline_md(p)}</p>'
+                        for p in inner_paras
+                    )
+                    out.append(f'<div class="hidm-callout {cls_name}">{rendered}</div>')
+            else:
+                out.append(localize_media_urls(raw_block))
+            i += 1
+            continue
+
+        if stripped == "</div>":
+            i += 1
+            continue
+
+        # Horizontal rule
+        if re.match(r"^(?:---|\*\*\*|___)\s*$", stripped):
+            out.append('<hr class="hidm-hr">')
+            i += 1
+            continue
+
+        # Markdown image ![alt](src)
+        m_img = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$", stripped)
+        if m_img:
+            alt_t = html_lib.escape(m_img.group(1))
+            src_t = localize_media_urls(m_img.group(2).strip())
+            out.append(
+                f'<figure class="hidm-figure"><img src="{html_lib.escape(src_t)}" alt="{alt_t}"></figure>'
+            )
+            i += 1
+            continue
+
+        # Headings
+        m_h = re.match(r"^(#{1,4})\s+(.+)$", stripped)
+        if m_h:
+            lvl = len(m_h.group(1))
+            htxt = inline_md(m_h.group(2).strip())
+            if lvl <= 2:
+                out.append(f'<h2 class="framer-text framer-styles-preset-1odrtdw" dir="auto">{htxt}</h2>')
+            else:
+                out.append(f'<h3 class="framer-text framer-styles-preset-wwype0" dir="auto">{htxt}</h3>')
+            i += 1
+            continue
+
+        # Blockquote
+        if stripped.startswith(">"):
+            q_lines = []
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                q_lines.append(re.sub(r"^>\s?", "", lines[i].strip()))
+                i += 1
+            q_html = "<br>".join(inline_md(ql) for ql in q_lines if ql)
+            out.append(f'<blockquote class="hidm-quote" dir="auto"><p>{q_html}</p></blockquote>')
+            continue
+
+        # Unordered list
+        if re.match(r"^[-*+]\s+", stripped):
+            items = []
+            while i < len(lines) and re.match(r"^\s*[-*+]\s+", lines[i]):
+                item_txt = re.sub(r"^\s*[-*+]\s+", "", lines[i]).strip()
+                items.append(f"<li>{inline_md(item_txt)}</li>")
+                i += 1
+            out.append('<ul class="hidm-list" dir="auto">' + "".join(items) + "</ul>")
+            continue
+
+        # Ordered list
+        if re.match(r"^\d+\.\s+", stripped):
+            items = []
+            while i < len(lines) and re.match(r"^\s*\d+\.\s+", lines[i]):
+                item_txt = re.sub(r"^\s*\d+\.\s+", "", lines[i]).strip()
+                items.append(f"<li>{inline_md(item_txt)}</li>")
+                i += 1
+            out.append('<ol class="hidm-list" dir="auto">' + "".join(items) + "</ol>")
+            continue
+
+        # Paragraph
+        p_lines = [stripped]
+        i += 1
+        while i < len(lines) and not is_block_start(lines[i]):
+            p_lines.append(lines[i].strip())
+            i += 1
+        p_joined = "<br>".join(inline_md(pl) for pl in p_lines) if len(p_lines) > 1 and any(
+            len(pl) < 55 for pl in p_lines[:-1]
+        ) else " ".join(inline_md(pl) for pl in p_lines)
+        out.append(f'<p class="framer-text framer-styles-preset-1qjgcj7" dir="auto">{p_joined}</p>')
+
+    return "\n".join(out)
+
+
+def load_all_posts() -> List[Dict[str, object]]:
+    md_files = sorted(SOURCE_POSTS_DIR.rglob("*.md"))
+    posts: List[Dict[str, object]] = []
+    used_slugs: set[str] = set()
+
+    for idx, md_path in enumerate(md_files):
+        raw = md_path.read_text(encoding="utf-8", errors="replace")
+        meta, body = parse_frontmatter(raw)
+
+        title = str(meta.get("title") or md_path.stem).strip()
+        date_str = str(meta.get("date") or "2026-01-01").strip()[:10]
+        tags = meta.get("tags") if isinstance(meta.get("tags"), list) else []
+        category = str(tags[0]) if tags else "Essay"
+
+        # Clean slug derived from filename (or title)
+        base_slug = slugify(md_path.stem)
+        if base_slug == "bengali":
+            base_slug = "architecture-of-intimacy-bengali"
+        slug = base_slug
+        n = 2
+        while slug in used_slugs:
+            slug = f"{base_slug}-{n}"
+            n += 1
+        used_slugs.add(slug)
+
+        # Excerpt
+        excerpt_raw = ""
+        if "<!-- DESC SEP -->" in body:
+            after = body.split("<!-- DESC SEP -->", 1)[1]
+            # First paragraph or div after DESC SEP
+            m_div = re.search(r'<div class="libre-baskerville-italic">(.*?)</div>', after, re.S)
+            if m_div:
+                excerpt_raw = strip_html_tags(m_div.group(1))
+            else:
+                chunks = [c.strip() for c in re.split(r"\n\s*\n", after) if c.strip() and not c.strip().startswith("<p align")]
+                if chunks:
+                    excerpt_raw = strip_html_tags(chunks[0])
+        if not excerpt_raw:
+            excerpt_raw = str(meta.get("description") or "").strip()
+        if not excerpt_raw:
+            excerpt_raw = strip_html_tags(body[:400])
+        if len(excerpt_raw) > 220:
+            excerpt_raw = excerpt_raw[:217].rsplit(" ", 1)[0] + "…"
+
+        plain_words = len(strip_html_tags(body).split())
+        read_min = max(1, round(plain_words / 200))
+
+        # Prefer post's own image if present, otherwise cycle editorial covers
+        cover = COVER_IMAGES[idx % len(COVER_IMAGES)]
+        if "/images/men-in-love.jpg" in body:
+            cover = "/images/men-in-love.jpg"
+        elif "/images/agarsurusesuru.png" in body:
+            cover = "/images/agarsurusesuru.png"
+
+        posts.append(
+            {
+                "title": title,
+                "slug": slug,
+                "date": date_str,
+                "date_long": format_date_long(date_str),
+                "date_short": format_date_short(date_str),
+                "tags": tags,
+                "category": category,
+                "excerpt": excerpt_raw,
+                "description": str(meta.get("description") or excerpt_raw),
+                "read_min": read_min,
+                "word_count": plain_words,
+                "cover": cover,
+                "body_html": markdown_to_framer_html(body),
+                "source_file": str(md_path.relative_to(SOURCE_BLOG_DOCS)),
+            }
+        )
+
+    # Sort newest-first (matching posts-en.data.mts)
+    posts.sort(key=lambda p: str(p["date"]), reverse=True)
+    # Re-assign diverse covers cleanly to top 6 so the 3D stack has varied photography
+    for i, post in enumerate(posts):
+        if post["cover"].startswith("/images/yN6F") or post["cover"].startswith("/images/WmGi") or post["cover"].startswith("/images/eWyj") or post["cover"].startswith("/images/rpV1") or post["cover"].startswith("/images/gh1B") or post["cover"].startswith("/images/IbAZ"):
+            post["cover"] = COVER_IMAGES[i % 6]
+        post["number"] = f"{i + 1:02d}"
+    return posts
+
+
+def copy_base_assets() -> None:
+    print("[1/4] Copying fonts, images, and base assets...")
+    for folder in ["assets", "fonts", "images"]:
+        src = TEMPLATE_DIR / folder
+        dst = OUTPUT_DIR / folder
+        if src.exists():
+            shutil.copytree(src, dst, dirs_exist_ok=True)
+
+    # Copy Heart in Draft Mode public assets (avatar, background, post images)
+    if (SOURCE_PUBLIC_DIR / "ava.png").is_file():
+        shutil.copy2(SOURCE_PUBLIC_DIR / "ava.png", OUTPUT_DIR / "images" / "ava.png")
+    if (SOURCE_PUBLIC_DIR / "bg.jpg").is_file():
+        shutil.copy2(SOURCE_PUBLIC_DIR / "bg.jpg", OUTPUT_DIR / "images" / "bg.jpg")
+    pub_imgs = SOURCE_PUBLIC_DIR / "images"
+    if pub_imgs.is_dir():
+        for img in pub_imgs.iterdir():
+            if img.is_file():
+                shutil.copy2(img, OUTPUT_DIR / "images" / img.name)
+
+    for url, rel in EXTERNAL_MEDIA.items():
+        download_optional(url, rel)
+
+
+def fetch_local_google_fonts_css() -> str:
+    """Download Tiro Bangla, Noto Serif Bengali, and Libre Baskerville woff2 fonts locally."""
+    fonts_dir = OUTPUT_DIR / "fonts" / "google"
+    cached_css = fonts_dir / "fonts.css"
+    if cached_css.is_file():
+        return cached_css.read_text(encoding="utf-8")
+
+    gf_url = (
+        "https://fonts.googleapis.com/css2?"
+        "family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&"
+        "family=Noto+Serif+Bengali:wght@400;500;600;700&"
+        "family=Tiro+Bangla:ital@0;1&display=swap"
+    )
+    try:
+        ctx = ssl.create_default_context()
+        req = urllib.request.Request(
+            gf_url,
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) "
+                    "Chrome/131.0.0.0 Safari/537.36"
+                )
+            },
+        )
+        css_text = urllib.request.urlopen(req, context=ctx, timeout=20).read().decode("utf-8")
+        fonts_dir.mkdir(parents=True, exist_ok=True)
+        urls = sorted(set(re.findall(r"https://fonts\.gstatic\.com/[^\s)]+\.woff2", css_text)))
+        for idx, u in enumerate(urls):
+            fname = f"gf_{idx:02d}_{u.rsplit('/', 1)[-1]}"
+            dest = fonts_dir / fname
+            if not dest.exists():
+                f_req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+                dest.write_bytes(urllib.request.urlopen(f_req, context=ctx, timeout=20).read())
+            css_text = css_text.replace(u, f"/fonts/google/{fname}")
+        cached_css.write_text(css_text, encoding="utf-8")
+        print(f"  [FONTS] Cached {len(urls)} local Bengali/Serif woff2 fonts.")
+        return css_text
+    except Exception as exc:
+        print(f"  [WARN] Could not cache Google Fonts locally: {exc}")
+        return f"@import url('{gf_url}');"
+
+
+def write_runtime_assets() -> None:
+    fonts_css = fetch_local_google_fonts_css()
+    prose_css = fonts_css + """
+
+[data-framer-name="Screen reader label"] {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.framer-hbdjti p,
+.framer-hbdjti span {
+  font-size: 28px !important;
+  line-height: 1.05 !important;
+  white-space: normal !important;
+}
+.framer-kv00uy p,
+.framer-kv00uy span {
+  font-size: 24px !important;
+  line-height: 1.05 !important;
+  white-space: nowrap !important;
+}
+.framer-oa91am span {
+  font-size: clamp(32px, 5vw, 56px) !important;
+  line-height: 1.05 !important;
+}
+.framer-1rwigmh h1 {
+  line-height: 1.24 !important;
+}
+/* Apply Tiro Bangla + Noto Serif Bengali cleanly alongside Instrument Serif / Newsreader for all titles & headings */
+h1.framer-text,
+h2.framer-text,
+h3.framer-text,
+h4.framer-text,
+h1.framer-text span.framer-text,
+h2.framer-text span.framer-text,
+h3.framer-text span.framer-text,
+h4.framer-text span.framer-text,
+[data-framer-name="Pinned Item"] p,
+[data-framer-name="Pinned Item"] span,
+[data-framer-name="Pinned Card"] h2,
+[data-framer-name="Archive Row"] h3,
+[data-framer-name="Prev Next"] h3 {
+  font-family: var(--framer-font-family, "Instrument Serif"), "Tiro Bangla", "Noto Serif Bengali", Georgia, serif !important;
+}
+[data-framer-name="Archive Row"] h3 {
+  line-height: 1.32 !important;
+}
+[data-framer-name="Pinned Card"] h2 {
+  line-height: 1.22 !important;
+}
+[data-framer-name="Pinned Item"] p,
+[data-framer-name="Pinned Item"] span {
+  line-height: 1.4 !important;
+}
+[data-framer-name="Letter Book"] .hidm-book-title {
+  font-family: "Instrument Serif", "Tiro Bangla", "Noto Serif Bengali", Georgia, serif !important;
+  line-height: 1.3 !important;
+  padding: 2px 0;
+}
+.hidm-body, .framer-1ny3z03 {
+  font-family: "Newsreader", "Libre Baskerville", "Tiro Bangla", "Noto Serif Bengali", Georgia, serif;
+}
+.framer-1ny3z03 p, .framer-1ny3z03 blockquote, .framer-1ny3z03 li,
+[data-framer-name="Pinned Card"] p, [data-framer-name="Lede"] h3 {
+  font-family: "Newsreader", "Libre Baskerville", "Tiro Bangla", "Noto Serif Bengali", Georgia, serif !important;
+  line-height: 1.78;
+}
+.framer-1ny3z03 h2, .framer-1ny3z03 h3 {
+  font-family: "Instrument Serif", "Tiro Bangla", "Noto Serif Bengali", Georgia, serif !important;
+  line-height: 1.3 !important;
+  margin-top: 28px;
+}
+.hidm-callout {
+  margin: 20px 0;
+  padding: 18px 22px;
+  border-left: 2px solid var(--token-sOPqJHfMr, #e8501c);
+  background: rgba(22, 20, 18, 0.03);
+  border-radius: 0 6px 6px 0;
+}
+.hidm-callout.libre-baskerville-italic p {
+  font-style: italic;
+}
+.hidm-quote {
+  margin: 20px 0;
+  padding: 4px 0 4px 20px;
+  border-left: 2px solid var(--token-sOPqJHfMr, #e8501c);
+  color: var(--token-m29CqtcFk, #161412);
+  font-style: italic;
+}
+.hidm-quote p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.7;
+}
+.hidm-list {
+  margin: 12px 0 18px;
+  padding-left: 22px;
+}
+.hidm-list li {
+  margin: 6px 0;
+  font-size: 17px;
+  color: var(--token-m29CqtcFk, #161412);
+}
+.hidm-hr {
+  border: 0;
+  border-top: 1px solid rgba(22, 20, 18, 0.14);
+  margin: 28px 0;
+}
+.hidm-figure {
+  margin: 22px auto;
+  text-align: center;
+}
+.hidm-figure img, .framer-1ny3z03 img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.hidm-book-inner {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+a.framer-nbjh6z:hover .hidm-book-inner {
+  transform: translateY(0px) rotateX(-24deg) rotateZ(0deg) translateX(8px) !important;
+}
+.hidm-reveal {
+  transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hidm-subscribe-status {
+  margin-top: 8px;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  color: var(--token-sOPqJHfMr, #e8501c);
+}
+[data-framer-name="Letter Stack"] [data-framer-name="Stack"] {
+  max-height: 760px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  justify-content: flex-start !important;
+  padding: 28px 18px 36px !important;
+  box-sizing: border-box !important;
+  scroll-behavior: smooth;
+}
+[data-framer-name="Letter Stack"] [data-framer-name="Stack"]::-webkit-scrollbar {
+  width: 10px;
+}
+[data-framer-name="Letter Stack"] [data-framer-name="Stack"]::-webkit-scrollbar-track {
+  background: rgba(251, 247, 243, 0.1);
+  border-radius: 999px;
+}
+[data-framer-name="Letter Stack"] [data-framer-name="Stack"]::-webkit-scrollbar-thumb {
+  background: rgba(251, 247, 243, 0.45);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+[data-framer-name="Letter Stack"] [data-framer-name="Stack"]::-webkit-scrollbar-thumb:hover {
+  background: var(--token-sOPqJHfMr, #e8501c);
+  background-clip: content-box;
+}
+@media (max-width: 809.98px) {
+  [data-framer-name="Letter Stack"] [data-framer-name="Stack"] {
+    max-height: 560px !important;
+    padding: 20px 8px 28px !important;
+  }
+}
+"""
+    (OUTPUT_DIR / "assets" / "prose.css").write_text(prose_css.strip() + "\n", encoding="utf-8")
+
+    site_js = """(() => {
+  // 1. Reveal Framer appear-animated blocks smoothly (excluding sr-only labels)
+  const hiddenBlocks = Array.from(document.querySelectorAll('[style*="opacity:0"], [style*="opacity: 0"]'))
+    .filter((el) => el.getAttribute("data-framer-name") !== "Screen reader label");
+  const revealEl = (el) => {
+    if (el.dataset.hidmRevealed) return;
+    el.dataset.hidmRevealed = "1";
+    const isBook = el.closest('[data-framer-name="Letter Book"]');
+    if (isBook) {
+      el.classList.add("hidm-book-inner");
+      el.style.opacity = "1";
+      el.style.transform = "translateY(0px) rotateX(-24deg) rotateZ(0deg) translateX(0px)";
+    } else {
+      el.classList.add("hidm-reveal");
+      el.style.opacity = "1";
+      el.style.transform = "none";
+    }
+  };
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          revealEl(entry.target);
+          io.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.05, rootMargin: "40px 0px" });
+    hiddenBlocks.forEach((el) => {
+      if (el.closest('[data-framer-name="Stack"]')) {
+        revealEl(el);
+      } else {
+        io.observe(el);
+      }
+    });
+    // Fallback so elements near top or below viewport settle cleanly
+    setTimeout(() => hiddenBlocks.forEach(revealEl), 1200);
+  } else {
+    hiddenBlocks.forEach(revealEl);
+  }
+
+  // 2. Reading progress bar on letter pages
+  const bar = document.querySelector(".marginalia-progress-fill");
+  if (bar) {
+    const updateProgress = () => {
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(1, Math.max(0, scrollTop / maxScroll));
+      bar.style.transform = "scaleX(" + pct.toFixed(4) + ")";
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  // 3. Local newsletter subscribe form handler
+  document.querySelectorAll("form").forEach((form) => {
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const emailInput = form.querySelector('input[type="email"], input[name="email"]');
+      if (emailInput && !emailInput.value.trim()) {
+        emailInput.focus();
+        return;
+      }
+      const btn = form.querySelector('button[type="submit"], button');
+      const originalText = btn ? btn.textContent : "";
+      if (btn) btn.disabled = true;
+      try {
+        const fd = new FormData(form);
+        const resp = await fetch("/_api/forms/subscribe", { method: "POST", body: fd });
+        if (resp.ok) {
+          form.reset();
+          let msg = form.parentElement.querySelector(".hidm-subscribe-status");
+          if (!msg) {
+            msg = document.createElement("p");
+            msg.className = "hidm-subscribe-status";
+            form.parentElement.appendChild(msg);
+          }
+          msg.textContent = "Subscribed — thank you for reading Heart in Draft Mode.";
+        }
+      } catch (_) {
+        // ignore
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          if (originalText) btn.textContent = originalText;
+        }
+      }
+    });
+  });
+})();
+"""
+    (OUTPUT_DIR / "assets" / "site.js").write_text(site_js, encoding="utf-8")
+
+
+def upsert_meta(soup: BeautifulSoup, attr_key: str, attr_val: str, content: str) -> None:
+    if not soup.head:
+        return
+    tag = soup.head.find("meta", attrs={attr_key: attr_val})
+    if tag:
+        tag["content"] = content
+    else:
+        tag = soup.new_tag("meta", attrs={attr_key: attr_val, "content": content})
+        soup.head.append(tag)
+
+
+def person_schema() -> Dict[str, object]:
+    return {
+        "@type": "Person",
+        "@id": f"{SITE_URL}/#ayaan",
+        "name": AUTHOR_NAME,
+        "alternateName": ["Ayaan", "Heart in Draft Mode", "akaayaan", "aslam-byte"],
+        "url": f"{SITE_URL}/about",
+        "image": f"{SITE_URL}/images/ava.png",
+        "email": f"mailto:{AUTHOR_EMAIL}",
+        "jobTitle": "Writer & Software Developer",
+        "description": (
+            "Ayaan is a writer and T-shaped software developer in Kolkata, India — author of "
+            "Heart in Draft Mode, writing slow-burn letters, Bengali & English fiction, and philosophical essays."
+        ),
+        "homeLocation": {"@type": "Place", "name": AUTHOR_LOCATION},
+        "sameAs": [
+            SOCIAL_X,
+            SOCIAL_GITHUB,
+            SOCIAL_INSTAGRAM,
+            f"{SITE_URL}/",
+        ],
+    }
+
+
+def prepare_shell_soup(
+    template_rel: str,
+    title: str,
+    description: str,
+    canonical_path: str = "/",
+    og_type: str = "website",
+    image_path: str = "/images/ava.png",
+    keywords: str = "Ayaan, Heart in Draft Mode, Ayaan blog, Ayaan Kolkata, Bengali literature, philosophical essays, love letters",
+    json_ld: Dict[str, object] | None = None,
+    extra_meta: List[Tuple[str, str, str]] | None = None,
+) -> BeautifulSoup:
+    raw = (TEMPLATE_DIR / template_rel).read_text(encoding="utf-8")
+    soup = BeautifulSoup(raw, "html.parser")
+
+    if soup.html:
+        soup.html["lang"] = "en"
+
+    # Strip Framer React runtime scripts & modulepreload links so static content isn't overwritten
+    for s in soup.find_all("script"):
+        src = s.get("src", "")
+        sid = s.get("id", "")
+        stype = s.get("type", "")
+        if "script_main" in src or sid in ("__framer__handoverData", "__framer__appearAnimationsContent", "__framer__breakpoints") or stype == "framer/appear":
+            s.decompose()
+        elif s.string and ("__framer_force_showing_editorbar_since" in s.string or "framer_variant" in s.string or "data-framer-appear-animation" in str(s) or "var animator" in s.string):
+            s.decompose()
+
+    for lnk in list(soup.find_all("link")):
+        rel = lnk.get("rel", [])
+        if "modulepreload" in rel or "canonical" in rel:
+            lnk.decompose()
+
+    # Remove stale Framer generator / search-index meta tags
+    for meta in list(soup.find_all("meta")):
+        m_name = meta.get("name", "")
+        if m_name in ("generator", "framer-search-index", "framer-search-index-fallback"):
+            meta.decompose()
+
+    canonical_url = f"{SITE_URL}{canonical_path}"
+    abs_image = image_path if image_path.startswith("http") else f"{SITE_URL}{image_path.split('?')[0]}"
+
+    # Update head metadata for full SEO & social sharing
+    if soup.title:
+        soup.title.string = title
+    elif soup.head:
+        t_tag = soup.new_tag("title")
+        t_tag.string = title
+        soup.head.append(t_tag)
+
+    if soup.head:
+        canon_tag = soup.new_tag("link", rel="canonical", href=canonical_url)
+        soup.head.append(canon_tag)
+        rss_tag = soup.new_tag("link", rel="alternate", type="application/rss+xml", title=f"{SITE_NAME} RSS Feed", href="/feed.xml")
+        soup.head.append(rss_tag)
+        sitemap_tag = soup.new_tag("link", rel="sitemap", type="application/xml", title="Sitemap", href="/sitemap.xml")
+        soup.head.append(sitemap_tag)
+
+    upsert_meta(soup, "name", "description", description)
+    upsert_meta(soup, "name", "author", AUTHOR_NAME)
+    upsert_meta(soup, "name", "keywords", keywords)
+    upsert_meta(soup, "name", "robots", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1")
+
+    upsert_meta(soup, "property", "og:type", og_type)
+    upsert_meta(soup, "property", "og:site_name", SITE_NAME)
+    upsert_meta(soup, "property", "og:locale", "en_US")
+    upsert_meta(soup, "property", "og:url", canonical_url)
+    upsert_meta(soup, "property", "og:title", title)
+    upsert_meta(soup, "property", "og:description", description)
+    upsert_meta(soup, "property", "og:image", abs_image)
+
+    upsert_meta(soup, "name", "twitter:card", "summary_large_image")
+    upsert_meta(soup, "name", "twitter:site", "@akaayaan")
+    upsert_meta(soup, "name", "twitter:creator", "@akaayaan")
+    upsert_meta(soup, "name", "twitter:title", title)
+    upsert_meta(soup, "name", "twitter:description", description)
+    upsert_meta(soup, "name", "twitter:image", abs_image)
+
+    if extra_meta and soup.head:
+        for attr_k, attr_v, val in extra_meta:
+            soup.head.append(soup.new_tag("meta", attrs={attr_k: attr_v, "content": val}))
+
+    if json_ld and soup.head:
+        ld_tag = soup.new_tag("script", type="application/ld+json")
+        ld_tag.string = json.dumps(json_ld, ensure_ascii=False)
+        soup.head.append(ld_tag)
+
+    # Favicon -> Ayaan's avatar if present
+    if (OUTPUT_DIR / "images" / "ava.png").is_file():
+        for lnk in soup.find_all("link"):
+            rel = lnk.get("rel", [])
+            if "icon" in rel or "apple-touch-icon" in rel:
+                lnk["href"] = "/images/ava.png"
+
+    # Ensure all images load eagerly
+    for img in soup.find_all("img"):
+        if img.has_attr("loading"):
+            del img["loading"]
+
+    # Inject prose CSS + vanilla runtime JS
+    if soup.head:
+        css_tag = soup.new_tag("link", rel="stylesheet", href="/assets/prose.css")
+        soup.head.append(css_tag)
+    if soup.body:
+        js_tag = soup.new_tag("script", src="/assets/site.js", defer=True)
+        soup.body.append(js_tag)
+
+    return soup
+
+
+def rebrand_chrome(soup: BeautifulSoup, posts: List[Dict[str, object]], pinned: Dict[str, object]) -> None:
+    """Rebrand Top Bar, Sidebar, Socials, Pinned sidebar widget, and Footer uniformly across all pages."""
+    # 1. Normalize internal navigation links cleanly
+    for a in soup.find_all("a", href=True):
+        href = a["href"]
+        if href in ("./", "../"):
+            a["href"] = "/"
+        elif href in ("./about", "../about"):
+            a["href"] = "/about"
+        elif href in ("./sign-up", "../sign-up"):
+            a["href"] = "/sign-up"
+        elif "instagram.com" in href:
+            a["href"] = SOCIAL_INSTAGRAM
+            a["target"] = "_blank"
+        elif "youtube.com" in href:
+            a["href"] = SOCIAL_X
+            a["target"] = "_blank"
+        elif href.startswith("mailto:"):
+            a["href"] = f"mailto:{AUTHOR_EMAIL}"
+
+    # 2. Branded text replacements across chrome (Top Bar, Sidebar, Footer)
+    replacements = {
+        "from the desk of Tola Adebayo": f"from the desk of {AUTHOR_NAME}",
+        "The Draft": SITE_NAME,
+        "Letters on writing, audience and making a living from words. One long letter, every other Tuesday.": (
+            "An Analogue Heartbeat in a Binary World. Long letters, stories & reflections from Kolkata."
+        ),
+        "YouTube": "X (Twitter)",
+        "© 2026 The Draft. All letters reserved.": f"© 2026 {SITE_NAME} · {AUTHOR_NAME}. All letters reserved.",
+    }
+    for node in soup.find_all(string=True):
+        if node.parent and node.parent.name in ("script", "style"):
+            continue
+        s = str(node)
+        updated = s
+        for old, new in replacements.items():
+            if old in updated:
+                updated = updated.replace(old, new)
+        if updated != s:
+            node.replace_with(updated)
+
+    # 3. Sidebar letter count badge ("06" -> "23")
+    nav_letters = soup.select_one('aside nav a[name="Letters"], aside nav a[data-framer-name="Letters"]')
+    if nav_letters:
+        for p in nav_letters.find_all("p"):
+            if p.get_text(strip=True).isdigit():
+                p.string = f"{len(posts):02d}"
+
+    # 4. Sidebar Pinned item
+    pinned_sidebar = soup.select_one('aside [data-framer-name="Pinned Item"]')
+    if pinned_sidebar:
+        pinned_sidebar["href"] = f"/letters/{pinned['slug']}"
+        for sp in pinned_sidebar.find_all(["p", "span"]):
+            if sp.get_text(strip=True):
+                sp.string = str(pinned["title"])
+
+    # 5. Forms -> local endpoint
+    for form in soup.find_all("form"):
+        form["action"] = "/_api/forms/subscribe"
+        form["method"] = "POST"
+        for hidden in form.find_all(string=lambda t: t and "Enable JavaScript" in t):
+            hidden.replace_with("")
+
+
+def replace_heading_variants(container: Tag, selector: str, new_text: str) -> None:
+    for el in container.select(selector):
+        # Framer SSR includes an empty dummy heading before the real one; remove empties
+        if not el.get_text(strip=True):
+            el.decompose()
+            continue
+        spans = el.find_all("span")
+        if spans:
+            spans[0].string = new_text
+            for extra in spans[1:]:
+                extra.decompose()
+        else:
+            el.string = new_text
+
+
+def build_home_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) -> None:
+    home_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            person_schema(),
+            {
+                "@type": "WebSite",
+                "@id": f"{SITE_URL}/#website",
+                "url": f"{SITE_URL}/",
+                "name": SITE_NAME,
+                "alternateName": ["Heart in Draft Mode by Ayaan", "Ayaan's Blog"],
+                "description": (
+                    "Heart in Draft Mode by Ayaan — An Analogue Heartbeat in a Binary World. "
+                    "Slow-burn letters, Bengali & English fiction, and philosophical essays from Kolkata."
+                ),
+                "publisher": {"@id": f"{SITE_URL}/#ayaan"},
+                "inLanguage": ["en", "bn", "hi"],
+            },
+            {
+                "@type": "Blog",
+                "@id": f"{SITE_URL}/#blog",
+                "url": f"{SITE_URL}/",
+                "name": f"{SITE_NAME} — Letters by {AUTHOR_NAME}",
+                "author": {"@id": f"{SITE_URL}/#ayaan"},
+                "blogPost": [
+                    {
+                        "@type": "BlogPosting",
+                        "headline": str(p["title"]),
+                        "url": f"{SITE_URL}/letters/{p['slug']}",
+                        "datePublished": str(p["date"]),
+                        "author": {"@id": f"{SITE_URL}/#ayaan"},
+                    }
+                    for p in posts
+                ],
+            },
+        ],
+    }
+    soup = prepare_shell_soup(
+        "index.html",
+        f"{SITE_NAME} — {AUTHOR_NAME}'s Blog, Letters & Essays",
+        f"{SITE_NAME} by {AUTHOR_NAME} ({AUTHOR_LOCATION}): An Analogue Heartbeat in a Binary World. Long letters, Bengali & English fiction, and essays on love and philosophy.",
+        canonical_path="/",
+        og_type="website",
+        image_path="/images/bg.jpg" if (OUTPUT_DIR / "images" / "bg.jpg").is_file() else "/images/ava.png",
+        keywords="Heart in Draft Mode, Ayaan, Ayaan blog, Ayaan Kolkata, Heart in Draft Mode Ayaan, Bengali literature, philosophical essays, love letters",
+        json_ld=home_ld,
+    )
+    rebrand_chrome(soup, posts, pinned)
+
+    # Introduction section
+    intro = soup.select_one('section[data-framer-name="Introduction"]')
+    if intro:
+        meta = intro.select_one('[data-framer-name="Issue Meta"]')
+        if meta:
+            ps = meta.find_all("p")
+            vals = [f"Archive Nº {len(posts):02d}", "2022 — 2026", AUTHOR_LOCATION]
+            for p, val in zip(ps, vals):
+                p.string = val
+        replace_heading_variants(
+            intro,
+            "h1",
+            "An Analogue Heartbeat in a Binary World.",
+        )
+        copy_box = intro.select_one('[data-framer-name="Intro Copy"]')
+        if copy_box:
+            for p in copy_box.find_all("p"):
+                p.string = (
+                    f"I’m {AUTHOR_NAME} — a writer and developer in {AUTHOR_LOCATION}. "
+                    "Here live my slow-burn letters, Bengali & English fiction, and philosophical essays on love, longing, and being truly seen."
+                )
+
+    # Pinned Letter section
+    pinned_sec = soup.select_one('section[data-framer-name="Pinned Letter"]')
+    if pinned_sec:
+        card = pinned_sec.select_one('a[data-framer-name="Pinned Card"]')
+        if card:
+            card["href"] = f"/letters/{pinned['slug']}"
+            meta_box = card.select_one('[data-framer-name="Meta"]')
+            if meta_box:
+                ps = meta_box.find_all("p")
+                if len(ps) >= 2:
+                    ps[0].string = str(pinned["date_short"])
+                    ps[1].string = str(pinned["category"])
+            img = card.select_one("img")
+            if img:
+                img["src"] = str(pinned["cover"])
+                img["alt"] = str(pinned["title"])
+                if img.has_attr("srcset"):
+                    del img["srcset"]
+            t_row = card.select_one('[data-framer-name="Title Row"] h2')
+            if t_row:
+                t_row.string = str(pinned["title"])
+            # Excerpt paragraph inside Pinned Card
+            for p in card.find_all("p"):
+                if p.parent and p.parent.get("data-framer-name") not in ("Meta",) and p.get_text(strip=True) not in ("→", "Start here"):
+                    if len(p.get_text(strip=True)) > 20:
+                        p.string = str(pinned["excerpt"])
+
+    # Letter Stack (3D stacked books — show ALL 23 letters in a scrollable shelf)
+    letter_stack_sec = soup.select_one('section[data-framer-name="Letter Stack"]')
+    if letter_stack_sec:
+        hdr_span = letter_stack_sec.select_one('[data-framer-name="Header"] span')
+        if hdr_span:
+            hdr_span.string = f"✦ The letters ({len(posts)})"
+    stack = soup.select_one('section[data-framer-name="Letter Stack"] div[data-framer-name="Stack"]')
+    if stack:
+        book_template = stack.select_one('a[data-framer-name="Book Link"]')
+        if book_template:
+            book_template_html = str(book_template)
+            book_colors = [
+                ("#FBF7F3", "#161412", "rgba(22,20,18,0.55)"),
+                ("#E8501C", "#161412", "rgba(22,20,18,0.7)"),
+                ("#E2D6CC", "#161412", "rgba(22,20,18,0.55)"),
+                ("#6E655E", "#FBF7F3", "rgba(251,247,243,0.65)"),
+            ]
+            # Remove existing template items
+            for old_b in stack.select('a[data-framer-name="Book Link"]'):
+                old_b.decompose()
+
+            for idx, post in enumerate(posts):
+                b_copy = BeautifulSoup(book_template_html, "html.parser").find("a")
+                b_copy["href"] = f"/letters/{post['slug']}"
+                face, ink, soft = book_colors[idx % len(book_colors)]
+
+                for img in b_copy.find_all("img"):
+                    img["src"] = str(post["cover"])
+                    if img.has_attr("srcset"):
+                        del img["srcset"]
+
+                # Update each responsive book face inside ssr-variant
+                for variant in b_copy.select(".ssr-variant"):
+                    spans = variant.find_all("span")
+                    if len(spans) >= 2:
+                        spans[0].string = str(post["number"])
+                        spans[0]["style"] = re.sub(r"color:[^;]+", f"color:{soft}", spans[0].get("style", ""))
+                        spans[1].string = str(post["title"])
+                        spans[1]["class"] = "hidm-book-title"
+                        spans[1]["style"] = re.sub(
+                            r'font-family:[^;]+',
+                            'font-family:"Instrument Serif", "Tiro Bangla", "Noto Serif Bengali", Georgia, serif',
+                            spans[1].get("style", ""),
+                        )
+                        if len(spans) >= 3:
+                            spans[2].string = f"{post['category']} · {post['read_min']} min"
+                            spans[2]["style"] = re.sub(r"color:[^;]+", f"color:{soft}", spans[2].get("style", ""))
+                    # Update book spine colors
+                    for div in variant.find_all("div"):
+                        st = div.get("style", "")
+                        if "translateZ(75px)" in st or "translateZ(48px)" in st:
+                            st = re.sub(r"background:[^;]+", f"background:{face}", st)
+                            st = re.sub(r"color:[^;]+", f"color:{ink}", st)
+                            div["style"] = st
+                stack.append(b_copy)
+
+    # Archive section — render ALL 23 posts!
+    arch_sec = soup.find(id="archive")
+    if arch_sec:
+        sub_p = arch_sec.select_one('[data-framer-name="Header"] p')
+        if sub_p:
+            sub_p.string = f"All {len(posts)} letters & essays, newest first"
+
+        row_template = arch_sec.select_one('a[data-framer-name="Archive Row"]')
+        if row_template and row_template.parent:
+            row_template_html = str(row_template)
+            list_parent = row_template.parent
+            for old_r in list_parent.select('a[data-framer-name="Archive Row"]'):
+                old_r.decompose()
+
+            for post in posts:
+                r_copy = BeautifulSoup(row_template_html, "html.parser").find("a")
+                r_copy["href"] = f"/letters/{post['slug']}"
+                num_span = r_copy.select_one(".framer-rvg2nm span, .framer-rvg2nm p")
+                if num_span:
+                    num_span.string = str(post["number"])
+                title_h3 = r_copy.select_one(".framer-l6icrv h3")
+                if title_h3:
+                    title_h3.string = str(post["title"])
+                cat_p = r_copy.select_one(".framer-ifx6xq p")
+                if cat_p:
+                    cat_p.string = f"{post['category']} · {post['date_short']}"
+                read_span = r_copy.select_one(".framer-2c0a4m span, .framer-2c0a4m p")
+                if read_span:
+                    read_span.string = f"{post['read_min']} min read"
+                list_parent.append(r_copy)
+
+    # Mission section copy
+    mission_sec = soup.select_one('section[data-framer-name="Mission"]')
+    if mission_sec:
+        replace_heading_variants(
+            mission_sec,
+            "h2",
+            "Bridging the speed of the future with the soul of the past.",
+        )
+        for p in mission_sec.find_all("p"):
+            if "Practical notes" in p.get_text():
+                p.string = "Slow-burn essays in English, Bengali, and Hindi — written to mend misunderstandings and trap fleeting moments in sentences."
+
+    # Home banner image -> bg.jpg if present
+    if (OUTPUT_DIR / "images" / "bg.jpg").is_file():
+        banner_img = soup.select_one('img[src*="mh1B6Tx0UcKg1yc8nDKsZke1Tr0"]')
+        if banner_img:
+            banner_img["src"] = "/images/bg.jpg"
+            if banner_img.has_attr("srcset"):
+                del banner_img["srcset"]
+
+    (OUTPUT_DIR / "index.html").write_text(str(soup), encoding="utf-8")
+
+
+def build_about_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) -> None:
+    about_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            person_schema(),
+            {
+                "@type": "ProfilePage",
+                "@id": f"{SITE_URL}/about#profile",
+                "url": f"{SITE_URL}/about",
+                "name": f"About {AUTHOR_NAME} — {SITE_NAME}",
+                "mainEntity": {"@id": f"{SITE_URL}/#ayaan"},
+            },
+        ],
+    }
+    soup = prepare_shell_soup(
+        "about/index.html",
+        f"About {AUTHOR_NAME} — {SITE_NAME}",
+        f"About {AUTHOR_NAME} — Writer, T-shaped Software Developer & 90s Soul in {AUTHOR_LOCATION}. Creator of {SITE_NAME}.",
+        canonical_path="/about",
+        og_type="profile",
+        image_path="/images/ava.png",
+        keywords=f"Ayaan, About Ayaan, Ayaan Kolkata, {SITE_NAME}, akaayaan, aslam-byte, writer developer",
+        json_ld=about_ld,
+    )
+    rebrand_chrome(soup, posts, pinned)
+
+    sec = soup.select_one('section[data-framer-name="About"]')
+    if sec:
+        top_bar = sec.select_one('[data-framer-name="Top Bar"]')
+        if top_bar:
+            ps = top_bar.find_all("p")
+            if len(ps) >= 2:
+                ps[0].string = "About the writer"
+                ps[1].string = AUTHOR_LOCATION
+
+        replace_heading_variants(
+            sec,
+            "h1",
+            f"Hi, I’m {AUTHOR_NAME}. An Analogue Heartbeat in a Binary World.",
+        )
+
+        # Portrait image
+        split = sec.select_one("div.framer-1nt4rc")
+        if split:
+            portrait = split.select_one("img")
+            if portrait and (OUTPUT_DIR / "images" / "ava.png").is_file():
+                portrait["src"] = "/images/ava.png"
+                portrait["alt"] = f"{AUTHOR_NAME} portrait"
+                if portrait.has_attr("srcset"):
+                    del portrait["srcset"]
+
+            # Bio paragraphs (select direct text paragraphs before Facts)
+            bio_paragraphs = [
+                "I navigate the high-speed lane of 2026 as a Gen Z creator, but my heart remains tethered to the 90s. In my world, technology is the tool, and philosophy is the architect.",
+                "Writing, for me, is an act of restoration — like mending a torn button on a favorite shirt, or trapping the scent of a moment in a sentence. On Heart in Draft Mode, you’ll find the human essence behind the screen.",
+                f"By day, I am a T-shaped developer based in {AUTHOR_LOCATION} working with Vue.js, Nest.js, Python, and AI. By night, I write long letters on love, memory, and quiet tenderness in English, Bengali, and Hindi.",
+            ]
+            # Find bio RichTextContainers (before Facts)
+            bio_ps = []
+            for p in split.find_all("p"):
+                if p.find_parent(attrs={"data-framer-name": "Facts"}):
+                    continue
+                if p.find_parent("a"):
+                    continue
+                if p.get_text(strip=True):
+                    bio_ps.append(p)
+            for p, new_copy in zip(bio_ps, bio_paragraphs):
+                p.string = new_copy
+
+        # Facts grid
+        facts_map = {
+            "Based in": AUTHOR_LOCATION,
+            "Writing since": "2022",
+            "Letters sent": str(len(posts)),
+            "Readers": "Kolkata & beyond",
+            "Reply to": AUTHOR_EMAIL,
+        }
+        facts = sec.select_one('[data-framer-name="Facts"]')
+        if facts:
+            for item in facts.find_all("div", recursive=False):
+                fname = item.get("data-framer-name", "")
+                if fname == "Letters sent":
+                    lbl = item.find("p")
+                    if lbl:
+                        lbl.string = "Letters published"
+                if fname in facts_map:
+                    ps = item.find_all("p")
+                    if len(ps) >= 2:
+                        ps[1].string = facts_map[fname]
+
+    out_dir = OUTPUT_DIR / "about"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(str(soup), encoding="utf-8")
+
+
+def build_signup_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) -> None:
+    signup_ld = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "url": f"{SITE_URL}/sign-up",
+        "name": f"Subscribe — {SITE_NAME} by {AUTHOR_NAME}",
+        "description": f"Subscribe to {SITE_NAME} by {AUTHOR_NAME} for slow-burn letters and essays.",
+        "author": person_schema(),
+    }
+    soup = prepare_shell_soup(
+        "sign-up/index.html",
+        f"Subscribe — {SITE_NAME} by {AUTHOR_NAME}",
+        f"Subscribe to {SITE_NAME} by {AUTHOR_NAME} ({AUTHOR_LOCATION}) — slow-burn letters, Bengali & English fiction, and philosophical essays.",
+        canonical_path="/sign-up",
+        og_type="website",
+        image_path="/images/ava.png",
+        keywords=f"Subscribe {SITE_NAME}, {AUTHOR_NAME} newsletter, {SITE_NAME}",
+        json_ld=signup_ld,
+    )
+    rebrand_chrome(soup, posts, pinned)
+
+    for p in soup.find_all("p"):
+        txt = p.get_text(strip=True)
+        if "2,140 readers" in txt:
+            p.string = f"Free · {len(posts)} letters in the archive"
+        elif "Long-form notes on writing in public" in txt:
+            p.string = (
+                f"Slow-burn letters, Bengali & English fiction, and philosophical essays by {AUTHOR_NAME}. "
+                "Written in Kolkata, read quietly."
+            )
+        elif "Around 1,500 words" in txt:
+            p.string = "Thoughtful prose on love, memory, and solitude — never rushed."
+        elif "Numbers, tools and drafts" in txt:
+            p.string = "Bilingual pieces in English, Bengali, and Hindi straight from my notebook."
+
+    for h1 in soup.find_all("h1"):
+        replace_heading_variants(h1.parent, "h1", "Slow-burn letters, straight from my notebook.")
+
+    out_dir = OUTPUT_DIR / "sign-up"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(str(soup), encoding="utf-8")
+
+
+def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]) -> None:
+    letters_dir = OUTPUT_DIR / "letters"
+    letters_dir.mkdir(parents=True, exist_ok=True)
+
+    for idx, post in enumerate(posts):
+        post_url = f"{SITE_URL}/letters/{post['slug']}"
+        cover_abs = f"{SITE_URL}{str(post['cover']).split('?')[0]}"
+        tags_list = [str(t) for t in post["tags"]] if isinstance(post["tags"], list) else []
+        kw_str = ", ".join([AUTHOR_NAME, SITE_NAME] + tags_list)
+        post_ld = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "BlogPosting",
+                    "@id": f"{post_url}#article",
+                    "mainEntityOfPage": {"@type": "WebPage", "@id": post_url},
+                    "headline": str(post["title"]),
+                    "description": str(post["description"]),
+                    "image": [cover_abs],
+                    "datePublished": str(post["date"]),
+                    "dateModified": str(post["date"]),
+                    "wordCount": int(post["word_count"]),
+                    "keywords": tags_list,
+                    "articleSection": str(post["category"]),
+                    "author": person_schema(),
+                    "publisher": {
+                        "@type": "Person",
+                        "name": AUTHOR_NAME,
+                        "url": f"{SITE_URL}/",
+                    },
+                    "url": post_url,
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": f"{SITE_URL}/"},
+                        {"@type": "ListItem", "position": 2, "name": str(post["title"]), "item": post_url},
+                    ],
+                },
+            ],
+        }
+        extra_meta = [
+            ("property", "article:published_time", str(post["date"])),
+            ("property", "article:author", AUTHOR_NAME),
+            ("property", "article:section", str(post["category"])),
+        ] + [("property", "article:tag", t) for t in tags_list[:8]]
+
+        soup = prepare_shell_soup(
+            "letters/writing-in-public/index.html",
+            f"{post['title']} — {AUTHOR_NAME} | {SITE_NAME}",
+            str(post["description"]),
+            canonical_path=f"/letters/{post['slug']}",
+            og_type="article",
+            image_path=str(post["cover"]),
+            keywords=kw_str,
+            json_ld=post_ld,
+            extra_meta=extra_meta,
+        )
+        rebrand_chrome(soup, posts, pinned)
+
+        article = soup.select_one('article[data-framer-name="Article"]')
+        if article:
+            # Top meta (Category, Date, Read time)
+            meta = article.select_one('[data-framer-name="Meta"]')
+            if meta:
+                ps = meta.find_all("p")
+                vals = [str(post["category"]), str(post["date_long"]), f"{post['read_min']} min read"]
+                for p, val in zip(ps, vals):
+                    p.string = val
+
+            # H1 Title
+            h1 = article.find("h1")
+            if h1:
+                h1.string = str(post["title"])
+
+            # Lede / Excerpt + Byline
+            lede = article.select_one('[data-framer-name="Lede"]')
+            if lede:
+                h3_lede = lede.find("h3")
+                if h3_lede and not h3_lede.find_parent(attrs={"data-framer-name": "Byline"}):
+                    h3_lede.string = str(post["excerpt"])
+                byline = lede.select_one('[data-framer-name="Byline"] h3')
+                if byline:
+                    byline.string = AUTHOR_NAME
+
+            # Cover image
+            cover_img = article.select_one('[data-framer-name="Cover"] img')
+            if cover_img:
+                cover_img["src"] = str(post["cover"])
+                cover_img["alt"] = str(post["title"])
+                if cover_img.has_attr("srcset"):
+                    del cover_img["srcset"]
+
+            # Body
+            body_div = article.select_one('div[data-framer-name="Body"]')
+            if body_div:
+                body_div.clear()
+                frag = BeautifulSoup(str(post["body_html"]), "html.parser")
+                for child in list(frag.contents):
+                    body_div.append(child)
+
+            # Sign-off
+            signoff = article.select_one('[data-framer-name="Sign-off"]')
+            if signoff:
+                for h2 in signoff.find_all("h2"):
+                    h2.string = AUTHOR_NAME
+
+            # Prev / Next links
+            prev_next = article.select_one('[data-framer-name="Prev Next"]')
+            if prev_next:
+                prev_post = posts[idx - 1] if idx > 0 else None
+                next_post = posts[idx + 1] if idx + 1 < len(posts) else None
+                next_link = prev_next.select_one('a[data-framer-name="Next letter →"]')
+
+                # Build clean prev + next using existing next_link style
+                if next_link:
+                    tpl_html = str(next_link)
+                    prev_next.clear()
+                    if prev_post:
+                        p_a = BeautifulSoup(tpl_html, "html.parser").find("a")
+                        p_a["href"] = f"/letters/{prev_post['slug']}"
+                        p_a["data-framer-name"] = "← Previous letter"
+                        p_lbl = p_a.find("p")
+                        if p_lbl:
+                            p_lbl["style"] = "--framer-text-alignment:left;--framer-text-color:var(--token-HSIX_QD4O)"
+                            sp = p_lbl.find("span")
+                            if sp:
+                                sp.string = "← Previous letter"
+                        p_h3 = p_a.find("h3")
+                        if p_h3:
+                            p_h3["style"] = "--framer-text-alignment:left"
+                            p_h3.string = str(prev_post["title"])
+                        prev_next.append(p_a)
+
+                    if next_post:
+                        n_a = BeautifulSoup(tpl_html, "html.parser").find("a")
+                        n_a["href"] = f"/letters/{next_post['slug']}"
+                        n_a["data-framer-name"] = "Next letter →"
+                        n_lbl = n_a.find("p")
+                        if n_lbl:
+                            sp = n_lbl.find("span")
+                            if sp:
+                                sp.string = "Next letter →"
+                        n_h3 = n_a.find("h3")
+                        if n_h3:
+                            n_h3.string = str(next_post["title"])
+                        prev_next.append(n_a)
+
+        dest_dir = letters_dir / str(post["slug"])
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        (dest_dir / "index.html").write_text(str(soup), encoding="utf-8")
+
+
+def write_seo_files(posts: List[Dict[str, object]]) -> None:
+    """Generate sitemap.xml, robots.txt, and RSS feed.xml for search engine indexing."""
+    latest_date = str(posts[0]["date"]) if posts else "2026-06-27"
+
+    # 1. sitemap.xml
+    url_entries = [
+        f"""  <url>
+    <loc>{SITE_URL}/</loc>
+    <lastmod>{latest_date}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>""",
+        f"""  <url>
+    <loc>{SITE_URL}/about</loc>
+    <lastmod>{latest_date}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>{SITE_URL}/images/ava.png</image:loc>
+      <image:title>{AUTHOR_NAME} — {SITE_NAME}</image:title>
+    </image:image>
+  </url>""",
+        f"""  <url>
+    <loc>{SITE_URL}/sign-up</loc>
+    <lastmod>{latest_date}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>""",
+    ]
+
+    for p in posts:
+        cover_abs = f"{SITE_URL}{str(p['cover']).split('?')[0]}"
+        title_esc = html_lib.escape(str(p["title"]))
+        url_entries.append(
+            f"""  <url>
+    <loc>{SITE_URL}/letters/{p['slug']}</loc>
+    <lastmod>{p['date']}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>{html_lib.escape(cover_abs)}</image:loc>
+      <image:title>{title_esc}</image:title>
+    </image:image>
+  </url>"""
+        )
+
+    sitemap_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+        '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+        + "\n".join(url_entries)
+        + "\n</urlset>\n"
+    )
+    (OUTPUT_DIR / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
+
+    # 2. robots.txt
+    robots_txt = (
+        "# robots.txt for Heart in Draft Mode — Ayaan\n"
+        "User-agent: *\n"
+        "Allow: /\n"
+        "\n"
+        f"Sitemap: {SITE_URL}/sitemap.xml\n"
+    )
+    (OUTPUT_DIR / "robots.txt").write_text(robots_txt, encoding="utf-8")
+
+    # 3. feed.xml (RSS 2.0)
+    rss_items = []
+    for p in posts:
+        try:
+            pub_dt = datetime.strptime(str(p["date"])[:10], "%Y-%m-%d").strftime("%a, %d %b %Y 12:00:00 GMT")
+        except Exception:
+            pub_dt = "Sat, 27 Jun 2026 12:00:00 GMT"
+        post_link = f"{SITE_URL}/letters/{p['slug']}"
+        cats = "".join(f"<category>{html_lib.escape(str(t))}</category>" for t in (p["tags"] or []))
+        rss_items.append(
+            f"""    <item>
+      <title>{html_lib.escape(str(p['title']))}</title>
+      <link>{post_link}</link>
+      <guid isPermaLink="true">{post_link}</guid>
+      <pubDate>{pub_dt}</pubDate>
+      <author>{AUTHOR_EMAIL} ({AUTHOR_NAME})</author>
+      <description>{html_lib.escape(str(p['description']))}</description>
+      {cats}
+    </item>"""
+        )
+
+    feed_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{SITE_NAME} — {AUTHOR_NAME}</title>
+    <link>{SITE_URL}/</link>
+    <description>An Analogue Heartbeat in a Binary World. Slow-burn letters, Bengali &amp; English fiction, and philosophical essays by {AUTHOR_NAME} ({AUTHOR_LOCATION}).</description>
+    <language>en-us</language>
+    <atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
+{chr(10).join(rss_items)}
+  </channel>
+</rss>
+"""
+    (OUTPUT_DIR / "feed.xml").write_text(feed_xml, encoding="utf-8")
+
+
+def main() -> None:
+    copy_base_assets()
+    write_runtime_assets()
+
+    print("[2/4] Extracting all blog posts from Heart in Draft Mode source...")
+    posts = load_all_posts()
+    print(f"  Extracted {len(posts)} posts.")
+
+    # Export clean extracted JSON catalog
+    export_json = [
+        {k: v for k, v in p.items() if k != "body_html"}
+        for p in posts
+    ]
+    (OUTPUT_DIR / "posts.json").write_text(
+        json.dumps(export_json, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    pinned = next((p for p in posts if p["slug"] == "a-moment-or-life"), posts[0])
+
+    print("[3/4] Generating Home, About, Sign-up, and all 23 Letter pages + SEO files...")
+    build_home_page(posts, pinned)
+    build_about_page(posts, pinned)
+    build_signup_page(posts, pinned)
+    build_letter_pages(posts, pinned)
+    write_seo_files(posts)
+
+    print(f"[4/4] Done! Built Heart in Draft Mode ({len(posts)} letters) in {OUTPUT_DIR}")
+
+
+if __name__ == "__main__":
+    main()
