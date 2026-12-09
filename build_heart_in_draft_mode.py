@@ -706,38 +706,72 @@ a.framer-nbjh6z:hover .hidm-book-inner {
     updateProgress();
   }
 
-  // 3. Local newsletter subscribe form handler
+  // 3. Newsletter subscribe form handler (works across sidebar, home, and /sign-up)
   document.querySelectorAll("form").forEach((form) => {
+    form.setAttribute("data-framer-form-hydrated", "true");
     form.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       const emailInput = form.querySelector('input[type="email"], input[name="email"]');
-      if (emailInput && !emailInput.value.trim()) {
-        emailInput.focus();
+      const email = emailInput ? emailInput.value.trim() : "";
+      if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+        if (emailInput) {
+          emailInput.focus();
+          emailInput.reportValidity?.();
+        }
         return;
       }
+
+      // Check honeypot fields
+      const honeypots = Array.from(form.querySelectorAll('input[type="text"]'));
+      if (honeypots.some((hp) => hp.value && hp.value.trim() !== "")) {
+        return;
+      }
+
       const btn = form.querySelector('button[type="submit"], button');
-      const originalText = btn ? btn.textContent : "";
-      if (btn) btn.disabled = true;
+      const labelSpan = btn ? btn.querySelector("span") : null;
+      const origLabel = labelSpan ? labelSpan.textContent : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.style.opacity = "0.7";
+      }
+      if (labelSpan) labelSpan.textContent = "Subscribing…";
+
+      let msg = form.parentElement.querySelector(".hidm-subscribe-status");
+      if (!msg) {
+        msg = document.createElement("p");
+        msg.className = "hidm-subscribe-status";
+        form.parentElement.appendChild(msg);
+      }
+
       try {
-        const fd = new FormData(form);
-        const resp = await fetch("/_api/forms/subscribe", { method: "POST", body: fd });
-        if (resp.ok) {
+        const resp = await fetch("/_api/forms/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            email,
+            sourcePage: window.location.pathname,
+            subscribedAt: new Date().toISOString(),
+          }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.ok && data.ok) {
           form.reset();
-          let msg = form.parentElement.querySelector(".hidm-subscribe-status");
-          if (!msg) {
-            msg = document.createElement("p");
-            msg.className = "hidm-subscribe-status";
-            form.parentElement.appendChild(msg);
-          }
+          try { localStorage.setItem("hidm_subscribed_email", email); } catch (_) {}
+          msg.style.color = "var(--token-sOPqJHfMr, #e8501c)";
           msg.textContent = "Subscribed — thank you for reading Heart in Draft Mode.";
+        } else {
+          msg.style.color = "#b91c1c";
+          msg.textContent = data.error || "Could not subscribe right now — please try again.";
         }
       } catch (_) {
-        // ignore
+        msg.style.color = "#b91c1c";
+        msg.textContent = "Network error — please try again in a moment.";
       } finally {
         if (btn) {
           btn.disabled = false;
-          if (originalText) btn.textContent = originalText;
+          btn.style.opacity = "1";
         }
+        if (labelSpan && origLabel) labelSpan.textContent = origLabel;
       }
     });
   });
@@ -1011,10 +1045,13 @@ def rebrand_chrome(soup: BeautifulSoup, posts: List[Dict[str, object]], pinned: 
             if sp.get_text(strip=True):
                 sp.string = str(pinned["title"])
 
-    # 5. Forms -> local endpoint
+    # 5. Forms -> local/serverless endpoint & clean Framer noscript blocker
     for form in soup.find_all("form"):
         form["action"] = "/_api/forms/subscribe"
         form["method"] = "POST"
+        form["data-framer-form-hydrated"] = "true"
+        for fs_script in form.find_all("script"):
+            fs_script.decompose()
         for hidden in form.find_all(string=lambda t: t and "Enable JavaScript" in t):
             hidden.replace_with("")
 

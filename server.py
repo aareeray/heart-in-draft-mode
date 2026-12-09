@@ -68,14 +68,19 @@ class HeartInDraftHandler(http.server.SimpleHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", "0") or "0")
             body = self.rfile.read(length) if length > 0 else b""
             log_file = ROOT_DIR / "submissions.jsonl"
+            raw_body = body.decode("utf-8", "replace")
+            try:
+                parsed_json = json.loads(raw_body)
+            except Exception:
+                parsed_json = {"raw": raw_body}
             entry = {
                 "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 "path": parsed.path,
-                "body": body.decode("utf-8", "replace"),
+                "data": parsed_json,
             }
             with log_file.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps(entry) + "\n")
-            resp = b'{"ok":true}'
+                fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+            resp = json.dumps({"ok": True, "email": parsed_json.get("email", "")}).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(resp)))
