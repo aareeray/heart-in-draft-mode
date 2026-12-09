@@ -4,6 +4,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/googlee427177a47b8e2e6.html",
+      "destination": "/api/google-verify"
+    },
+    {
       "source": "/_api/forms/subscribe",
       "destination": "/api/forms/subscribe"
     }
