@@ -1,20 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://heartindraftmode.me/</loc>
     <lastmod>2026-06-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://heartindraftmode.me/"/>
+    <image:image>
+      <image:loc>https://heartindraftmode.me/images/ava.png</image:loc>
+      <image:title>Heart in Draft Mode — Ayaan</image:title>
+      <image:caption>Heart in Draft Mode (Heart in Draft Mode) by Ayaan in Kolkata, India</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://heartindraftmode.me/about</loc>
     <lastmod>2026-06-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/about"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/ava.png</image:loc>
-      <image:title>Ayaan — Heart in Draft Mode</image:title>
+      <image:title>About Ayaan — Heart in Draft Mode</image:title>
+      <image:caption>Ayaan (Ayan, Ayaan Aslam) — Writer and developer in Kolkata, India</image:caption>
     </image:image>
   </url>
   <url>
@@ -28,9 +38,11 @@
     <lastmod>2026-06-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/nirabatar-nil-dewal"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg</image:loc>
       <image:title>নীরবতার নীল দেওয়াল</image:title>
+      <image:caption>নীরবতার নীল দেওয়াল — Ayaan (Heart in Draft Mode) · Bengali Novel, Tilottama, Emotional Walls, Silent Suffering, Love &amp; Darkness, নীরবতার নীল দেওয়াল, মনের মায়া</image:caption>
     </image:image>
   </url>
   <url>
@@ -38,9 +50,11 @@
     <lastmod>2026-06-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/rupantarer-antarale-o-sattar-avokhoy"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg</image:loc>
       <image:title>রূপান্তরের অন্তরালে ও সত্তার অবক্ষয়</image:title>
+      <image:caption>রূপান্তরের অন্তরালে ও সত্তার অবক্ষয় — Ayaan (Heart in Draft Mode) · Bengali Novel, Philosophical Literature, Tilottama, Love &amp; Identity, রূপান্তর, সত্তার অবক্ষয়, মনের মায়া</image:caption>
     </image:image>
   </url>
   <url>
@@ -48,9 +62,11 @@
     <lastmod>2026-06-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/a-moment-or-life"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg</image:loc>
       <image:title>A Moment, Or A Life | মুহূর্ত নাকি জীবন</image:title>
+      <image:caption>A Moment, Or A Life | মুহূর্ত নাকি জীবন — Ayaan (Heart in Draft Mode) · Bengali Literature, Philosophical Reflection, Love &amp; Uncertainty, Tilottama, Literary Prose, মনের মায়া</image:caption>
     </image:image>
   </url>
   <url>
@@ -58,9 +74,11 @@
     <lastmod>2026-06-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/unfinished-love-architecture"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg</image:loc>
       <image:title>অসমাপ্ত ভালোবাসার স্থাপত্য</image:title>
+      <image:caption>অসমাপ্ত ভালোবাসার স্থাপত্য — Ayaan (Heart in Draft Mode) · Bengali Essay, Unresolved Love, Memory &amp; Absence, Emotional Architecture, Philosophical Reflection, মনের মায়া</image:caption>
     </image:image>
   </url>
   <url>
@@ -68,9 +86,11 @@
     <lastmod>2026-05-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/agar-suru-se-suru"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/agarsurusesuru.png</image:loc>
       <image:title>Agar Shuru Se Shuru Karu - Ek Adhoori Mohabbat Ka Sawaal</image:title>
+      <image:caption>Agar Shuru Se Shuru Karu - Ek Adhoori Mohabbat Ka Sawaal — Ayaan (Heart in Draft Mode) · Urdu Poetry, Hindi Love Poem, Bengali Poetry, Unrequited Love, Romantic Poetry, Dil Ki Baat, Adhoori Kahani</image:caption>
     </image:image>
   </url>
   <url>
@@ -78,9 +98,11 @@
     <lastmod>2026-05-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/men-in-love"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/men-in-love.jpg</image:loc>
       <image:title>Men in Love - The Quiet Tenderness of a Man Who Has Found His Person</image:title>
+      <image:caption>Men in Love - The Quiet Tenderness of a Man Who Has Found His Person — Ayaan (Heart in Draft Mode) · Love Poetry, Men and Emotions, Romantic Poetry, Tenderness, Modern Love, Relationship Reflections</image:caption>
     </image:image>
   </url>
   <url>
@@ -88,9 +110,11 @@
     <lastmod>2026-04-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/i-will-love-you-like-sunflower"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg</image:loc>
       <image:title>I Will Love You as the Sunflower Loves the Sun</image:title>
+      <image:caption>I Will Love You as the Sunflower Loves the Sun — Ayaan (Heart in Draft Mode) · ভালোবাসার চিঠি, সাহিত্যিক প্রেম, বাংলার বিরহ, অপেক্ষা, রবীন্দ্রনাথ, মজনু-লায়লা, রাধা-কৃষ্ণ, অস্তিত্ববাদী প্রেম</image:caption>
     </image:image>
   </url>
   <url>
@@ -98,9 +122,11 @@
     <lastmod>2026-04-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/if-i-don-t-believe-in-love"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg</image:loc>
       <image:title>যদি ভালোবাসায় বিশ্বাস না-ই থাকে  -  তাহলে এখনো কেন অপেক্ষা করছি?</image:title>
+      <image:caption>যদি ভালোবাসায় বিশ্বাস না-ই থাকে  -  তাহলে এখনো কেন অপেক্ষা করছি? — Ayaan (Heart in Draft Mode) · পুরুষের একাকীত্ব, বিশ্বাসঘাতকতা, অপেক্ষা, ভালোবাসার দ্বন্দ্ব, অস্তিত্ববাদী প্রেম, রাতের স্বীকারোক্তি</image:caption>
     </image:image>
   </url>
   <url>
@@ -108,9 +134,11 @@
     <lastmod>2026-04-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/a-quiet-hunger"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg</image:loc>
       <image:title>A Quiet Hunger - আমার নীরব দহন, স্বীকারোক্তি</image:title>
+      <image:caption>A Quiet Hunger - আমার নীরব দহন, স্বীকারোক্তি — Ayaan (Heart in Draft Mode) · পুরুষের একাকীত্ব, ভালোবাসার দর্শন, বিশ্বাসঘাতকতা, আত্মিক দহন, অস্তিত্ববাদী প্রেম, সম্পর্কের মনোবিজ্ঞান</image:caption>
     </image:image>
   </url>
   <url>
@@ -118,9 +146,11 @@
     <lastmod>2026-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/the-hierarchy-of-desire"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg</image:loc>
       <image:title>The Hierarchy of Desire - A Philosophy of Being Truly Seen</image:title>
+      <image:caption>The Hierarchy of Desire - A Philosophy of Being Truly Seen — Ayaan (Heart in Draft Mode) · Desire Philosophy, Self-Worth, Relational Psychology, Human Depth, Emotional Maturity, Being Known</image:caption>
     </image:image>
   </url>
   <url>
@@ -128,9 +158,11 @@
     <lastmod>2026-02-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/architecture-of-intimacy-bengali"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/gh1B2kEvKbfcOglTeyCVos5Ahc.jpg</image:loc>
       <image:title>অন্তরঙ্গতার স্থাপত্য - দাম্পত্য সত্তার এক দার্শনিক অনুসন্ধান</image:title>
+      <image:caption>অন্তরঙ্গতার স্থাপত্য - দাম্পত্য সত্তার এক দার্শনিক অনুসন্ধান — Ayaan (Heart in Draft Mode) · বিবাহ দর্শন, অন্তরঙ্গ সম্পর্ক, অস্তিত্ববাদী প্রেম, দৈনন্দিন পবিত্রতা, সম্পর্কের মনোবিজ্ঞান, সাহচর্য</image:caption>
     </image:image>
   </url>
   <url>
@@ -138,9 +170,11 @@
     <lastmod>2026-02-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/the-architecture-of-intimacy-a-philosophy-of-marital-being"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/IbAZH9kuCGTtejFwdvuMoZNU.jpg</image:loc>
       <image:title>The Architecture of Intimacy - A Philosophy of Marital Being</image:title>
+      <image:caption>The Architecture of Intimacy - A Philosophy of Marital Being — Ayaan (Heart in Draft Mode) · Marriage Philosophy, Intimate Relationships, Existential Love, Daily Sacred, Relational Psychology, Companionship</image:caption>
     </image:image>
   </url>
   <url>
@@ -148,9 +182,11 @@
     <lastmod>2025-04-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/the-alchemy-of-desire-when-bodies-meet-souls"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg</image:loc>
       <image:title>The Alchemy of Desire - When Bodies Meet Souls</image:title>
+      <image:caption>The Alchemy of Desire - When Bodies Meet Souls — Ayaan (Heart in Draft Mode) · Love and Sex, Intimacy Philosophy, Desire, Sacred Union, Existential Romance, Relational Truth</image:caption>
     </image:image>
   </url>
   <url>
@@ -158,9 +194,11 @@
     <lastmod>2025-04-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/the-onion-paradox-on-being-completely-known-and-still-mysterious"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg</image:loc>
       <image:title>The Onion Paradox - On Being Completely Known and Still Mysterious</image:title>
+      <image:caption>The Onion Paradox - On Being Completely Known and Still Mysterious — Ayaan (Heart in Draft Mode) · Deep Love, Existential Connection, Soul Recognition, Intimate Philosophy, Vulnerability, Sacred Presence</image:caption>
     </image:image>
   </url>
   <url>
@@ -168,9 +206,11 @@
     <lastmod>2025-03-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/the-archaeology-of-fools-love-s-cruelest-education"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg</image:loc>
       <image:title>The Archaeology of Fools - Love&#x27;s Cruelest Education</image:title>
+      <image:caption>The Archaeology of Fools - Love&#x27;s Cruelest Education — Ayaan (Heart in Draft Mode) · Heartbreak, Betrayal, Survival, Disillusionment, Bitter Wisdom, Love&#x27;s Lies, Choosing Life</image:caption>
     </image:image>
   </url>
   <url>
@@ -178,9 +218,11 @@
     <lastmod>2025-03-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/the-geography-of-loneliness-when-love-seems-to-bypass-you"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg</image:loc>
       <image:title>The Geography of Loneliness - When Love Seems to Bypass You</image:title>
+      <image:caption>The Geography of Loneliness - When Love Seems to Bypass You — Ayaan (Heart in Draft Mode) · Loneliness, Unworthiness, Existential Pain, Self-Compassion, Healing, Belonging</image:caption>
     </image:image>
   </url>
   <url>
@@ -188,9 +230,11 @@
     <lastmod>2025-01-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/priority-the-invisible-language-of-life"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/gh1B2kEvKbfcOglTeyCVos5Ahc.jpg</image:loc>
       <image:title>Priority - The Invisible Language of Life</image:title>
+      <image:caption>Priority - The Invisible Language of Life — Ayaan (Heart in Draft Mode) · priority, relationships, life-philosophy, emotional-intelligence, human-connections, self-worth, mature-love</image:caption>
     </image:image>
   </url>
   <url>
@@ -198,9 +242,11 @@
     <lastmod>2025-01-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/beyond-the-wedding-where-true-love-begins"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/IbAZH9kuCGTtejFwdvuMoZNU.jpg</image:loc>
       <image:title>Beyond the Wedding - Where True Love Begins</image:title>
+      <image:caption>Beyond the Wedding - Where True Love Begins — Ayaan (Heart in Draft Mode) · Marriage Philosophy, Love Psychology, Relationship Maturity, Long-term Partnership, Romantic Realism, Commitment Science</image:caption>
     </image:image>
   </url>
   <url>
@@ -208,9 +254,11 @@
     <lastmod>2024-02-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/falling-in-love-twice-the-turkish-wisdom-of-real-romance"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg</image:loc>
       <image:title>Falling in Love Twice - The Turkish Wisdom of Real Romance</image:title>
+      <image:caption>Falling in Love Twice - The Turkish Wisdom of Real Romance — Ayaan (Heart in Draft Mode) · Love Philosophy, Relationship Psychology, Authentic Connection, Imperfection Acceptance, Mature Love, Turkish Wisdom</image:caption>
     </image:image>
   </url>
   <url>
@@ -218,9 +266,11 @@
     <lastmod>2024-01-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/the-longing-for-authentic-love-a-soul-s-declaration"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg</image:loc>
       <image:title>The Longing for Authentic Love - A Soul&#x27;s Declaration</image:title>
+      <image:caption>The Longing for Authentic Love - A Soul&#x27;s Declaration — Ayaan (Heart in Draft Mode) · Authentic Love, Romantic Philosophy, Literary Romance, Soul Connection, Deep Intimacy, Poetic Longing</image:caption>
     </image:image>
   </url>
   <url>
@@ -228,9 +278,11 @@
     <lastmod>2023-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/you-are-my-fundamental-right"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg</image:loc>
       <image:title>You Are My Fundamental Right - A Manifesto of Essential Love</image:title>
+      <image:caption>You Are My Fundamental Right - A Manifesto of Essential Love — Ayaan (Heart in Draft Mode) · Love as Right, Poetic Philosophy, Revolutionary Romance, Essential Longing, Political Metaphor, Devotional Love, Bengali Poetry</image:caption>
     </image:image>
   </url>
   <url>
@@ -238,9 +290,11 @@
     <lastmod>2023-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/letter-to-the-nameless-a-philosophy-of-anonymous-longing"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg</image:loc>
       <image:title>Letter to the Nameless - A Philosophy of Anonymous Longing</image:title>
+      <image:caption>Letter to the Nameless - A Philosophy of Anonymous Longing — Ayaan (Heart in Draft Mode) · Unrequited Love, Poetic Longing, Anonymous Devotion, Romantic Philosophy, Love Letters, Vulnerability, Multiverse Romance</image:caption>
     </image:image>
   </url>
   <url>
@@ -248,9 +302,11 @@
     <lastmod>2022-10-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/the-chemistry-of-compatibility-why-love-cannot-be-forced"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/gh1B2kEvKbfcOglTeyCVos5Ahc.jpg</image:loc>
       <image:title>The Chemistry of Compatibility - Why Love Cannot Be Forced</image:title>
+      <image:caption>The Chemistry of Compatibility - Why Love Cannot Be Forced — Ayaan (Heart in Draft Mode) · Love Philosophy, Compatibility, Relationship Chemistry, Unrequited Love, Mutual Affection, Emotional Intelligence, Authentic Connection</image:caption>
     </image:image>
   </url>
 </urlset>

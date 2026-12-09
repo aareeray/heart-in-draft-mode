@@ -587,6 +587,35 @@ a.framer-nbjh6z:hover .hidm-book-inner {
   font-size: 12px;
   color: var(--token-sOPqJHfMr, #e8501c);
 }
+.hidm-archive-search {
+  width: 100%;
+  margin: 18px 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(22, 20, 18, 0.22);
+  padding-bottom: 8px;
+}
+.hidm-archive-search input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-family: "Newsreader", "Tiro Bangla", Georgia, serif;
+  font-size: 16px;
+  color: var(--token-m29CqtcFk, #161412);
+}
+.hidm-archive-search input::placeholder {
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.5));
+}
+.hidm-archive-search-count {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.55));
+  white-space: nowrap;
+}
 [data-framer-name="Letter Stack"] [data-framer-name="Stack"] {
   max-height: 760px !important;
   overflow-y: auto !important;
@@ -712,6 +741,56 @@ a.framer-nbjh6z:hover .hidm-book-inner {
       }
     });
   });
+
+  // 4. Typo-tolerant fuzzy search in The Archive
+  const searchInput = document.getElementById("hidm-archive-filter");
+  const countBadge = document.getElementById("hidm-archive-count");
+  if (searchInput) {
+    const rows = Array.from(document.querySelectorAll('a[data-framer-name="Archive Row"]'));
+    const norm = (s) => (s || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9\\u0980-\\u09ff\\s]/g, " ").replace(/\\s+/g, " ").trim();
+    const editDist = (a, b) => {
+      if (Math.abs(a.length - b.length) > 2) return 99;
+      const dp = Array.from({ length: a.length + 1 }, (_, i) => i);
+      for (let j = 1; j <= b.length; j++) {
+        let prev = dp[0];
+        dp[0] = j;
+        for (let i = 1; i <= a.length; i++) {
+          const cur = dp[i];
+          dp[i] = a[i - 1] === b[j - 1] ? prev : 1 + Math.min(prev, dp[i], dp[i - 1]);
+          prev = cur;
+        }
+      }
+      return dp[a.length];
+    };
+    const fuzzyMatch = (haystack, query) => {
+      const q = norm(query);
+      if (!q) return true;
+      const h = norm(haystack);
+      if (h.includes(q)) return true;
+      const hWords = h.split(" ");
+      const qTokens = q.split(" ");
+      return qTokens.every((qt) =>
+        hWords.some((hw) => hw.includes(qt) || (qt.length >= 4 && editDist(qt, hw.slice(0, qt.length + 1)) <= 1) || (qt.length >= 5 && editDist(qt, hw) <= 2))
+      );
+    };
+    const applyFilter = () => {
+      const q = searchInput.value;
+      let shown = 0;
+      rows.forEach((row) => {
+        const hay = row.dataset.search || row.textContent;
+        const ok = fuzzyMatch(hay, q);
+        row.style.display = ok ? "" : "none";
+        if (ok) shown++;
+      });
+      if (countBadge) countBadge.textContent = shown + " of " + rows.length;
+    };
+    searchInput.addEventListener("input", applyFilter);
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("q")) {
+      searchInput.value = params.get("q");
+      applyFilter();
+    }
+  }
 })();
 """
     (OUTPUT_DIR / "assets" / "site.js").write_text(site_js, encoding="utf-8")
@@ -733,14 +812,27 @@ def person_schema() -> Dict[str, object]:
         "@type": "Person",
         "@id": f"{SITE_URL}/#ayaan",
         "name": AUTHOR_NAME,
-        "alternateName": ["Ayaan", "Heart in Draft Mode", "akaayaan", "aslam-byte"],
+        "alternateName": [
+            "Ayaan",
+            "Ayan",
+            "Ayyan",
+            "Ayaan Aslam",
+            "Aslam",
+            "akaayaan",
+            "aslam-byte",
+            "aareeray",
+            "Ayaan Kolkata",
+            "Ayaan writer",
+            "Heart in Draft Mode",
+        ],
         "url": f"{SITE_URL}/about",
         "image": f"{SITE_URL}/images/ava.png",
         "email": f"mailto:{AUTHOR_EMAIL}",
         "jobTitle": "Writer & Software Developer",
         "description": (
-            "Ayaan is a writer and T-shaped software developer in Kolkata, India — author of "
-            "Heart in Draft Mode, writing slow-burn letters, Bengali & English fiction, and philosophical essays."
+            "Ayaan (also searched as Ayan, Ayyan, Ayaan Aslam, akaayaan) is a writer and T-shaped software developer "
+            "in Kolkata, India — creator of Heart in Draft Mode, writing slow-burn letters, Bengali & English fiction, "
+            "Urdu/Hindi reflections, and philosophical essays on love and longing."
         ),
         "homeLocation": {"@type": "Place", "name": AUTHOR_LOCATION},
         "sameAs": [
@@ -808,6 +900,8 @@ def prepare_shell_soup(
         soup.head.append(rss_tag)
         sitemap_tag = soup.new_tag("link", rel="sitemap", type="application/xml", title="Sitemap", href="/sitemap.xml")
         soup.head.append(sitemap_tag)
+        search_tag = soup.new_tag("link", rel="search", type="application/opensearchdescription+xml", title=SITE_NAME, href="/opensearch.xml")
+        soup.head.append(search_tag)
 
     upsert_meta(soup, "name", "description", description)
     upsert_meta(soup, "name", "author", AUTHOR_NAME)
@@ -950,7 +1044,40 @@ def build_home_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
                 "@id": f"{SITE_URL}/#website",
                 "url": f"{SITE_URL}/",
                 "name": SITE_NAME,
-                "alternateName": ["Heart in Draft Mode by Ayaan", "Ayaan's Blog"],
+                "alternateName": [
+                    "Heart in Draft Mode",
+                    "heartindraftmode",
+                    "heartindraftmode.me",
+                    "Heart in Draft",
+                    "Heart Draft Mode",
+                    "Hart in Draft Mode",
+                    "Heart in Draft Mode by Ayaan",
+                    "Ayaan's Blog",
+                    "Ayaan Blog",
+                    "Ayan Blog",
+                ],
+                "keywords": [
+                    "Heart in Draft Mode",
+                    "heartindraftmode",
+                    "Ayaan",
+                    "Ayan",
+                    "Ayyan",
+                    "Ayaan Aslam",
+                    "akaayaan",
+                    "Kolkata writer",
+                    "Bengali love story",
+                    "Tilottama",
+                    "Arko",
+                    "Nirabatar Nil Dewal",
+                    "Rupantarer Antarale",
+                    "Agar Shuru Se Shuru",
+                    "philosophical essays on love",
+                ],
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": f"{SITE_URL}/?q={{search_term_string}}#archive",
+                    "query-input": "required name=search_term_string",
+                },
                 "description": (
                     "Heart in Draft Mode by Ayaan — An Analogue Heartbeat in a Binary World. "
                     "Slow-burn letters, Bengali & English fiction, and philosophical essays from Kolkata."
@@ -1094,12 +1221,29 @@ def build_home_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
                             div["style"] = st
                 stack.append(b_copy)
 
-    # Archive section — render ALL 23 posts!
+    # Archive section — render ALL 23 posts + typo-tolerant fuzzy search!
     arch_sec = soup.find(id="archive")
     if arch_sec:
-        sub_p = arch_sec.select_one('[data-framer-name="Header"] p')
+        hdr = arch_sec.select_one('[data-framer-name="Header"]')
+        sub_p = hdr.select_one("p") if hdr else None
         if sub_p:
             sub_p.string = f"All {len(posts)} letters & essays, newest first"
+        if hdr:
+            search_wrap = soup.new_tag("div", attrs={"class": "hidm-archive-search"})
+            s_input = soup.new_tag(
+                "input",
+                attrs={
+                    "id": "hidm-archive-filter",
+                    "type": "search",
+                    "placeholder": "Search letters, tags, Bengali / English titles (typos OK)…",
+                    "aria-label": "Search archive letters",
+                },
+            )
+            s_cnt = soup.new_tag("span", attrs={"id": "hidm-archive-count", "class": "hidm-archive-search-count"})
+            s_cnt.string = f"{len(posts)} of {len(posts)}"
+            search_wrap.append(s_input)
+            search_wrap.append(s_cnt)
+            hdr.append(search_wrap)
 
         row_template = arch_sec.select_one('a[data-framer-name="Archive Row"]')
         if row_template and row_template.parent:
@@ -1111,6 +1255,8 @@ def build_home_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
             for post in posts:
                 r_copy = BeautifulSoup(row_template_html, "html.parser").find("a")
                 r_copy["href"] = f"/letters/{post['slug']}"
+                tags_joined = " ".join(str(t) for t in (post["tags"] or []))
+                r_copy["data-search"] = f"{post['title']} {post['slug'].replace('-', ' ')} {tags_joined} {post['excerpt']} {AUTHOR_NAME}"
                 num_span = r_copy.select_one(".framer-rvg2nm span, .framer-rvg2nm p")
                 if num_span:
                     num_span.string = str(post["number"])
@@ -1440,25 +1586,34 @@ def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]
 
 
 def write_seo_files(posts: List[Dict[str, object]]) -> None:
-    """Generate sitemap.xml, robots.txt, and RSS feed.xml for search engine indexing."""
+    """Generate sitemap.xml, opensearch.xml, robots.txt, and RSS feed.xml for search engine indexing."""
     latest_date = str(posts[0]["date"]) if posts else "2026-06-27"
 
-    # 1. sitemap.xml
+    # 1. sitemap.xml (W3C Sitemap + Google Image Sitemap + xhtml alternate)
     url_entries = [
         f"""  <url>
     <loc>{SITE_URL}/</loc>
     <lastmod>{latest_date}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}/"/>
+    <image:image>
+      <image:loc>{SITE_URL}/images/ava.png</image:loc>
+      <image:title>{SITE_NAME} — {AUTHOR_NAME}</image:title>
+      <image:caption>{SITE_NAME} (Heart in Draft Mode) by {AUTHOR_NAME} in {AUTHOR_LOCATION}</image:caption>
+    </image:image>
   </url>""",
         f"""  <url>
     <loc>{SITE_URL}/about</loc>
     <lastmod>{latest_date}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}/about"/>
     <image:image>
       <image:loc>{SITE_URL}/images/ava.png</image:loc>
-      <image:title>{AUTHOR_NAME} — {SITE_NAME}</image:title>
+      <image:title>About {AUTHOR_NAME} — {SITE_NAME}</image:title>
+      <image:caption>{AUTHOR_NAME} (Ayan, Ayaan Aslam) — Writer and developer in {AUTHOR_LOCATION}</image:caption>
     </image:image>
   </url>""",
         f"""  <url>
@@ -1472,15 +1627,20 @@ def write_seo_files(posts: List[Dict[str, object]]) -> None:
     for p in posts:
         cover_abs = f"{SITE_URL}{str(p['cover']).split('?')[0]}"
         title_esc = html_lib.escape(str(p["title"]))
+        tags_str = ", ".join(str(t) for t in (p["tags"] or []))
+        caption_esc = html_lib.escape(f"{p['title']} — {AUTHOR_NAME} ({SITE_NAME}) · {tags_str}")
+        post_url = f"{SITE_URL}/letters/{p['slug']}"
         url_entries.append(
             f"""  <url>
-    <loc>{SITE_URL}/letters/{p['slug']}</loc>
+    <loc>{post_url}</loc>
     <lastmod>{p['date']}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="{post_url}"/>
     <image:image>
       <image:loc>{html_lib.escape(cover_abs)}</image:loc>
       <image:title>{title_esc}</image:title>
+      <image:caption>{caption_esc}</image:caption>
     </image:image>
   </url>"""
         )
@@ -1488,13 +1648,29 @@ def write_seo_files(posts: List[Dict[str, object]]) -> None:
     sitemap_xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+        '        xmlns:xhtml="http://www.w3.org/1999/xhtml"\n'
         '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
         + "\n".join(url_entries)
         + "\n</urlset>\n"
     )
     (OUTPUT_DIR / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
 
-    # 2. robots.txt
+    # 2. opensearch.xml (search engine discovery)
+    opensearch_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>{SITE_NAME}</ShortName>
+  <Description>Search letters, Bengali &amp; English stories, and essays by {AUTHOR_NAME} on {SITE_NAME}.</Description>
+  <Tags>Ayaan Ayan Heart in Draft Mode Kolkata Bengali Literature Philosophy</Tags>
+  <Contact>{AUTHOR_EMAIL}</Contact>
+  <Url type="text/html" template="{SITE_URL}/?q={{searchTerms}}#archive"/>
+  <Image height="64" width="64" type="image/png">{SITE_URL}/images/ava.png</Image>
+  <InputEncoding>UTF-8</InputEncoding>
+  <OutputEncoding>UTF-8</OutputEncoding>
+</OpenSearchDescription>
+"""
+    (OUTPUT_DIR / "opensearch.xml").write_text(opensearch_xml, encoding="utf-8")
+
+    # 3. robots.txt
     robots_txt = (
         "# robots.txt for Heart in Draft Mode — Ayaan\n"
         "User-agent: *\n"
