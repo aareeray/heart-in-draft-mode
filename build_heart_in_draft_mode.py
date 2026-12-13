@@ -13,6 +13,7 @@ hydration so all 23 posts render directly with lightweight vanilla JS.
 
 from __future__ import annotations
 
+import hashlib
 import html as html_lib
 import json
 import re
@@ -1196,10 +1197,10 @@ a.framer-nbjh6z:hover .hidm-book-inner {
   border: 1px solid rgba(22, 20, 18, 0.14);
 }
 .hidm-series-kicker {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Tiro Bangla", sans-serif;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--token-sOPqJHfMr, #e8501c);
   margin-bottom: 6px;
@@ -1207,36 +1208,38 @@ a.framer-nbjh6z:hover .hidm-book-inner {
 .hidm-series-title {
   font-family: "Instrument Serif", "Tiro Bangla", Georgia, serif;
   font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: normal;
   color: var(--token-m29CqtcFk, #161412);
   margin: 0 0 12px;
 }
 .hidm-series-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 .hidm-story-faq {
-  margin-top: 26px;
+  margin-top: 24px;
   padding: 18px 20px;
   border-radius: 6px;
-  background: rgba(239, 230, 218, 0.45);
-  border: 1px solid rgba(22, 20, 18, 0.1);
+  background: rgba(239, 230, 218, 0.52);
+  border: 1px solid rgba(22, 20, 18, 0.12);
 }
 .hidm-story-faq-title {
   font-family: "Inter", "Tiro Bangla", sans-serif;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.62));
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.65));
   margin: 0 0 8px;
 }
-.hidm-story-faq p {
-  font-family: "Newsreader", "Tiro Bangla", Georgia, serif;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.78));
-  margin: 0 0 12px;
+[data-framer-name="Body"] .hidm-story-faq > p {
+  font-family: "Newsreader", "Tiro Bangla", Georgia, serif !important;
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.78)) !important;
+  margin: 0 0 12px !important;
 }
 .hidm-story-faq details {
   border-top: 1px solid rgba(22, 20, 18, 0.1);
@@ -1244,32 +1247,60 @@ a.framer-nbjh6z:hover .hidm-book-inner {
 }
 .hidm-story-faq summary {
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   font-family: "Newsreader", "Tiro Bangla", Georgia, serif;
   font-size: 15.5px;
   font-weight: 600;
+  line-height: 1.45;
   color: var(--token-m29CqtcFk, #161412);
   list-style: none;
 }
-.hidm-story-faq details p {
-  margin: 8px 0 2px;
-  font-size: 14.5px;
+.hidm-story-faq summary::-webkit-details-marker {
+  display: none;
+}
+.hidm-story-faq summary::after {
+  content: "+";
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--token-sOPqJHfMr, #e8501c);
+  flex-shrink: 0;
+}
+.hidm-story-faq details[open] summary::after {
+  content: "−";
+}
+[data-framer-name="Body"] .hidm-story-faq details p {
+  margin: 8px 0 2px !important;
+  font-size: 14.5px !important;
+  line-height: 1.6 !important;
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.75)) !important;
 }
 .hidm-related-section {
   margin-top: 32px;
   padding-top: 24px;
   border-top: 1px solid rgba(22, 20, 18, 0.12);
 }
-.hidm-related-heading {
-  font-family: "Instrument Serif", "Tiro Bangla", Georgia, serif;
-  font-size: 26px;
-  font-weight: 400;
-  color: var(--token-m29CqtcFk, #161412);
-  margin: 0 0 16px;
+[data-framer-name="Body"] .hidm-related-heading {
+  font-family: "Instrument Serif", "Tiro Bangla", "Noto Serif Bengali", Georgia, serif !important;
+  font-size: 26px !important;
+  line-height: 1.3 !important;
+  letter-spacing: normal !important;
+  font-weight: 400 !important;
+  color: var(--token-m29CqtcFk, #161412) !important;
+  margin: 0 0 16px !important;
 }
 .hidm-related-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+}
+@media (max-width: 720px) {
+  .hidm-related-grid {
+    grid-template-columns: 1fr;
+  }
 }
 """
     (OUTPUT_DIR / "assets" / "prose.css").write_text(prose_css.strip() + "\n", encoding="utf-8")
@@ -1683,12 +1714,16 @@ def prepare_shell_soup(
         if not img.has_attr("decoding"):
             img["decoding"] = "async"
 
-    # Inject prose CSS + vanilla runtime JS
+    # Inject prose CSS + vanilla runtime JS with content-hash cache-busting
+    css_bytes = (OUTPUT_DIR / "assets" / "prose.css").read_bytes() if (OUTPUT_DIR / "assets" / "prose.css").is_file() else b""
+    js_bytes = (OUTPUT_DIR / "assets" / "site.js").read_bytes() if (OUTPUT_DIR / "assets" / "site.js").is_file() else b""
+    css_v = hashlib.md5(css_bytes).hexdigest()[:8]
+    js_v = hashlib.md5(js_bytes).hexdigest()[:8]
     if soup.head:
-        css_tag = soup.new_tag("link", rel="stylesheet", href="/assets/prose.css")
+        css_tag = soup.new_tag("link", rel="stylesheet", href=f"/assets/prose.css?v={css_v}")
         soup.head.append(css_tag)
     if soup.body:
-        js_tag = soup.new_tag("script", src="/assets/site.js", defer=True)
+        js_tag = soup.new_tag("script", src=f"/assets/site.js?v={js_v}", defer=True)
         soup.body.append(js_tag)
 
     return soup
@@ -2421,7 +2456,7 @@ def build_hub_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
                 search_attr = html_lib.escape(f"{p['title']} {str(p['slug']).replace('-', ' ')} {tags_joined} {excerpt_clean} {AUTHOR_NAME}")
                 cards_html.append(
                     f'<a class="hidm-hub-card" href="/letters/{html_lib.escape(str(p["slug"]))}" data-search="{search_attr}">'
-                    f'<img src="{html_lib.escape(str(p.get("og_cover") or p["cover"]))}" alt="{html_lib.escape(str(p["title"]))}" decoding="async">'
+                    f'<img src="{html_lib.escape(str(p["cover"]))}" alt="{html_lib.escape(str(p["title"]))}" decoding="async">'
                     f'<div class="hidm-hub-card-body">'
                     f'<div class="hidm-hub-card-meta"><span>#{html_lib.escape(str(p["number"]))}</span><span>·</span><span>{html_lib.escape(str(p["category"]))}</span><span>·</span><span>{html_lib.escape(str(p["date_short"]))}</span><span>·</span><span style="white-space:nowrap">{p["read_min"]} min</span></div>'
                     f'<h2 class="hidm-hub-card-title">{html_lib.escape(str(p["title"]))}</h2>'
@@ -2670,7 +2705,7 @@ def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]
                 if rel_posts:
                     rel_cards = []
                     for rp in rel_posts:
-                        rp_img = str(rp.get("og_cover") or rp["cover"])
+                        rp_img = str(rp["cover"])
                         rel_cards.append(
                             f'<a class="hidm-hub-card" href="/letters/{html_lib.escape(str(rp["slug"]))}">'
                             f'<img src="{html_lib.escape(rp_img)}" alt="{html_lib.escape(str(rp["title"]))}" decoding="async">'
