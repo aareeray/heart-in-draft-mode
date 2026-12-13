@@ -357,6 +357,7 @@ def load_all_posts() -> List[Dict[str, object]]:
                 "title": title,
                 "slug": slug,
                 "date": date_str,
+                "sort_key": str(meta.get("order") or date_str),
                 "date_long": format_date_long(date_str),
                 "date_short": format_date_short(date_str),
                 "tags": tags,
@@ -371,8 +372,8 @@ def load_all_posts() -> List[Dict[str, object]]:
             }
         )
 
-    # Sort newest-first (matching posts-en.data.mts)
-    posts.sort(key=lambda p: str(p["date"]), reverse=True)
+    # Sort newest-first (with explicit order timestamp tie-breaker)
+    posts.sort(key=lambda p: str(p.get("sort_key") or p["date"]), reverse=True)
     # Re-assign diverse covers cleanly to top 6 so the 3D stack has varied photography
     for i, post in enumerate(posts):
         if post["cover"].startswith("/images/yN6F") or post["cover"].startswith("/images/WmGi") or post["cover"].startswith("/images/eWyj") or post["cover"].startswith("/images/rpV1") or post["cover"].startswith("/images/gh1B") or post["cover"].startswith("/images/IbAZ"):
@@ -1217,15 +1218,26 @@ def build_home_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
                 "keywords": [
                     "Heart in Draft Mode",
                     "heartindraftmode",
+                    "Heart in Draftt Mode",
+                    "Hart in Draft Mode",
                     "Ayaan",
                     "Ayan",
                     "Ayyan",
                     "Ayaan Aslam",
+                    "aareeray",
                     "akaayaan",
                     "Kolkata writer",
                     "Bengali love story",
+                    "Bengali literature",
                     "Tilottama",
                     "Arko",
+                    "Bidhatar Nirabata O Saralatar Danda",
+                    "বিধাতার নীরবতা ও সরলতার দণ্ড",
+                    "Harano Alor Prohore",
+                    "হারানো আলোর প্রহরে",
+                    "Dil Ke Do Kinare",
+                    "Obhimaner Godhuli",
+                    "অভিমানের গোধূলি",
                     "Nirabatar Nil Dewal",
                     "Rupantarer Antarale",
                     "Agar Shuru Se Shuru",
@@ -1269,7 +1281,7 @@ def build_home_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
         canonical_path="/",
         og_type="website",
         image_path="/images/bg.jpg" if (OUTPUT_DIR / "images" / "bg.jpg").is_file() else "/images/ava.png",
-        keywords="Heart in Draft Mode, Ayaan, Ayaan blog, Ayaan Kolkata, Heart in Draft Mode Ayaan, Bengali literature, philosophical essays, love letters",
+        keywords="Heart in Draft Mode, heartindraftmode, Hart in Draft Mode, Ayaan, Ayan, Ayyan, Ayaan Aslam, aareeray, Ayaan blog, Ayaan Kolkata, Heart in Draft Mode Ayaan, Bengali literature, বিধাতার নীরবতা ও সরলতার দণ্ড, হারানো আলোর প্রহরে, অভিমানের গোধূলি, Dil Ke Do Kinare, philosophical essays, love letters",
         json_ld=home_ld,
     )
     rebrand_chrome(soup, posts, pinned)
@@ -1752,14 +1764,14 @@ def write_seo_files(posts: List[Dict[str, object]]) -> None:
         f"""  <url>
     <loc>{SITE_URL}/</loc>
     <lastmod>{latest_date}</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}/"/>
     <image:image>
       <image:loc>{SITE_URL}/images/ava.png</image:loc>
-      <image:title>{SITE_NAME} — {AUTHOR_NAME}</image:title>
-      <image:caption>{SITE_NAME} (Heart in Draft Mode) by {AUTHOR_NAME} in {AUTHOR_LOCATION}</image:caption>
+      <image:title>{SITE_NAME} — {AUTHOR_NAME} (aareeray)</image:title>
+      <image:caption>{SITE_NAME} by {AUTHOR_NAME} (aareeray, Ayaan Aslam) in {AUTHOR_LOCATION}</image:caption>
     </image:image>
   </url>""",
         f"""  <url>
