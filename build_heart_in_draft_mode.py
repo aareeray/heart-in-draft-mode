@@ -42,6 +42,18 @@ AUTHOR_EMAIL = "teamoayaan@gmail.com"
 SOCIAL_INSTAGRAM = "https://www.instagram.com/aareeray/?utm_source=ig_web_button_share_sheet"
 SOCIAL_X = "https://x.com/aareeray"
 SOCIAL_GITHUB = "https://github.com/aslam-byte"
+INDEXNOW_KEY = "a7e8501c9b4f2d3e8c1a6f40b5d9e217"
+
+MONER_MAYA_SERIES = [
+    "unfinished-love-architecture",
+    "a-moment-or-life",
+    "nirabatar-nil-dewal",
+    "rupantarer-antarale-o-sattar-avokhoy",
+    "obhimaner-godhuli",
+    "obhimaner-godhuli-part-2",
+    "harano-alor-prohore",
+    "bidhatar-nirabata-o-saralatar-danda",
+]
 
 COVER_IMAGES = [
     "/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg?width=2400&height=1536",
@@ -405,6 +417,24 @@ def hubs_for_post(post: Dict[str, object]) -> List[Dict[str, object]]:
     return matched
 
 
+def related_posts_for(post: Dict[str, object], posts: List[Dict[str, object]], limit: int = 3) -> List[Dict[str, object]]:
+    slug = str(post.get("slug") or "")
+    my_tags = set(str(t) for t in (post.get("tags") or []))
+    my_hubs = {str(h["slug"]) for h in hubs_for_post(post)}
+    scored: List[Tuple[int, Dict[str, object]]] = []
+    for cand in posts:
+        if cand["slug"] == slug:
+            continue
+        c_tags = set(str(t) for t in (cand.get("tags") or []))
+        c_hubs = {str(h["slug"]) for h in hubs_for_post(cand)}
+        score = len(my_tags & c_tags) * 3 + len(my_hubs & c_hubs) * 2
+        if cand.get("lang") == post.get("lang"):
+            score += 2
+        scored.append((score, cand))
+    scored.sort(key=lambda item: (-item[0], str(item[1].get("sort_key") or item[1]["date"])), reverse=False)
+    return [c for _, c in scored[:limit]]
+
+
 def download_optional(url: str, rel_dest: str) -> None:
     dest = OUTPUT_DIR / rel_dest
     if dest.exists():
@@ -686,6 +716,7 @@ def load_all_posts() -> List[Dict[str, object]]:
             excerpt_raw = str(meta.get("description") or "").strip()
         if not excerpt_raw:
             excerpt_raw = strip_html_tags(body[:400])
+        excerpt_raw = re.sub(r"।(\s*।)+", "।", excerpt_raw).strip()
         if len(excerpt_raw) > 220:
             excerpt_raw = excerpt_raw[:217].rsplit(" ", 1)[0] + "…"
 
@@ -727,6 +758,8 @@ def load_all_posts() -> List[Dict[str, object]]:
         if post["cover"].startswith("/images/yN6F") or post["cover"].startswith("/images/WmGi") or post["cover"].startswith("/images/eWyj") or post["cover"].startswith("/images/rpV1") or post["cover"].startswith("/images/gh1B") or post["cover"].startswith("/images/IbAZ"):
             post["cover"] = COVER_IMAGES[i % 6]
         post["number"] = f"{i + 1:02d}"
+        custom_og = OUTPUT_DIR / "images" / "covers" / f"{post['slug']}.jpg"
+        post["og_cover"] = f"/images/covers/{post['slug']}.jpg" if custom_og.is_file() else post["cover"]
     return posts
 
 
@@ -1113,7 +1146,8 @@ a.framer-nbjh6z:hover .hidm-book-inner {
 }
 .hidm-hub-card img {
   width: 100%;
-  height: 168px;
+  height: auto;
+  aspect-ratio: 1200 / 630;
   object-fit: cover;
   display: block;
 }
@@ -1153,6 +1187,89 @@ a.framer-nbjh6z:hover .hidm-book-inner {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+.hidm-series-box {
+  margin-top: 32px;
+  padding: 20px 22px;
+  border-radius: 6px;
+  background: #F6EFE6;
+  border: 1px solid rgba(22, 20, 18, 0.14);
+}
+.hidm-series-kicker {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--token-sOPqJHfMr, #e8501c);
+  margin-bottom: 6px;
+}
+.hidm-series-title {
+  font-family: "Instrument Serif", "Tiro Bangla", Georgia, serif;
+  font-size: 22px;
+  color: var(--token-m29CqtcFk, #161412);
+  margin: 0 0 12px;
+}
+.hidm-series-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hidm-story-faq {
+  margin-top: 26px;
+  padding: 18px 20px;
+  border-radius: 6px;
+  background: rgba(239, 230, 218, 0.45);
+  border: 1px solid rgba(22, 20, 18, 0.1);
+}
+.hidm-story-faq-title {
+  font-family: "Inter", "Tiro Bangla", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.62));
+  margin: 0 0 8px;
+}
+.hidm-story-faq p {
+  font-family: "Newsreader", "Tiro Bangla", Georgia, serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.78));
+  margin: 0 0 12px;
+}
+.hidm-story-faq details {
+  border-top: 1px solid rgba(22, 20, 18, 0.1);
+  padding: 10px 0;
+}
+.hidm-story-faq summary {
+  cursor: pointer;
+  font-family: "Newsreader", "Tiro Bangla", Georgia, serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--token-m29CqtcFk, #161412);
+  list-style: none;
+}
+.hidm-story-faq details p {
+  margin: 8px 0 2px;
+  font-size: 14.5px;
+}
+.hidm-related-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(22, 20, 18, 0.12);
+}
+.hidm-related-heading {
+  font-family: "Instrument Serif", "Tiro Bangla", Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--token-m29CqtcFk, #161412);
+  margin: 0 0 16px;
+}
+.hidm-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
 }
 """
     (OUTPUT_DIR / "assets" / "prose.css").write_text(prose_css.strip() + "\n", encoding="utf-8")
@@ -1514,6 +1631,14 @@ def prepare_shell_soup(
         soup.head.append(sitemap_tag)
         search_tag = soup.new_tag("link", rel="search", type="application/opensearchdescription+xml", title=SITE_NAME, href="/opensearch.xml")
         soup.head.append(search_tag)
+        for preload_font in (
+            "/fonts/gstatic/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-2zcZj1bIkNo.woff2",
+            "/fonts/google/gf_09_IFSgHe1Tm95E3O8b5i2V8PGo80Luuw.woff2",
+        ):
+            if (OUTPUT_DIR / preload_font.lstrip("/")).is_file():
+                soup.head.append(
+                    soup.new_tag("link", rel="preload", **{"as": "font", "href": preload_font, "type": "font/woff2", "crossorigin": ""})
+                )
 
     upsert_meta(soup, "name", "description", description)
     upsert_meta(soup, "name", "author", AUTHOR_NAME)
@@ -1551,10 +1676,12 @@ def prepare_shell_soup(
             if "icon" in rel or "apple-touch-icon" in rel:
                 lnk["href"] = "/images/ava.png"
 
-    # Ensure all images load eagerly
+    # Ensure all images load cleanly with async decode on cards
     for img in soup.find_all("img"):
         if img.has_attr("loading"):
             del img["loading"]
+        if not img.has_attr("decoding"):
+            img["decoding"] = "async"
 
     # Inject prose CSS + vanilla runtime JS
     if soup.head:
@@ -2294,7 +2421,7 @@ def build_hub_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
                 search_attr = html_lib.escape(f"{p['title']} {str(p['slug']).replace('-', ' ')} {tags_joined} {excerpt_clean} {AUTHOR_NAME}")
                 cards_html.append(
                     f'<a class="hidm-hub-card" href="/letters/{html_lib.escape(str(p["slug"]))}" data-search="{search_attr}">'
-                    f'<img src="{html_lib.escape(str(p["cover"]))}" alt="{html_lib.escape(str(p["title"]))}">'
+                    f'<img src="{html_lib.escape(str(p.get("og_cover") or p["cover"]))}" alt="{html_lib.escape(str(p["title"]))}" decoding="async">'
                     f'<div class="hidm-hub-card-body">'
                     f'<div class="hidm-hub-card-meta"><span>#{html_lib.escape(str(p["number"]))}</span><span>·</span><span>{html_lib.escape(str(p["category"]))}</span><span>·</span><span>{html_lib.escape(str(p["date_short"]))}</span><span>·</span><span style="white-space:nowrap">{p["read_min"]} min</span></div>'
                     f'<h2 class="hidm-hub-card-title">{html_lib.escape(str(p["title"]))}</h2>'
@@ -2337,16 +2464,28 @@ def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]
 
     for idx, post in enumerate(posts):
         post_url = f"{SITE_URL}/letters/{post['slug']}"
-        cover_abs = f"{SITE_URL}{str(post['cover']).split('?')[0]}"
+        og_img_path = str(post.get("og_cover") or post["cover"])
+        cover_abs = f"{SITE_URL}{og_img_path.split('?')[0]}"
         tags_list = [str(t) for t in post["tags"]] if isinstance(post["tags"], list) else []
         post_hubs = hubs_for_post(post)
         primary_hub = post_hubs[0]
         post_lang = str(post.get("lang") or "en")
-        kw_str = ", ".join([AUTHOR_NAME, SITE_NAME, "Heart in Draft Mode"] + tags_list + [str(h["label"]) for h in post_hubs])
+        kw_str = ", ".join([AUTHOR_NAME, SITE_NAME, "Heart in Draft Mode", "Bengali Blog", "Bangla Blog"] + tags_list + [str(h["label"]) for h in post_hubs])
         page_title = (
             f"{post['title']} — বাংলা গল্প ও অনুভূতি | {AUTHOR_NAME}"
             if post_lang == "bn"
             else f"{post['title']} — {AUTHOR_NAME} | {SITE_NAME}"
+        )
+        faq_q1 = f"What is \"{post['title']}\" about?"
+        faq_a1 = str(post["description"])
+        faq_q2 = (
+            f"Who wrote \"{post['title']}\" and where can I read more Bangla golpo like this?"
+            if post_lang == "bn"
+            else f"Who wrote \"{post['title']}\" and which series does it belong to?"
+        )
+        faq_a2 = (
+            f"\"{post['title']}\" is written by {AUTHOR_NAME} (Ayaan Aslam, aareeray) from {AUTHOR_LOCATION} on {SITE_NAME} ({SITE_URL}). "
+            f"It belongs to the {primary_hub['label']} collection alongside {len(posts)} letters, Bengali love stories (বাংলা প্রেমের গল্প), and essays."
         )
         post_ld = {
             "@context": "https://schema.org",
@@ -2381,9 +2520,26 @@ def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]
                         {"@type": "ListItem", "position": 4, "name": str(post["title"]), "item": post_url},
                     ],
                 },
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": faq_q1,
+                            "acceptedAnswer": {"@type": "Answer", "text": faq_a1},
+                        },
+                        {
+                            "@type": "Question",
+                            "name": faq_q2,
+                            "acceptedAnswer": {"@type": "Answer", "text": faq_a2},
+                        },
+                    ],
+                },
             ],
         }
         extra_meta = [
+            ("property", "og:image:width", "1200"),
+            ("property", "og:image:height", "630"),
             ("property", "article:published_time", str(post["date"])),
             ("property", "article:author", AUTHOR_NAME),
             ("property", "article:section", str(post["category"])),
@@ -2395,7 +2551,7 @@ def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]
             str(post["description"]),
             canonical_path=f"/letters/{post['slug']}",
             og_type="article",
-            image_path=str(post["cover"]),
+            image_path=og_img_path,
             keywords=kw_str,
             json_ld=post_ld,
             extra_meta=extra_meta,
@@ -2428,11 +2584,13 @@ def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]
                 if byline:
                     byline.string = AUTHOR_NAME
 
-            # Cover image
+            # Cover image (set high LCP fetchpriority)
             cover_img = article.select_one('[data-framer-name="Cover"] img')
             if cover_img:
                 cover_img["src"] = str(post["cover"])
                 cover_img["alt"] = str(post["title"])
+                cover_img["fetchpriority"] = "high"
+                cover_img["decoding"] = "sync"
                 if cover_img.has_attr("srcset"):
                     del cover_img["srcset"]
 
@@ -2461,6 +2619,75 @@ def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]
                 all_a.string = f"All {len(posts)} Letters →"
                 topics_bar.append(all_a)
                 body_div.append(topics_bar)
+
+                # Moner Maya Series navigation chain (when applicable)
+                if str(post["slug"]) in MONER_MAYA_SERIES:
+                    pos = MONER_MAYA_SERIES.index(str(post["slug"]))
+                    by_slug = {str(x["slug"]): x for x in posts}
+                    prev_ep = by_slug.get(MONER_MAYA_SERIES[pos - 1]) if pos > 0 else None
+                    next_ep = by_slug.get(MONER_MAYA_SERIES[pos + 1]) if pos + 1 < len(MONER_MAYA_SERIES) else None
+                    series_links_html = []
+                    if prev_ep:
+                        series_links_html.append(
+                            f'<a class="hidm-hub-pill" href="/letters/{html_lib.escape(str(prev_ep["slug"]))}">← Prev Episode: {html_lib.escape(str(prev_ep["title"]))}</a>'
+                        )
+                    if next_ep:
+                        series_links_html.append(
+                            f'<a class="hidm-hub-pill is-active" href="/letters/{html_lib.escape(str(next_ep["slug"]))}">Next Episode: {html_lib.escape(str(next_ep["title"]))} →</a>'
+                        )
+                    series_links_html.append('<a class="hidm-hub-pill" href="/topics/moner-maya">Full Moner Maya Series (8 Parts)</a>')
+                    series_node = BeautifulSoup(
+                        f'<div class="hidm-series-box">'
+                        f'<div class="hidm-series-kicker">মনের মায়া সিরিজ · Part {pos + 1} of {len(MONER_MAYA_SERIES)}</div>'
+                        f'<div class="hidm-series-title">Moner Maya &amp; Tilottama Series Reading Order</div>'
+                        f'<div class="hidm-series-links">{"".join(series_links_html)}</div>'
+                        f'</div>',
+                        "html.parser",
+                    ).find("div")
+                    if series_node:
+                        body_div.append(series_node)
+
+                # Visible Banglish + Bengali Synopsis & FAQ card
+                tags_joined_clean = ", ".join(tags_list[:5]) if tags_list else str(post["category"])
+                synopsis_copy = (
+                    f"গল্প পরিচিতি: '{post['title']}' by {AUTHOR_NAME} ({AUTHOR_LOCATION}) · {post['read_min']} min read in "
+                    f"{primary_hub['label']} (Bangla Blog / বাংলা গল্প · {tags_joined_clean})."
+                )
+                faq_node = BeautifulSoup(
+                    f'<div class="hidm-story-faq">'
+                    f'<div class="hidm-story-faq-title">Story Synopsis &amp; Reader Notes · গল্প পরিচিতি</div>'
+                    f'<p>{html_lib.escape(synopsis_copy)}</p>'
+                    f'<details><summary>{html_lib.escape(faq_q1)}</summary><p>{html_lib.escape(faq_a1)}</p></details>'
+                    f'<details><summary>{html_lib.escape(faq_q2)}</summary><p>{html_lib.escape(faq_a2)}</p></details>'
+                    f'</div>',
+                    "html.parser",
+                ).find("div")
+                if faq_node:
+                    body_div.append(faq_node)
+
+                # 3 Related Stories cards
+                rel_posts = related_posts_for(post, posts, limit=3)
+                if rel_posts:
+                    rel_cards = []
+                    for rp in rel_posts:
+                        rp_img = str(rp.get("og_cover") or rp["cover"])
+                        rel_cards.append(
+                            f'<a class="hidm-hub-card" href="/letters/{html_lib.escape(str(rp["slug"]))}">'
+                            f'<img src="{html_lib.escape(rp_img)}" alt="{html_lib.escape(str(rp["title"]))}" decoding="async">'
+                            f'<div class="hidm-hub-card-body">'
+                            f'<div class="hidm-hub-card-meta"><span>{html_lib.escape(str(rp["category"]))}</span><span>·</span><span style="white-space:nowrap">{rp["read_min"]} min</span></div>'
+                            f'<h4 class="hidm-hub-card-title" style="font-size:19px">{html_lib.escape(str(rp["title"]))}</h4>'
+                            f'</div></a>'
+                        )
+                    rel_node = BeautifulSoup(
+                        f'<section class="hidm-related-section" aria-label="Related letters and stories">'
+                        f'<h3 class="hidm-related-heading">Continue Reading · আরও পড়ুন</h3>'
+                        f'<div class="hidm-related-grid">{"".join(rel_cards)}</div>'
+                        f'</section>',
+                        "html.parser",
+                    ).find("section")
+                    if rel_node:
+                        body_div.append(rel_node)
 
             # Sign-off
             signoff = article.select_one('[data-framer-name="Sign-off"]')
@@ -2602,7 +2829,8 @@ def write_seo_files(posts: List[Dict[str, object]]) -> None:
     ]
 
     for p in posts:
-        cover_abs = f"{SITE_URL}{str(p['cover']).split('?')[0]}"
+        og_p = str(p.get("og_cover") or p["cover"])
+        cover_abs = f"{SITE_URL}{og_p.split('?')[0]}"
         title_esc = html_lib.escape(str(p["title"]))
         tags_str = ", ".join(str(t) for t in (p["tags"] or []))
         caption_esc = html_lib.escape(f"{p['title']} — {AUTHOR_NAME} ({SITE_NAME}) · {tags_str}")
@@ -2656,6 +2884,9 @@ def write_seo_files(posts: List[Dict[str, object]]) -> None:
         f"Sitemap: {SITE_URL}/sitemap.xml\n"
     )
     (OUTPUT_DIR / "robots.txt").write_text(robots_txt, encoding="utf-8")
+
+    # 3b. IndexNow key file (instant Bing / DuckDuckGo / Yandex indexing)
+    (OUTPUT_DIR / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
 
     # 3. feed.xml (RSS 2.0)
     rss_items = []

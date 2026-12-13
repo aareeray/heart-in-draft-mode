@@ -23,7 +23,8 @@
     "lang": "bn",
     "cover": "/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg?width=2400&height=1536",
     "source_file": "en\\posts\\2026\\12\\bidhatar-nirabata-o-saralatar-danda.md",
-    "number": "01"
+    "number": "01",
+    "og_cover": "/images/covers/bidhatar-nirabata-o-saralatar-danda.jpg"
   },
   {
     "title": "হারানো আলোর প্রহরে",
@@ -41,14 +42,15 @@
       "Ayaan"
     ],
     "category": "Bengali Literature",
-    "excerpt": "একটি ভাঙা মনের আত্মকথন। ।",
+    "excerpt": "একটি ভাঙা মনের আত্মকথন।",
     "description": "একটি ভাঙা মনের আত্মকথন।",
     "read_min": 27,
     "word_count": 5377,
     "lang": "bn",
     "cover": "/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg?width=2400&height=3600",
     "source_file": "en\\posts\\2026\\12\\harano-alor-prohore.md",
-    "number": "02"
+    "number": "02",
+    "og_cover": "/images/covers/harano-alor-prohore.jpg"
   },
   {
     "title": "Dil Ke Do Kinare: Apnapan Ya Azaadi?",
@@ -73,7 +75,8 @@
     "lang": "en",
     "cover": "/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2026\\12\\dil-ke-do-kinare-apnapan-ya-azaadi.md",
-    "number": "03"
+    "number": "03",
+    "og_cover": "/images/covers/dil-ke-do-kinare-apnapan-ya-azaadi.jpg"
   },
   {
     "title": "অভিমানের গোধূলি (দ্বিতীয় পর্ব)",
@@ -98,7 +101,8 @@
     "lang": "bn",
     "cover": "/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2026\\12\\obhimaner-godhuli-part-2.md",
-    "number": "04"
+    "number": "04",
+    "og_cover": "/images/covers/obhimaner-godhuli-part-2.jpg"
   },
   {
     "title": "অভিমানের গোধূলি",
@@ -123,7 +127,8 @@
     "lang": "bn",
     "cover": "/images/gh1B2kEvKbfcOglTeyCVos5Ahc.jpg?width=2400&height=4276",
     "source_file": "en\\posts\\2026\\12\\obhimaner-godhuli.md",
-    "number": "05"
+    "number": "05",
+    "og_cover": "/images/covers/obhimaner-godhuli.jpg"
   },
   {
     "title": "নীরবতার নীল দেওয়াল",
@@ -149,7 +154,8 @@
     "lang": "bn",
     "cover": "/images/IbAZH9kuCGTtejFwdvuMoZNU.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2026\\06\\nirabatar-nil-dewal.md",
-    "number": "06"
+    "number": "06",
+    "og_cover": "/images/covers/nirabatar-nil-dewal.jpg"
   },
   {
     "title": "রূপান্তরের অন্তরালে ও সত্তার অবক্ষয়",
@@ -175,7 +181,8 @@
     "lang": "bn",
     "cover": "/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg?width=2400&height=1536",
     "source_file": "en\\posts\\2026\\06\\rupantarer-antarale-o-sattar-avokhoy.md",
-    "number": "07"
+    "number": "07",
+    "og_cover": "/images/covers/rupantarer-antarale-o-sattar-avokhoy.jpg"
   },
   {
     "title": "A Moment, Or A Life | মুহূর্ত নাকি জীবন",
@@ -200,7 +207,8 @@
     "lang": "en",
     "cover": "/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg?width=2400&height=3600",
     "source_file": "en\\posts\\2026\\06\\a-moment-or-life.md",
-    "number": "08"
+    "number": "08",
+    "og_cover": "/images/covers/a-moment-or-life.jpg"
   },
   {
     "title": "অসমাপ্ত ভালোবাসার স্থাপত্য",
@@ -225,7 +233,8 @@
     "lang": "bn",
     "cover": "/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2026\\06\\unfinished-love-architecture.md",
-    "number": "09"
+    "number": "09",
+    "og_cover": "/images/covers/unfinished-love-architecture.jpg"
   },
   {
     "title": "Agar Shuru Se Shuru Karu - Ek Adhoori Mohabbat Ka Sawaal",
@@ -251,7 +260,8 @@
     "lang": "en",
     "cover": "/images/agarsurusesuru.png",
     "source_file": "en\\posts\\2026\\05\\Agar suru se suru.md",
-    "number": "10"
+    "number": "10",
+    "og_cover": "/images/covers/agar-suru-se-suru.jpg"
   },
   {
     "title": "Men in Love - The Quiet Tenderness of a Man Who Has Found His Person",
@@ -276,7 +286,8 @@
     "lang": "en",
     "cover": "/images/men-in-love.jpg",
     "source_file": "en\\posts\\2026\\05\\men in love.md",
-    "number": "11"
+    "number": "11",
+    "og_cover": "/images/covers/men-in-love.jpg"
   },
   {
     "title": "I Will Love You as the Sunflower Loves the Sun",
@@ -303,7 +314,8 @@
     "lang": "en",
     "cover": "/images/IbAZH9kuCGTtejFwdvuMoZNU.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2026\\04\\i will love you like sunflower.md",
-    "number": "12"
+    "number": "12",
+    "og_cover": "/images/covers/i-will-love-you-like-sunflower.jpg"
   },
   {
     "title": "যদি ভালোবাসায় বিশ্বাস না-ই থাকে  -  তাহলে এখনো কেন অপেক্ষা করছি?",
@@ -328,7 +340,8 @@
     "lang": "bn",
     "cover": "/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg?width=2400&height=1536",
     "source_file": "en\\posts\\2026\\04\\If i don't believe in love.md",
-    "number": "13"
+    "number": "13",
+    "og_cover": "/images/covers/if-i-don-t-believe-in-love.jpg"
   },
   {
     "title": "A Quiet Hunger - আমার নীরব দহন, স্বীকারোক্তি",
@@ -353,7 +366,8 @@
     "lang": "bn",
     "cover": "/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg?width=2400&height=3600",
     "source_file": "en\\posts\\2026\\04\\A Quiet Hunger.md",
-    "number": "14"
+    "number": "14",
+    "og_cover": "/images/covers/a-quiet-hunger.jpg"
   },
   {
     "title": "The Hierarchy of Desire - A Philosophy of Being Truly Seen",
@@ -378,7 +392,8 @@
     "lang": "en",
     "cover": "/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2026\\03\\The Hierarchy of Desire.md",
-    "number": "15"
+    "number": "15",
+    "og_cover": "/images/covers/the-hierarchy-of-desire.jpg"
   },
   {
     "title": "অন্তরঙ্গতার স্থাপত্য - দাম্পত্য সত্তার এক দার্শনিক অনুসন্ধান",
@@ -403,7 +418,8 @@
     "lang": "bn",
     "cover": "/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2026\\01\\BENGALI.md",
-    "number": "16"
+    "number": "16",
+    "og_cover": "/images/covers/architecture-of-intimacy-bengali.jpg"
   },
   {
     "title": "The Architecture of Intimacy - A Philosophy of Marital Being",
@@ -428,7 +444,8 @@
     "lang": "en",
     "cover": "/images/gh1B2kEvKbfcOglTeyCVos5Ahc.jpg?width=2400&height=4276",
     "source_file": "en\\posts\\2026\\01\\The Architecture of Intimacy - A Philosophy of Marital Being.md",
-    "number": "17"
+    "number": "17",
+    "og_cover": "/images/covers/the-architecture-of-intimacy-a-philosophy-of-marital-being.jpg"
   },
   {
     "title": "The Alchemy of Desire - When Bodies Meet Souls",
@@ -453,7 +470,8 @@
     "lang": "en",
     "cover": "/images/IbAZH9kuCGTtejFwdvuMoZNU.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2025\\04\\The Alchemy of Desire - When Bodies Meet Souls.md",
-    "number": "18"
+    "number": "18",
+    "og_cover": "/images/covers/the-alchemy-of-desire-when-bodies-meet-souls.jpg"
   },
   {
     "title": "The Onion Paradox - On Being Completely Known and Still Mysterious",
@@ -478,7 +496,8 @@
     "lang": "en",
     "cover": "/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg?width=2400&height=1536",
     "source_file": "en\\posts\\2025\\04\\The Onion Paradox - On Being Completely Known and Still Mysterious.md",
-    "number": "19"
+    "number": "19",
+    "og_cover": "/images/covers/the-onion-paradox-on-being-completely-known-and-still-mysterious.jpg"
   },
   {
     "title": "The Archaeology of Fools - Love's Cruelest Education",
@@ -504,7 +523,8 @@
     "lang": "en",
     "cover": "/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg?width=2400&height=3600",
     "source_file": "en\\posts\\2025\\03\\The Archaeology of Fools - Love's Cruelest Education.md",
-    "number": "20"
+    "number": "20",
+    "og_cover": "/images/covers/the-archaeology-of-fools-love-s-cruelest-education.jpg"
   },
   {
     "title": "The Geography of Loneliness - When Love Seems to Bypass You",
@@ -529,7 +549,8 @@
     "lang": "en",
     "cover": "/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2025\\03\\The Geography of Loneliness - When Love Seems to Bypass You.md",
-    "number": "21"
+    "number": "21",
+    "og_cover": "/images/covers/the-geography-of-loneliness-when-love-seems-to-bypass-you.jpg"
   },
   {
     "title": "Priority - The Invisible Language of Life",
@@ -555,7 +576,8 @@
     "lang": "en",
     "cover": "/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2025\\01\\Priority - The Invisible Language of Life.md",
-    "number": "22"
+    "number": "22",
+    "og_cover": "/images/covers/priority-the-invisible-language-of-life.jpg"
   },
   {
     "title": "Beyond the Wedding - Where True Love Begins",
@@ -580,7 +602,8 @@
     "lang": "en",
     "cover": "/images/gh1B2kEvKbfcOglTeyCVos5Ahc.jpg?width=2400&height=4276",
     "source_file": "en\\posts\\2025\\01\\Beyond the Wedding - Where True Love Begins.md",
-    "number": "23"
+    "number": "23",
+    "og_cover": "/images/covers/beyond-the-wedding-where-true-love-begins.jpg"
   },
   {
     "title": "Falling in Love Twice - The Turkish Wisdom of Real Romance",
@@ -605,7 +628,8 @@
     "lang": "en",
     "cover": "/images/IbAZH9kuCGTtejFwdvuMoZNU.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2024\\02\\Falling in Love Twice - The Turkish Wisdom of Real Romance.md",
-    "number": "24"
+    "number": "24",
+    "og_cover": "/images/covers/falling-in-love-twice-the-turkish-wisdom-of-real-romance.jpg"
   },
   {
     "title": "The Longing for Authentic Love - A Soul's Declaration",
@@ -630,7 +654,8 @@
     "lang": "en",
     "cover": "/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg?width=2400&height=1536",
     "source_file": "en\\posts\\2024\\01\\The Longing for Authentic Love - A Soul's Declaration.md",
-    "number": "25"
+    "number": "25",
+    "og_cover": "/images/covers/the-longing-for-authentic-love-a-soul-s-declaration.jpg"
   },
   {
     "title": "You Are My Fundamental Right - A Manifesto of Essential Love",
@@ -656,7 +681,8 @@
     "lang": "en",
     "cover": "/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg?width=2400&height=3600",
     "source_file": "en\\posts\\2023\\12\\You Are My Fundamental Right.md",
-    "number": "26"
+    "number": "26",
+    "og_cover": "/images/covers/you-are-my-fundamental-right.jpg"
   },
   {
     "title": "Letter to the Nameless - A Philosophy of Anonymous Longing",
@@ -682,7 +708,8 @@
     "lang": "en",
     "cover": "/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2023\\01\\Letter to the Nameless - A Philosophy of Anonymous Longing.md",
-    "number": "27"
+    "number": "27",
+    "og_cover": "/images/covers/letter-to-the-nameless-a-philosophy-of-anonymous-longing.jpg"
   },
   {
     "title": "The Chemistry of Compatibility - Why Love Cannot Be Forced",
@@ -708,6 +735,7 @@
     "lang": "en",
     "cover": "/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2022\\10\\The Chemistry of Compatibility - Why Love Cannot Be Forced.md",
-    "number": "28"
+    "number": "28",
+    "og_cover": "/images/covers/the-chemistry-of-compatibility-why-love-cannot-be-forced.jpg"
   }
 ]
