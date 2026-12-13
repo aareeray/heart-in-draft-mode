@@ -1295,12 +1295,375 @@ a.framer-nbjh6z:hover .hidm-book-inner {
 }
 .hidm-related-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
 @media (max-width: 720px) {
   .hidm-related-grid {
     grid-template-columns: 1fr;
+  }
+}
+.rmc-card {
+  position: relative;
+  flex: none;
+  width: 100%;
+  height: 436px;
+  max-width: 100%;
+  overflow: hidden;
+  overflow: clip;
+  border-radius: 22px;
+  contain: layout paint;
+  isolation: isolate;
+  background: #FBF7F3;
+  font-family: "Inter", "Noto Sans Bengali", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  box-shadow: 0 24px 52px -22px rgba(22, 20, 18, 0.34), 0 0 0 1px rgba(22, 20, 18, 0.08);
+}
+.rmc-card *, .rmc-card *::before, .rmc-card *::after {
+  box-sizing: border-box;
+}
+.framer-1ny3z03 .rmc-card img.rmc-slide {
+  max-width: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.rmc-card:focus-visible {
+  box-shadow: 0 24px 52px -22px rgba(22, 20, 18, 0.38), 0 0 0 2px #e8501c;
+}
+.rmc-ghost {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+.rmc-ghost-a {
+  padding: 20px 18px 20px;
+  container-type: inline-size;
+}
+.rmc-ghost-a .rmc-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rmc-ghost-a .rmc-headtxt {
+  flex: 1;
+  min-width: 0;
+}
+.rmc-ghost-a .rmc-gstats {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.rmc-ghost-a .rmc-gstat {
+  padding: 0 6px 0 10px;
+}
+.rmc-ghost-a .rmc-gstat:first-child {
+  padding-left: 0;
+}
+.rmc-ghost-b {
+  padding: 7px;
+  container-type: inline-size;
+}
+.rmc-ghost-b .rmc-gframe {
+  flex: 1 1 auto;
+  min-height: 96px;
+}
+.rmc-ghost-b .rmc-body {
+  flex: none;
+  padding: 14px 10px 8px 10px;
+}
+.rmc-ghost-b .rmc-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 12px;
+}
+.rmc-ghost-b .rmc-gstats {
+  display: flex;
+  gap: 14px;
+}
+.rmc-ghost-b .rmc-gbtn {
+  margin-left: auto;
+}
+.rmc-t {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: "Instrument Serif", "Tiro Bangla", "Noto Serif Bengali", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.28;
+  padding: 1px 0;
+}
+.rmc-a {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12.5px;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+.rmc-ghost-b .rmc-a {
+  margin-top: 3px;
+}
+.framer-1ny3z03 .rmc-card p.rmc-syn {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 3 !important;
+  overflow: hidden !important;
+  font-family: "Newsreader", "Tiro Bangla", "Noto Serif Bengali", Georgia, serif !important;
+  font-size: 13px !important;
+  line-height: 1.48 !important;
+  margin: 10px 0 0 !important;
+  color: #5b5752 !important;
+  font-weight: 400 !important;
+}
+.framer-1ny3z03 .rmc-card p.rmc-live.rmc-syn {
+  margin: 0 !important;
+}
+.rmc-gs {
+  display: inline-block;
+  vertical-align: top;
+}
+.rmc-sv {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.rmc-sl {
+  display: block;
+  font-size: 11px;
+  line-height: 1.3;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.rmc-gbtn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.rmc-ghost-a .rmc-gbtn {
+  height: 34px;
+  padding: 0 16px;
+}
+.rmc-ghost-b .rmc-gbtn {
+  height: 38px;
+  padding: 0 18px;
+}
+.rmc-live {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.rmc-ink > span {
+  display: block;
+}
+.rmc-ink > .rmc-inkd {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+.rmc-inkl .rmc-t, .rmc-inkl .rmc-sv {
+  color: #FBF7F3;
+}
+.rmc-inkd .rmc-t, .rmc-inkd .rmc-sv {
+  color: #161412;
+}
+.rmc-inkl .rmc-a {
+  color: rgba(251, 247, 243, 0.74);
+}
+.rmc-inkd .rmc-a {
+  color: #2d2926;
+}
+.rmc-inkl .rmc-sl {
+  color: rgba(251, 247, 243, 0.66);
+}
+.rmc-inkd .rmc-sl {
+  color: #6a635c;
+}
+.rmc-div {
+  background: rgba(251, 247, 243, 0.28);
+}
+.rmc-frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  overflow: clip;
+  background: #1a1816;
+  z-index: 0;
+}
+.rmc-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 52%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.rmc-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(16, 14, 12, 0.76) 0%, rgba(16, 14, 12, 0.22) 38%, rgba(16, 14, 12, 0.16) 56%, rgba(14, 12, 10, 0.84) 100%);
+}
+.rmc-ctl {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.rmc-arrow {
+  position: absolute;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(22, 20, 18, 0.32);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.2s;
+}
+.rmc-arrow:hover {
+  background: rgba(22, 20, 18, 0.56);
+}
+.rmc-arrow svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+.rmc-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2px;
+}
+.rmc-dot {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.rmc-dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: background-color 0.3s;
+}
+.rmc-dot[aria-current="true"]::before {
+  background: #fff;
+}
+.rmc-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 0;
+  padding: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: none;
+  text-decoration: none !important;
+  z-index: 3;
+}
+.rmc-btn > .rmc-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+}
+.rmc-btn > .rmc-solid {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #f6f6f5 0%, #dedede 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+.rmc-btn > .rmc-bl {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.rmc-btn > .rmc-bl-l {
+  color: #FBF7F3;
+}
+.rmc-btn > .rmc-bl-d {
+  color: #161412;
+}
+.rmc-btn:focus-visible, .rmc-arrow:focus-visible, .rmc-dot:focus-visible {
+  outline: 2px solid #e8501c;
+  outline-offset: 2px;
+}
+.rmc-btnshadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+}
+@container (max-width: 340px) {
+  .rmc-ghost-a .rmc-gstats {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+  .rmc-ghost-a .rmc-gstat {
+    padding: 0 0 0 8px;
+  }
+}
+@container (max-width: 380px) {
+  .rmc-ghost-b .rmc-gbtn {
+    flex: 1 1 100%;
+    margin-left: 0;
   }
 }
 .hidm-share-bar {
@@ -1354,9 +1717,9 @@ a.framer-nbjh6z:hover .hidm-book-inner {
     (OUTPUT_DIR / "assets" / "prose.css").write_text(prose_css.strip() + "\n", encoding="utf-8")
 
     site_js = """(() => {
-  // 1. Reveal Framer appear-animated blocks smoothly (excluding sr-only labels)
+  // 1. Reveal Framer appear-animated blocks smoothly (excluding sr-only labels & rmc-card animated layers)
   const hiddenBlocks = Array.from(document.querySelectorAll('[style*="opacity:0"], [style*="opacity: 0"]'))
-    .filter((el) => el.getAttribute("data-framer-name") !== "Screen reader label");
+    .filter((el) => el.getAttribute("data-framer-name") !== "Screen reader label" && !el.closest(".rmc-card"));
   const revealEl = (el) => {
     if (el.dataset.hidmRevealed) return;
     el.dataset.hidmRevealed = "1";
@@ -1644,6 +2007,324 @@ a.framer-nbjh6z:hover .hidm-book-inner {
           }, 2000);
         }
       });
+    });
+  }
+
+  // 7. Reading Morph Cards (spring-driven Continue Reading cards + scene carousel)
+  const rmcCards = Array.from(document.querySelectorAll(".rmc-card"));
+  if (rmcCards.length) {
+    const R_OUT = 22;
+    const INSET = 7;
+    const R_IN = R_OUT - INSET;
+    const OMEGA = 6;
+    const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const seg = (x, a, b) => {
+      const t = clamp01((x - a) / (b - a));
+      return t * t * (3 - 2 * t);
+    };
+    const springStep = (x, v, targetVal, omega, dt) => {
+      const d = x - targetVal;
+      const c = v + omega * d;
+      const e = Math.exp(-omega * dt);
+      return [targetVal + (d + c * dt) * e, (c - omega * (d + c * dt)) * e];
+    };
+    const ringOffset = (j, s, n) => {
+      const k = j + n * Math.round((s - j) / n);
+      return k - s;
+    };
+    const lead = (p, k) => 1 - Math.pow(1 - clamp01(p), k);
+    const inkCut = (y, h, fb) => {
+      const cut = Math.min(Math.max(fb - y, 0), h);
+      return [h - cut, cut];
+    };
+
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    rmcCards.forEach((card) => {
+      const ghostA = card.querySelector(".rmc-ghost-a");
+      const ghostB = card.querySelector(".rmc-ghost-b");
+      if (!ghostA || !ghostB) return;
+
+      const L = {
+        frame: card.querySelector(".rmc-frame"),
+        scrim: card.querySelector(".rmc-scrim"),
+        ctl: card.querySelector(".rmc-ctl"),
+        title: card.querySelector("[data-rmc-live='title']"),
+        author: card.querySelector("[data-rmc-live='author']"),
+        btn: card.querySelector(".rmc-btn"),
+        btnShadow: card.querySelector(".rmc-btnshadow"),
+        glass: card.querySelector(".rmc-glass"),
+        solid: card.querySelector(".rmc-solid"),
+        labelL: card.querySelector(".rmc-bl-l"),
+        labelD: card.querySelector(".rmc-bl-d"),
+        syn: card.querySelector(".rmc-live.rmc-syn"),
+        slides: Array.from(card.querySelectorAll(".rmc-slide")),
+        stats: Array.from(card.querySelectorAll("[data-rmc-live-stat]")),
+        dividers: Array.from(card.querySelectorAll("[data-rmc-div]")),
+        dots: Array.from(card.querySelectorAll(".rmc-dot")),
+      };
+
+      const n = Math.max(L.slides.length, 1);
+      const anim = { m: 0, mv: 0, s: 0, sv: 0, raf: 0, last: 0, reduced: mq.matches };
+      const target = { m: 0, s: 0 };
+      let hovered = false;
+      let focusOpen = false;
+      let tapped = false;
+      let index = 0;
+      let geo = null;
+
+      const updateDots = () => {
+        const cur = ((index % n) + n) % n;
+        L.dots.forEach((dot, j) => dot.setAttribute("aria-current", j === cur ? "true" : "false"));
+        L.slides.forEach((img, j) => {
+          if (j === cur) {
+            img.removeAttribute("aria-hidden");
+          } else {
+            img.setAttribute("aria-hidden", "true");
+          }
+        });
+      };
+
+      const draw = () => {
+        if (!geo) return;
+        const s = anim.s;
+        const m = seg(anim.m, 0, 1);
+        const mf = lead(m, 1.5);
+        const mt = lead(m, 2.4);
+        const mb = lead(m, 3);
+        const at = (p, k) => ({
+          x: lerp(p[0].x, p[1].x, k),
+          y: lerp(p[0].y, p[1].y, k),
+          w: lerp(p[0].w, p[1].w, k),
+          h: lerp(p[0].h, p[1].h, k),
+        });
+        const place = (el, b) => {
+          el.style.transform = "translate3d(" + b.x + "px," + b.y + "px,0)";
+        };
+        const ink = (el, b, fb) => {
+          const c = inkCut(b.y, b.h, fb);
+          const l = el.children[0];
+          const d = el.children[1];
+          if (l) l.style.clipPath = "inset(-6px -40px " + c[0] + "px -40px)";
+          if (d) d.style.clipPath = "inset(" + c[1] + "px -40px -6px -40px)";
+        };
+
+        const f = at(geo.frame, mf);
+        const fb = f.y + f.h;
+        if (L.frame) {
+          place(L.frame, f);
+          L.frame.style.width = f.w + "px";
+          L.frame.style.height = f.h + "px";
+          L.frame.style.borderRadius = lerp(R_OUT + 1, R_IN, mf) + "px";
+        }
+        if (L.scrim) L.scrim.style.opacity = String(1 - seg(m, 0, 0.5));
+        const ctl = seg(m, 0.9, 1);
+        if (L.ctl) {
+          L.ctl.style.opacity = String(ctl);
+          L.ctl.style.pointerEvents = ctl > 0.6 ? "auto" : "none";
+        }
+        L.slides.forEach((img, j) => {
+          const o = ringOffset(j, s, n);
+          const near = Math.abs(o) < 0.999;
+          img.style.transform = "translate3d(" + (near ? o * f.w : 2 * f.w) + "px,0,0)";
+          img.style.visibility = near ? "visible" : "hidden";
+        });
+
+        const t = at(geo.title, mt);
+        if (L.title) {
+          place(L.title, t);
+          L.title.style.width = t.w + 1 + "px";
+          L.title.style.fontSize = lerp(21, 24, mt) + "px";
+          ink(L.title, t, fb);
+        }
+        const a = at(geo.author, mt);
+        if (L.author) {
+          place(L.author, a);
+          L.author.style.width = a.w + 1 + "px";
+          ink(L.author, a, fb);
+        }
+        const b = at(geo.btn, mb);
+        const cut = inkCut(b.y, b.h, fb);
+        if (L.btn) {
+          place(L.btn, b);
+          L.btn.style.width = b.w + "px";
+          L.btn.style.height = b.h + "px";
+        }
+        if (L.btnShadow) {
+          place(L.btnShadow, b);
+          L.btnShadow.style.width = b.w + "px";
+          L.btnShadow.style.height = b.h + "px";
+          L.btnShadow.style.opacity = String(cut[1] / Math.max(b.h, 1));
+        }
+        const topClip = "inset(0 0 " + cut[0] + "px 0)";
+        const bottomClip = "inset(" + cut[1] + "px 0 0 0)";
+        if (L.glass) L.glass.style.clipPath = topClip;
+        if (L.labelL) L.labelL.style.clipPath = topClip;
+        if (L.solid) L.solid.style.clipPath = bottomClip;
+        if (L.labelD) L.labelD.style.clipPath = bottomClip;
+
+        geo.stats.forEach((p, i) => {
+          const el = L.stats[i];
+          if (!el) return;
+          const r = at(p, m);
+          place(el, r);
+          const restOnly = el.getAttribute("data-rest-only") === "1";
+          el.style.opacity = String(restOnly ? 1 - seg(m, 0, 0.25) : 1);
+          ink(el, r, fb);
+        });
+        geo.dividers.forEach((d, i) => {
+          const el = L.dividers[i];
+          if (!el) return;
+          place(el, d);
+          el.style.height = d.h + "px";
+          el.style.opacity = String(1 - seg(m, 0, 0.2));
+        });
+        const syn = seg(m, 0.84, 1);
+        if (L.syn && geo.synopsis) {
+          L.syn.style.transform = "translate3d(" + geo.synopsis.x + "px," + (geo.synopsis.y + (1 - syn) * 8) + "px,0)";
+          L.syn.style.width = geo.synopsis.w + "px";
+          L.syn.style.opacity = String(syn);
+        }
+      };
+
+      const measure = () => {
+        const cr = card.getBoundingClientRect();
+        if (!cr.width || !cr.height) return;
+        const r = (el) => {
+          if (!el) return { x: 0, y: 0, w: 0, h: 0 };
+          const q = el.getBoundingClientRect();
+          return { x: q.left - cr.left, y: q.top - cr.top, w: q.width, h: q.height };
+        };
+        const statsA = Array.from(ghostA.querySelectorAll(".rmc-gs")).map(r);
+        const statsBEls = Array.from(ghostB.querySelectorAll(".rmc-gs")).map(r);
+        let bi = 0;
+        const pairs = statsA.map((sa, i) => {
+          const liveEl = L.stats[i];
+          const restOnly = liveEl && liveEl.getAttribute("data-rest-only") === "1";
+          if (restOnly) {
+            const prev = statsBEls[Math.max(bi - 1, 0)] || sa;
+            const prevA = statsA[Math.max(i - 1, 0)];
+            return [sa, { x: prev.x + (sa.x - prevA.x), y: prev.y, w: sa.w, h: sa.h }];
+          }
+          const sb = statsBEls[bi++] || sa;
+          return [sa, sb];
+        });
+        geo = {
+          frame: [{ x: -1, y: -1, w: cr.width + 2, h: cr.height + 2 }, r(ghostB.querySelector(".rmc-gframe"))],
+          title: [r(ghostA.querySelector(".rmc-t")), r(ghostB.querySelector(".rmc-t"))],
+          author: [r(ghostA.querySelector(".rmc-a")), r(ghostB.querySelector(".rmc-a"))],
+          btn: [r(ghostA.querySelector(".rmc-gbtn")), r(ghostB.querySelector(".rmc-gbtn"))],
+          stats: pairs,
+          dividers: Array.from(ghostA.querySelectorAll(".rmc-gdiv")).map(r),
+          synopsis: r(ghostB.querySelector(".rmc-syn")),
+        };
+        draw();
+      };
+
+      const kick = () => {
+        if (anim.raf) return;
+        anim.last = 0;
+        const step = (now) => {
+          const dt = anim.last ? Math.min((now - anim.last) / 1000, 1 / 30) : 1 / 60;
+          anim.last = now;
+          if (anim.reduced) {
+            anim.m = target.m; anim.mv = 0; anim.s = target.s; anim.sv = 0;
+          } else {
+            const mm = springStep(anim.m, anim.mv, target.m, OMEGA, dt);
+            anim.m = mm[0]; anim.mv = mm[1];
+            const ss = springStep(anim.s, anim.sv, target.s, 7.5, dt);
+            anim.s = ss[0]; anim.sv = ss[1];
+          }
+          const settled =
+            Math.abs(anim.m - target.m) < 5e-4 &&
+            Math.abs(anim.mv) < 5e-3 &&
+            Math.abs(anim.s - target.s) < 5e-4 &&
+            Math.abs(anim.sv) < 5e-3;
+          if (settled) {
+            anim.m = target.m; anim.mv = 0; anim.s = target.s; anim.sv = 0;
+          }
+          draw();
+          anim.raf = settled ? 0 : requestAnimationFrame(step);
+        };
+        anim.raf = requestAnimationFrame(step);
+      };
+
+      const syncOpen = () => {
+        const isOpen = hovered || focusOpen || tapped;
+        card.setAttribute("data-open", isOpen ? "true" : "false");
+        target.m = isOpen ? 1 : 0;
+        kick();
+      };
+
+      const go = (delta) => {
+        index += delta;
+        target.s = index;
+        updateDots();
+        kick();
+      };
+
+      const goTo = (j) => {
+        const cur = ((index % n) + n) % n;
+        let d = j - cur;
+        if (d > n / 2) d -= n;
+        if (d < -n / 2) d += n;
+        go(d);
+      };
+
+      card.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") { hovered = true; syncOpen(); }
+      });
+      card.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "mouse") { hovered = false; syncOpen(); }
+      });
+      card.addEventListener("pointerup", (e) => {
+        if (e.pointerType === "mouse") return;
+        if (e.target.closest("button, a")) return;
+        tapped = !tapped;
+        syncOpen();
+      });
+      card.addEventListener("focusin", (e) => {
+        let visible = false;
+        try { visible = e.target.matches(":focus-visible"); } catch (_) { visible = true; }
+        if (visible) { focusOpen = true; syncOpen(); }
+      });
+      card.addEventListener("focusout", (e) => {
+        if (!card.contains(e.relatedTarget)) { focusOpen = false; syncOpen(); }
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { focusOpen = false; tapped = false; syncOpen(); return; }
+        const isOpen = hovered || focusOpen || tapped;
+        if (!isOpen) return;
+        if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+      });
+
+      const prevBtn = card.querySelector("[data-rmc-prev]");
+      const nextBtn = card.querySelector("[data-rmc-next]");
+      if (prevBtn) prevBtn.addEventListener("click", (e) => { e.stopPropagation(); go(-1); });
+      if (nextBtn) nextBtn.addEventListener("click", (e) => { e.stopPropagation(); go(1); });
+      L.dots.forEach((dot, j) => {
+        dot.addEventListener("click", (e) => { e.stopPropagation(); goTo(j); });
+      });
+
+      document.addEventListener("pointerdown", (e) => {
+        if (tapped && !card.contains(e.target)) { tapped = false; syncOpen(); }
+      });
+
+      mq.addEventListener("change", () => { anim.reduced = mq.matches; });
+
+      measure();
+      if ("ResizeObserver" in window) {
+        const ro = new ResizeObserver(() => measure());
+        ro.observe(card);
+        card.querySelectorAll(".rmc-ghost .rmc-t, .rmc-ghost .rmc-a, .rmc-ghost .rmc-gbtn, .rmc-ghost .rmc-gs, .rmc-ghost .rmc-syn, .rmc-ghost .rmc-gframe")
+          .forEach((el) => ro.observe(el));
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => measure());
+      }
+      updateDots();
     });
   }
 })();
@@ -2844,19 +3525,112 @@ def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]
                 if faq_node:
                     body_div.append(faq_node)
 
-                # 3 Related Stories cards
-                rel_posts = related_posts_for(post, posts, limit=3)
+                # 4 Related Stories cards rendered as interactive Reading Morph Cards
+                rel_posts = related_posts_for(post, posts, limit=4)
                 if rel_posts:
                     rel_cards = []
-                    for rp in rel_posts:
-                        rp_img = str(rp["cover"])
+                    for r_idx, rp in enumerate(rel_posts):
+                        rp_slug = html_lib.escape(str(rp["slug"]))
+                        rp_href = f"/letters/{rp_slug}"
+                        rp_title = html_lib.escape(str(rp["title"]))
+                        rp_author = f"by {html_lib.escape(AUTHOR_NAME)}"
+                        rp_syn = html_lib.escape(str(rp.get("excerpt") or rp.get("description") or ""))
+                        rp_wc = int(rp.get("word_count") or 0)
+                        rp_wc_fmt = f"{rp_wc / 1000:.1f}k" if rp_wc >= 1000 else str(rp_wc)
+                        rp_date_short = html_lib.escape(str(rp.get("date_short") or "").split(",")[0])
+                        rp_stats = [
+                            (f"{rp['read_min']} min", "Read Time", False),
+                            (rp_wc_fmt, "Words", False),
+                            (f"N° {html_lib.escape(str(rp.get('number') or ''))}", "Letter", False),
+                            (rp_date_short, "Published", True),
+                        ]
+                        cover_main = str(rp["cover"])
+                        try:
+                            c_pos = COVER_IMAGES.index(cover_main)
+                        except ValueError:
+                            c_pos = r_idx % len(COVER_IMAGES)
+                        scenes = [
+                            cover_main,
+                            COVER_IMAGES[(c_pos + 1) % len(COVER_IMAGES)],
+                            COVER_IMAGES[(c_pos + 2) % len(COVER_IMAGES)],
+                        ]
+                        scenes_html = "".join(
+                            f'<img class="rmc-slide" src="{html_lib.escape(sc)}" alt="{rp_title if sj == 0 else ""}"'
+                            f'{" aria-hidden=\"true\"" if sj > 0 else ""} loading="eager" decoding="async" draggable="false">'
+                            for sj, sc in enumerate(scenes)
+                        )
+                        dots_html = "".join(
+                            f'<button type="button" class="rmc-dot" aria-label="Show scene {sj + 1} of {len(scenes)}"'
+                            f' aria-current="{"true" if sj == 0 else "false"}"></button>'
+                            for sj in range(len(scenes))
+                        )
+                        ghost_a_stats = "".join(
+                            '<div style="position:relative">'
+                            + ('<span class="rmc-gdiv" style="position:absolute;left:0;top:2px;bottom:2px;width:1px"></span>' if si > 0 else "")
+                            + f'<div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">{sv}</span><span class="rmc-sl">{sl}</span></span></div></div>'
+                            for si, (sv, sl, _) in enumerate(rp_stats)
+                        )
+                        ghost_b_stats = "".join(
+                            f'<div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">{sv}</span><span class="rmc-sl">{sl}</span></span></div>'
+                            for sv, sl, rest_only in rp_stats if not rest_only
+                        )
+                        live_stats = "".join(
+                            f'<div class="rmc-live rmc-ink" data-rmc-live-stat="{si}" data-rest-only="{"1" if rest_only else "0"}" style="z-index:2">'
+                            f'<span class="rmc-inkl"><span class="rmc-sv">{sv}</span><span class="rmc-sl">{sl}</span></span>'
+                            f'<span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">{sv}</span><span class="rmc-sl">{sl}</span></span>'
+                            f'</div>'
+                            for si, (sv, sl, rest_only) in enumerate(rp_stats)
+                        )
+                        dividers_html = "".join(
+                            f'<div class="rmc-live rmc-div" data-rmc-div="{si}" style="width:1px;z-index:2" aria-hidden="true"></div>'
+                            for si in range(len(rp_stats) - 1)
+                        )
                         rel_cards.append(
-                            f'<a class="hidm-hub-card" href="/letters/{html_lib.escape(str(rp["slug"]))}">'
-                            f'<img src="{html_lib.escape(rp_img)}" alt="{html_lib.escape(str(rp["title"]))}" decoding="async">'
-                            f'<div class="hidm-hub-card-body">'
-                            f'<div class="hidm-hub-card-meta"><span>{html_lib.escape(str(rp["category"]))}</span><span>·</span><span style="white-space:nowrap">{rp["read_min"]} min</span></div>'
-                            f'<h4 class="hidm-hub-card-title" style="font-size:19px">{html_lib.escape(str(rp["title"]))}</h4>'
-                            f'</div></a>'
+                            f'<div class="rmc-card" tabindex="0" role="group" aria-roledescription="letter card" aria-label="{rp_title}, {rp_author}" data-open="false">'
+                            f'<div class="rmc-ghost rmc-ghost-a" aria-hidden="true">'
+                            f'<div class="rmc-head"><div class="rmc-headtxt">'
+                            f'<span class="rmc-t" style="font-size:21px">{rp_title}</span>'
+                            f'<span class="rmc-a">{rp_author}</span>'
+                            f'</div><span class="rmc-gbtn">Read \u2192</span></div>'
+                            f'<div class="rmc-gstats">{ghost_a_stats}</div>'
+                            f'</div>'
+                            f'<div class="rmc-ghost rmc-ghost-b" aria-hidden="true">'
+                            f'<div class="rmc-gframe"></div>'
+                            f'<div class="rmc-body">'
+                            f'<span class="rmc-t" style="font-size:24px">{rp_title}</span>'
+                            f'<span class="rmc-a">{rp_author}</span>'
+                            f'<p class="rmc-syn">{rp_syn}</p>'
+                            f'<div class="rmc-foot"><div class="rmc-gstats">{ghost_b_stats}</div><span class="rmc-gbtn">Read \u2192</span></div>'
+                            f'</div></div>'
+                            f'<div class="rmc-frame">'
+                            f'{scenes_html}'
+                            f'<div class="rmc-scrim"></div>'
+                            f'<div class="rmc-ctl" style="opacity:0">'
+                            f'<button type="button" class="rmc-arrow" data-rmc-prev style="left:10px" aria-label="Previous scene">'
+                            f'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5"></path></svg>'
+                            f'</button>'
+                            f'<button type="button" class="rmc-arrow" data-rmc-next style="right:10px" aria-label="Next scene">'
+                            f'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"></path></svg>'
+                            f'</button>'
+                            f'<div class="rmc-dots">{dots_html}</div>'
+                            f'</div></div>'
+                            f'<div class="rmc-live rmc-ink" data-rmc-live="title" style="z-index:2">'
+                            f'<span class="rmc-inkl"><span class="rmc-t" style="font-size:inherit">{rp_title}</span></span>'
+                            f'<span class="rmc-inkd" aria-hidden="true"><span class="rmc-t" style="font-size:inherit">{rp_title}</span></span>'
+                            f'</div>'
+                            f'<div class="rmc-live rmc-ink" data-rmc-live="author" style="z-index:2">'
+                            f'<span class="rmc-inkl"><span class="rmc-a" style="margin-top:0">{rp_author}</span></span>'
+                            f'<span class="rmc-inkd" aria-hidden="true"><span class="rmc-a" style="margin-top:0">{rp_author}</span></span>'
+                            f'</div>'
+                            f'<p class="rmc-live rmc-syn" style="opacity:0;z-index:1">{rp_syn}</p>'
+                            f'{live_stats}{dividers_html}'
+                            f'<div class="rmc-btnshadow" aria-hidden="true"></div>'
+                            f'<a class="rmc-btn" href="{rp_href}">'
+                            f'<span class="rmc-glass"></span>'
+                            f'<span class="rmc-solid"></span>'
+                            f'<span class="rmc-bl rmc-bl-l">Read \u2192</span>'
+                            f'<span class="rmc-bl rmc-bl-d" aria-hidden="true">Read \u2192</span>'
+                            f'</a></div>'
                         )
                     rel_node = BeautifulSoup(
                         f'<section class="hidm-related-section" aria-label="Related letters and stories">'

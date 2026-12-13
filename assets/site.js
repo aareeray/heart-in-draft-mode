@@ -1,7 +1,7 @@
 (() => {
-  // 1. Reveal Framer appear-animated blocks smoothly (excluding sr-only labels)
+  // 1. Reveal Framer appear-animated blocks smoothly (excluding sr-only labels & rmc-card animated layers)
   const hiddenBlocks = Array.from(document.querySelectorAll('[style*="opacity:0"], [style*="opacity: 0"]'))
-    .filter((el) => el.getAttribute("data-framer-name") !== "Screen reader label");
+    .filter((el) => el.getAttribute("data-framer-name") !== "Screen reader label" && !el.closest(".rmc-card"));
   const revealEl = (el) => {
     if (el.dataset.hidmRevealed) return;
     el.dataset.hidmRevealed = "1";
@@ -289,6 +289,324 @@
           }, 2000);
         }
       });
+    });
+  }
+
+  // 7. Reading Morph Cards (spring-driven Continue Reading cards + scene carousel)
+  const rmcCards = Array.from(document.querySelectorAll(".rmc-card"));
+  if (rmcCards.length) {
+    const R_OUT = 22;
+    const INSET = 7;
+    const R_IN = R_OUT - INSET;
+    const OMEGA = 6;
+    const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const seg = (x, a, b) => {
+      const t = clamp01((x - a) / (b - a));
+      return t * t * (3 - 2 * t);
+    };
+    const springStep = (x, v, targetVal, omega, dt) => {
+      const d = x - targetVal;
+      const c = v + omega * d;
+      const e = Math.exp(-omega * dt);
+      return [targetVal + (d + c * dt) * e, (c - omega * (d + c * dt)) * e];
+    };
+    const ringOffset = (j, s, n) => {
+      const k = j + n * Math.round((s - j) / n);
+      return k - s;
+    };
+    const lead = (p, k) => 1 - Math.pow(1 - clamp01(p), k);
+    const inkCut = (y, h, fb) => {
+      const cut = Math.min(Math.max(fb - y, 0), h);
+      return [h - cut, cut];
+    };
+
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    rmcCards.forEach((card) => {
+      const ghostA = card.querySelector(".rmc-ghost-a");
+      const ghostB = card.querySelector(".rmc-ghost-b");
+      if (!ghostA || !ghostB) return;
+
+      const L = {
+        frame: card.querySelector(".rmc-frame"),
+        scrim: card.querySelector(".rmc-scrim"),
+        ctl: card.querySelector(".rmc-ctl"),
+        title: card.querySelector("[data-rmc-live='title']"),
+        author: card.querySelector("[data-rmc-live='author']"),
+        btn: card.querySelector(".rmc-btn"),
+        btnShadow: card.querySelector(".rmc-btnshadow"),
+        glass: card.querySelector(".rmc-glass"),
+        solid: card.querySelector(".rmc-solid"),
+        labelL: card.querySelector(".rmc-bl-l"),
+        labelD: card.querySelector(".rmc-bl-d"),
+        syn: card.querySelector(".rmc-live.rmc-syn"),
+        slides: Array.from(card.querySelectorAll(".rmc-slide")),
+        stats: Array.from(card.querySelectorAll("[data-rmc-live-stat]")),
+        dividers: Array.from(card.querySelectorAll("[data-rmc-div]")),
+        dots: Array.from(card.querySelectorAll(".rmc-dot")),
+      };
+
+      const n = Math.max(L.slides.length, 1);
+      const anim = { m: 0, mv: 0, s: 0, sv: 0, raf: 0, last: 0, reduced: mq.matches };
+      const target = { m: 0, s: 0 };
+      let hovered = false;
+      let focusOpen = false;
+      let tapped = false;
+      let index = 0;
+      let geo = null;
+
+      const updateDots = () => {
+        const cur = ((index % n) + n) % n;
+        L.dots.forEach((dot, j) => dot.setAttribute("aria-current", j === cur ? "true" : "false"));
+        L.slides.forEach((img, j) => {
+          if (j === cur) {
+            img.removeAttribute("aria-hidden");
+          } else {
+            img.setAttribute("aria-hidden", "true");
+          }
+        });
+      };
+
+      const draw = () => {
+        if (!geo) return;
+        const s = anim.s;
+        const m = seg(anim.m, 0, 1);
+        const mf = lead(m, 1.5);
+        const mt = lead(m, 2.4);
+        const mb = lead(m, 3);
+        const at = (p, k) => ({
+          x: lerp(p[0].x, p[1].x, k),
+          y: lerp(p[0].y, p[1].y, k),
+          w: lerp(p[0].w, p[1].w, k),
+          h: lerp(p[0].h, p[1].h, k),
+        });
+        const place = (el, b) => {
+          el.style.transform = "translate3d(" + b.x + "px," + b.y + "px,0)";
+        };
+        const ink = (el, b, fb) => {
+          const c = inkCut(b.y, b.h, fb);
+          const l = el.children[0];
+          const d = el.children[1];
+          if (l) l.style.clipPath = "inset(-6px -40px " + c[0] + "px -40px)";
+          if (d) d.style.clipPath = "inset(" + c[1] + "px -40px -6px -40px)";
+        };
+
+        const f = at(geo.frame, mf);
+        const fb = f.y + f.h;
+        if (L.frame) {
+          place(L.frame, f);
+          L.frame.style.width = f.w + "px";
+          L.frame.style.height = f.h + "px";
+          L.frame.style.borderRadius = lerp(R_OUT + 1, R_IN, mf) + "px";
+        }
+        if (L.scrim) L.scrim.style.opacity = String(1 - seg(m, 0, 0.5));
+        const ctl = seg(m, 0.9, 1);
+        if (L.ctl) {
+          L.ctl.style.opacity = String(ctl);
+          L.ctl.style.pointerEvents = ctl > 0.6 ? "auto" : "none";
+        }
+        L.slides.forEach((img, j) => {
+          const o = ringOffset(j, s, n);
+          const near = Math.abs(o) < 0.999;
+          img.style.transform = "translate3d(" + (near ? o * f.w : 2 * f.w) + "px,0,0)";
+          img.style.visibility = near ? "visible" : "hidden";
+        });
+
+        const t = at(geo.title, mt);
+        if (L.title) {
+          place(L.title, t);
+          L.title.style.width = t.w + 1 + "px";
+          L.title.style.fontSize = lerp(21, 24, mt) + "px";
+          ink(L.title, t, fb);
+        }
+        const a = at(geo.author, mt);
+        if (L.author) {
+          place(L.author, a);
+          L.author.style.width = a.w + 1 + "px";
+          ink(L.author, a, fb);
+        }
+        const b = at(geo.btn, mb);
+        const cut = inkCut(b.y, b.h, fb);
+        if (L.btn) {
+          place(L.btn, b);
+          L.btn.style.width = b.w + "px";
+          L.btn.style.height = b.h + "px";
+        }
+        if (L.btnShadow) {
+          place(L.btnShadow, b);
+          L.btnShadow.style.width = b.w + "px";
+          L.btnShadow.style.height = b.h + "px";
+          L.btnShadow.style.opacity = String(cut[1] / Math.max(b.h, 1));
+        }
+        const topClip = "inset(0 0 " + cut[0] + "px 0)";
+        const bottomClip = "inset(" + cut[1] + "px 0 0 0)";
+        if (L.glass) L.glass.style.clipPath = topClip;
+        if (L.labelL) L.labelL.style.clipPath = topClip;
+        if (L.solid) L.solid.style.clipPath = bottomClip;
+        if (L.labelD) L.labelD.style.clipPath = bottomClip;
+
+        geo.stats.forEach((p, i) => {
+          const el = L.stats[i];
+          if (!el) return;
+          const r = at(p, m);
+          place(el, r);
+          const restOnly = el.getAttribute("data-rest-only") === "1";
+          el.style.opacity = String(restOnly ? 1 - seg(m, 0, 0.25) : 1);
+          ink(el, r, fb);
+        });
+        geo.dividers.forEach((d, i) => {
+          const el = L.dividers[i];
+          if (!el) return;
+          place(el, d);
+          el.style.height = d.h + "px";
+          el.style.opacity = String(1 - seg(m, 0, 0.2));
+        });
+        const syn = seg(m, 0.84, 1);
+        if (L.syn && geo.synopsis) {
+          L.syn.style.transform = "translate3d(" + geo.synopsis.x + "px," + (geo.synopsis.y + (1 - syn) * 8) + "px,0)";
+          L.syn.style.width = geo.synopsis.w + "px";
+          L.syn.style.opacity = String(syn);
+        }
+      };
+
+      const measure = () => {
+        const cr = card.getBoundingClientRect();
+        if (!cr.width || !cr.height) return;
+        const r = (el) => {
+          if (!el) return { x: 0, y: 0, w: 0, h: 0 };
+          const q = el.getBoundingClientRect();
+          return { x: q.left - cr.left, y: q.top - cr.top, w: q.width, h: q.height };
+        };
+        const statsA = Array.from(ghostA.querySelectorAll(".rmc-gs")).map(r);
+        const statsBEls = Array.from(ghostB.querySelectorAll(".rmc-gs")).map(r);
+        let bi = 0;
+        const pairs = statsA.map((sa, i) => {
+          const liveEl = L.stats[i];
+          const restOnly = liveEl && liveEl.getAttribute("data-rest-only") === "1";
+          if (restOnly) {
+            const prev = statsBEls[Math.max(bi - 1, 0)] || sa;
+            const prevA = statsA[Math.max(i - 1, 0)];
+            return [sa, { x: prev.x + (sa.x - prevA.x), y: prev.y, w: sa.w, h: sa.h }];
+          }
+          const sb = statsBEls[bi++] || sa;
+          return [sa, sb];
+        });
+        geo = {
+          frame: [{ x: -1, y: -1, w: cr.width + 2, h: cr.height + 2 }, r(ghostB.querySelector(".rmc-gframe"))],
+          title: [r(ghostA.querySelector(".rmc-t")), r(ghostB.querySelector(".rmc-t"))],
+          author: [r(ghostA.querySelector(".rmc-a")), r(ghostB.querySelector(".rmc-a"))],
+          btn: [r(ghostA.querySelector(".rmc-gbtn")), r(ghostB.querySelector(".rmc-gbtn"))],
+          stats: pairs,
+          dividers: Array.from(ghostA.querySelectorAll(".rmc-gdiv")).map(r),
+          synopsis: r(ghostB.querySelector(".rmc-syn")),
+        };
+        draw();
+      };
+
+      const kick = () => {
+        if (anim.raf) return;
+        anim.last = 0;
+        const step = (now) => {
+          const dt = anim.last ? Math.min((now - anim.last) / 1000, 1 / 30) : 1 / 60;
+          anim.last = now;
+          if (anim.reduced) {
+            anim.m = target.m; anim.mv = 0; anim.s = target.s; anim.sv = 0;
+          } else {
+            const mm = springStep(anim.m, anim.mv, target.m, OMEGA, dt);
+            anim.m = mm[0]; anim.mv = mm[1];
+            const ss = springStep(anim.s, anim.sv, target.s, 7.5, dt);
+            anim.s = ss[0]; anim.sv = ss[1];
+          }
+          const settled =
+            Math.abs(anim.m - target.m) < 5e-4 &&
+            Math.abs(anim.mv) < 5e-3 &&
+            Math.abs(anim.s - target.s) < 5e-4 &&
+            Math.abs(anim.sv) < 5e-3;
+          if (settled) {
+            anim.m = target.m; anim.mv = 0; anim.s = target.s; anim.sv = 0;
+          }
+          draw();
+          anim.raf = settled ? 0 : requestAnimationFrame(step);
+        };
+        anim.raf = requestAnimationFrame(step);
+      };
+
+      const syncOpen = () => {
+        const isOpen = hovered || focusOpen || tapped;
+        card.setAttribute("data-open", isOpen ? "true" : "false");
+        target.m = isOpen ? 1 : 0;
+        kick();
+      };
+
+      const go = (delta) => {
+        index += delta;
+        target.s = index;
+        updateDots();
+        kick();
+      };
+
+      const goTo = (j) => {
+        const cur = ((index % n) + n) % n;
+        let d = j - cur;
+        if (d > n / 2) d -= n;
+        if (d < -n / 2) d += n;
+        go(d);
+      };
+
+      card.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") { hovered = true; syncOpen(); }
+      });
+      card.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "mouse") { hovered = false; syncOpen(); }
+      });
+      card.addEventListener("pointerup", (e) => {
+        if (e.pointerType === "mouse") return;
+        if (e.target.closest("button, a")) return;
+        tapped = !tapped;
+        syncOpen();
+      });
+      card.addEventListener("focusin", (e) => {
+        let visible = false;
+        try { visible = e.target.matches(":focus-visible"); } catch (_) { visible = true; }
+        if (visible) { focusOpen = true; syncOpen(); }
+      });
+      card.addEventListener("focusout", (e) => {
+        if (!card.contains(e.relatedTarget)) { focusOpen = false; syncOpen(); }
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { focusOpen = false; tapped = false; syncOpen(); return; }
+        const isOpen = hovered || focusOpen || tapped;
+        if (!isOpen) return;
+        if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+      });
+
+      const prevBtn = card.querySelector("[data-rmc-prev]");
+      const nextBtn = card.querySelector("[data-rmc-next]");
+      if (prevBtn) prevBtn.addEventListener("click", (e) => { e.stopPropagation(); go(-1); });
+      if (nextBtn) nextBtn.addEventListener("click", (e) => { e.stopPropagation(); go(1); });
+      L.dots.forEach((dot, j) => {
+        dot.addEventListener("click", (e) => { e.stopPropagation(); goTo(j); });
+      });
+
+      document.addEventListener("pointerdown", (e) => {
+        if (tapped && !card.contains(e.target)) { tapped = false; syncOpen(); }
+      });
+
+      mq.addEventListener("change", () => { anim.reduced = mq.matches; });
+
+      measure();
+      if ("ResizeObserver" in window) {
+        const ro = new ResizeObserver(() => measure());
+        ro.observe(card);
+        card.querySelectorAll(".rmc-ghost .rmc-t, .rmc-ghost .rmc-a, .rmc-ghost .rmc-gbtn, .rmc-ghost .rmc-gs, .rmc-ghost .rmc-syn, .rmc-ghost .rmc-gframe")
+          .forEach((el) => ro.observe(el));
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => measure());
+      }
+      updateDots();
     });
   }
 })();
