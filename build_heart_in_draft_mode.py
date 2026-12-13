@@ -914,11 +914,16 @@ a.framer-nbjh6z:hover .hidm-book-inner {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  flex: 1;
 }
 .hidm-hub-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
   font-family: "Inter", sans-serif;
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.58));
 }
@@ -936,6 +941,10 @@ a.framer-nbjh6z:hover .hidm-book-inner {
   font-size: 14.5px;
   line-height: 1.55;
   color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.72));
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 """
     (OUTPUT_DIR / "assets" / "prose.css").write_text(prose_css.strip() + "\n", encoding="utf-8")
@@ -1065,11 +1074,11 @@ a.framer-nbjh6z:hover .hidm-book-inner {
     });
   });
 
-  // 4. Typo-tolerant fuzzy search in The Archive
+  // 4. Typo-tolerant fuzzy search in The Archive & Topic Hubs
   const searchInput = document.getElementById("hidm-archive-filter");
   const countBadge = document.getElementById("hidm-archive-count");
   if (searchInput) {
-    const rows = Array.from(document.querySelectorAll('a[data-framer-name="Archive Row"]'));
+    const rows = Array.from(document.querySelectorAll('a[data-framer-name="Archive Row"], a.hidm-hub-card'));
     const norm = (s) => (s || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9\\u0980-\\u09ff\\s]/g, " ").replace(/\\s+/g, " ").trim();
     const editDist = (a, b) => {
       if (Math.abs(a.length - b.length) > 2) return 99;
@@ -1356,7 +1365,10 @@ def rebrand_chrome(soup: BeautifulSoup, posts: List[Dict[str, object]], pinned: 
     for a in soup.find_all("a", href=True):
         href = a["href"]
         if href in ("./", "../"):
-            a["href"] = "/"
+            if a.get("data-framer-name") == "Letters" or a.get_text(strip=True).startswith("Letters"):
+                a["href"] = "/letters"
+            else:
+                a["href"] = "/"
         elif href in ("./about", "../about"):
             a["href"] = "/about"
         elif href in ("./sign-up", "../sign-up"):
@@ -1882,7 +1894,7 @@ def build_hub_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
             "intro": (
                 "Welcome to the complete archive of Heart in Draft Mode. Here every letter, Bengali short story, "
                 "Moner Maya chapter, Hinglish shayari, and philosophical essay on love and loneliness lives in one "
-                "chronological library—explore by topic below or browse every piece newest first."
+                "chronological library: explore by topic below or browse every piece newest first."
             ),
             "keywords": f"Heart in Draft Mode letters, bengali golpo, premer golpo, Ayaan blog archive, {AUTHOR_NAME}, মনের মায়া",
             "hub_posts": posts,
@@ -1902,7 +1914,7 @@ def build_hub_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
             "intro": (
                 "Welcome to the complete archive of Heart in Draft Mode. Here every letter, Bengali short story, "
                 "Moner Maya chapter, Hinglish shayari, and philosophical essay on love and loneliness lives in one "
-                "chronological library—explore by topic below or browse every piece newest first."
+                "chronological library: explore by topic below or browse every piece newest first."
             ),
             "keywords": f"Heart in Draft Mode archive, bengali golpo, premer golpo, Ayaan blog, {AUTHOR_NAME}",
             "hub_posts": posts,
@@ -1986,6 +1998,21 @@ def build_hub_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
         )
         rebrand_chrome(soup, posts, pinned)
 
+        # Highlight Letters as active instead of About on /letters, /archive, and /topics/*
+        for a in soup.select("header nav a, aside nav a"):
+            href = a.get("href", "")
+            if href == "/about":
+                if a.has_attr("data-framer-page-link-current"):
+                    del a["data-framer-page-link-current"]
+                for sp in a.find_all("span"):
+                    if sp.has_attr("style"):
+                        sp["style"] = re.sub(r"--framer-text-color:[^;]+", "--framer-text-color:var(--token-m29CqtcFk)", sp["style"])
+            elif href == "/letters":
+                a["data-framer-page-link-current"] = "true"
+                for sp in a.find_all("span"):
+                    if sp.has_attr("style"):
+                        sp["style"] = re.sub(r"--framer-text-color:[^;]+", "--framer-text-color:var(--token-sOPqJHfMr, #e8501c)", sp["style"])
+
         sec = soup.select_one('section[data-framer-name="About"]')
         if sec:
             top_bar = sec.select_one('[data-framer-name="Top Bar"]')
@@ -2014,20 +2041,31 @@ def build_hub_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
 
             cards_html = []
             for p in hub_posts:
+                excerpt_clean = re.sub(r"।(\s*।)+", "।", str(p["excerpt"])).strip()
+                tags_joined = " ".join(str(t) for t in (p.get("tags") or []))
+                search_attr = html_lib.escape(f"{p['title']} {str(p['slug']).replace('-', ' ')} {tags_joined} {excerpt_clean} {AUTHOR_NAME}")
                 cards_html.append(
-                    f'<a class="hidm-hub-card" href="/letters/{html_lib.escape(str(p["slug"]))}">'
+                    f'<a class="hidm-hub-card" href="/letters/{html_lib.escape(str(p["slug"]))}" data-search="{search_attr}">'
                     f'<img src="{html_lib.escape(str(p["cover"]))}" alt="{html_lib.escape(str(p["title"]))}">'
                     f'<div class="hidm-hub-card-body">'
-                    f'<div class="hidm-hub-card-meta">#{html_lib.escape(str(p["number"]))} · {html_lib.escape(str(p["category"]))} · {html_lib.escape(str(p["date_short"]))} · {p["read_min"]} min</div>'
+                    f'<div class="hidm-hub-card-meta"><span>#{html_lib.escape(str(p["number"]))}</span><span>·</span><span>{html_lib.escape(str(p["category"]))}</span><span>·</span><span>{html_lib.escape(str(p["date_short"]))}</span><span>·</span><span style="white-space:nowrap">{p["read_min"]} min</span></div>'
                     f'<h2 class="hidm-hub-card-title">{html_lib.escape(str(p["title"]))}</h2>'
-                    f'<p class="hidm-hub-card-desc">{html_lib.escape(str(p["excerpt"]))}</p>'
+                    f'<p class="hidm-hub-card-desc">{html_lib.escape(excerpt_clean)}</p>'
                     f'</div></a>'
                 )
+
+            search_html = (
+                f'<div class="hidm-archive-search">'
+                f'<input id="hidm-archive-filter" type="search" placeholder="Search letters, tags, Bengali / English titles (typos OK)…" aria-label="Search letters">'
+                f'<span id="hidm-archive-count" class="hidm-archive-search-count">{len(hub_posts)} of {len(hub_posts)}</span>'
+                f'</div>'
+            )
 
             hub_shell = BeautifulSoup(
                 f'<div class="hidm-hub-shell">'
                 f'<p class="hidm-hub-intro">{html_lib.escape(str(spec["intro"]))}</p>'
                 f'<div class="hidm-hub-pills" aria-label="Topic collections">{"".join(pills_html)}</div>'
+                f'{search_html}'
                 f'<div class="hidm-hub-grid">{"".join(cards_html)}</div>'
                 f'</div>',
                 "html.parser",

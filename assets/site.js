@@ -123,11 +123,11 @@
     });
   });
 
-  // 4. Typo-tolerant fuzzy search in The Archive
+  // 4. Typo-tolerant fuzzy search in The Archive & Topic Hubs
   const searchInput = document.getElementById("hidm-archive-filter");
   const countBadge = document.getElementById("hidm-archive-count");
   if (searchInput) {
-    const rows = Array.from(document.querySelectorAll('a[data-framer-name="Archive Row"]'));
+    const rows = Array.from(document.querySelectorAll('a[data-framer-name="Archive Row"], a.hidm-hub-card'));
     const norm = (s) => (s || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9\u0980-\u09ff\s]/g, " ").replace(/\s+/g, " ").trim();
     const editDist = (a, b) => {
       if (Math.abs(a.length - b.length) > 2) return 99;
