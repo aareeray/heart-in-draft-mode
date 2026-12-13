@@ -648,6 +648,42 @@ a.framer-nbjh6z:hover .hidm-book-inner {
     padding: 20px 8px 28px !important;
   }
 }
+[data-framer-name="Footer"] [data-framer-name="Legal"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.hidm-visitor-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.62));
+  margin-left: auto;
+}
+.hidm-vc-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--token-sOPqJHfMr, #e8501c);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(232, 80, 28, 0.16);
+}
+.hidm-visitor-counter strong {
+  color: var(--token-m29CqtcFk, #161412);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 809.98px) {
+  .hidm-visitor-counter {
+    margin-left: 0;
+  }
+}
 """
     (OUTPUT_DIR / "assets" / "prose.css").write_text(prose_css.strip() + "\n", encoding="utf-8")
 
@@ -823,6 +859,77 @@ a.framer-nbjh6z:hover .hidm-book-inner {
     if (params.get("q")) {
       searchInput.value = params.get("q");
       applyFilter();
+    }
+  }
+
+  // 5. Real human visitor counter in footer (bot-filtered, zero fake numbers)
+  const visitorEls = Array.from(document.querySelectorAll("[data-hidm-visitors]"));
+  if (visitorEls.length > 0) {
+    const setVisitorText = (val) => {
+      const text = typeof val === "number" && Number.isFinite(val) ? val.toLocaleString("en-US") : "—";
+      visitorEls.forEach((el) => {
+        el.textContent = text;
+      });
+    };
+
+    fetch("/api/visitors", { method: "GET", cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && d.ok && typeof d.count === "number") setVisitorText(d.count);
+      })
+      .catch(() => {});
+
+    const alreadyCounted = (() => {
+      try {
+        return localStorage.getItem("hidm_visitor_counted_v1") === "1";
+      } catch {
+        return false;
+      }
+    })();
+
+    const isAutomated =
+      navigator.webdriver === true ||
+      /headless|phantom|playwright|puppeteer|selenium|webdriver|bot|crawl|spider/i.test(navigator.userAgent || "") ||
+      window.screen.width < 200 ||
+      window.screen.height < 200;
+
+    if (!alreadyCounted && !isAutomated) {
+      const mountedAt = Date.now();
+      let sent = false;
+      const events = ["pointerdown", "pointermove", "touchstart", "keydown", "wheel", "scroll"];
+
+      const onHumanActivity = (ev) => {
+        if (sent || document.visibilityState !== "visible") return;
+        const dt = Date.now() - mountedAt;
+        if (dt < 80) return;
+        sent = true;
+        events.forEach((name) => window.removeEventListener(name, onHumanActivity, true));
+
+        fetch("/api/visitors", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            sw: window.screen.width,
+            sh: window.screen.height,
+            langs: Array.isArray(navigator.languages) ? navigator.languages.slice(0, 3) : [navigator.language || "en"],
+            webdriver: Boolean(navigator.webdriver),
+            eventType: ev.type,
+            dt,
+          }),
+        })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (d && d.ok && typeof d.count === "number") {
+              setVisitorText(d.count);
+              try {
+                localStorage.setItem("hidm_visitor_counted_v1", "1");
+              } catch {}
+            }
+          })
+          .catch(() => {});
+      };
+
+      events.forEach((name) => window.addEventListener(name, onHumanActivity, { capture: true, passive: true }));
     }
   }
 })();
@@ -1054,6 +1161,20 @@ def rebrand_chrome(soup: BeautifulSoup, posts: List[Dict[str, object]], pinned: 
             fs_script.decompose()
         for hidden in form.find_all(string=lambda t: t and "Enable JavaScript" in t):
             hidden.replace_with("")
+
+    # 6. Footer -> real human-verified visitor counter
+    legal = soup.select_one('[data-framer-name="Footer"] [data-framer-name="Legal"]') or soup.find("footer")
+    if legal and not legal.select_one(".hidm-visitor-counter"):
+        vc_box = soup.new_tag("div", **{"class": "hidm-visitor-counter", "aria-label": "Verified unique human visitors"})
+        vc_dot = soup.new_tag("span", **{"class": "hidm-vc-dot", "aria-hidden": "true"})
+        vc_label = soup.new_tag("span")
+        vc_label.append("Real visitors: ")
+        vc_num = soup.new_tag("strong", **{"data-hidm-visitors": ""})
+        vc_num.string = "—"
+        vc_label.append(vc_num)
+        vc_box.append(vc_dot)
+        vc_box.append(vc_label)
+        legal.append(vc_box)
 
 
 def replace_heading_variants(container: Tag, selector: str, new_text: str) -> None:

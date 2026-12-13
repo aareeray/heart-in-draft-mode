@@ -425,3 +425,39 @@ a.framer-nbjh6z:hover .hidm-book-inner {
     padding: 20px 8px 28px !important;
   }
 }
+[data-framer-name="Footer"] [data-framer-name="Legal"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.hidm-visitor-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.62));
+  margin-left: auto;
+}
+.hidm-vc-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--token-sOPqJHfMr, #e8501c);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(232, 80, 28, 0.16);
+}
+.hidm-visitor-counter strong {
+  color: var(--token-m29CqtcFk, #161412);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 809.98px) {
+  .hidm-visitor-counter {
+    margin-left: 0;
+  }
+}

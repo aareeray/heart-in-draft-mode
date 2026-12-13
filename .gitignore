@@ -1,8 +1,12 @@
 __pycache__/
 *.pyc
 submissions.jsonl
+visitors.json
+node_modules/
+.env
+.env.local
+.env.*.local
 .vercel/
+.vercel
 .DS_Store
 Thumbs.db
-
-.vercel

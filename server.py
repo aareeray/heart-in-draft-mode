@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import hashlib
 import http.server
 import json
 import mimetypes
 import os
+import re
 import socketserver
 import sys
 import threading
@@ -42,6 +44,34 @@ def load_variants_manifest() -> dict[str, str]:
 
 
 VARIANTS_MANIFEST = load_variants_manifest()
+BOT_UA_RE = re.compile(
+    r"bot|crawl|spider|slurp|mediapartners|adsbot|bingpreview|facebookexternalhit|facebot|"
+    r"whatsapp|telegram|twitterbot|linkedinbot|discordbot|slackbot|vkshare|applebot|yandex|"
+    r"baidu|duckduck|sogou|exabot|ia_archiver|semrush|ahrefs|mj12bot|dotbot|petalbot|"
+    r"bytespider|gptbot|oai-searchbot|chatgpt-user|claudebot|anthropic|perplexitybot|ccbot|"
+    r"headless|phantomjs|playwright|puppeteer|selenium|webdriver|cypress|nightmare|htmlunit|"
+    r"curl|wget|python|urllib|requests|httpx|aiohttp|scrapy|node-fetch|undici|axios|"
+    r"got/|go-http-client|java/|okhttp|ruby|perl|php|postman|insomnia|httpie|uptimerobot|"
+    r"pingdom|statuscake|datadog|newrelic|site24x7|lighthouse|pagespeed|gtmetrix",
+    re.I,
+)
+VALID_EVENTS = {"pointermove", "pointerdown", "touchstart", "keydown", "wheel", "scroll"}
+VISITORS_FILE = ROOT_DIR / "visitors.json"
+VISITORS_LOCK = threading.Lock()
+
+
+def read_local_visitors() -> list[str]:
+    if not VISITORS_FILE.is_file():
+        return []
+    try:
+        data = json.loads(VISITORS_FILE.read_text(encoding="utf-8"))
+        return data.get("ids", []) if isinstance(data, dict) else []
+    except Exception:
+        return []
+
+
+def write_local_visitors(ids: list[str]) -> None:
+    VISITORS_FILE.write_text(json.dumps({"ids": ids}, indent=2), encoding="utf-8")
 
 
 def canonical_query(query: str) -> str:
@@ -64,6 +94,45 @@ class HeartInDraftHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urllib.parse.urlparse(self.path)
+        if parsed.path == "/api/visitors":
+            length = int(self.headers.get("Content-Length", "0") or "0")
+            body = self.rfile.read(length) if length > 0 else b""
+            try:
+                data = json.loads(body.decode("utf-8", "replace")) if body else {}
+            except Exception:
+                data = {}
+            ua = str(self.headers.get("User-Agent") or "").strip()
+            lang = str(self.headers.get("Accept-Language") or "").strip()
+            is_human = (
+                len(ua) >= 16
+                and not BOT_UA_RE.search(ua)
+                and bool(lang)
+                and data.get("webdriver") is False
+                and float(data.get("sw") or 0) >= 200
+                and float(data.get("sh") or 0) >= 200
+                and isinstance(data.get("langs"), list)
+                and len(data.get("langs")) > 0
+                and str(data.get("eventType") or "") in VALID_EVENTS
+                and 80 <= float(data.get("dt") or 0) < 86400000
+            )
+            counted = False
+            with VISITORS_LOCK:
+                ids = read_local_visitors()
+                if is_human:
+                    ip = str(self.headers.get("X-Real-IP") or self.client_address[0])
+                    vid = hashlib.sha256(f"hidm-v1:{ip}|{ua[:40]}".encode("utf-8")).hexdigest()[:24]
+                    if vid not in ids:
+                        ids.append(vid)
+                        write_local_visitors(ids)
+                        counted = True
+                count = len(ids)
+            resp = json.dumps({"ok": True, "counted": counted, "count": count}).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(resp)))
+            self.end_headers()
+            self.wfile.write(resp)
+            return
         if parsed.path.startswith("/_api/forms/"):
             length = int(self.headers.get("Content-Length", "0") or "0")
             body = self.rfile.read(length) if length > 0 else b""
@@ -92,6 +161,17 @@ class HeartInDraftHandler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         path_only = urllib.parse.unquote(parsed.path)
+
+        if path_only == "/api/visitors":
+            with VISITORS_LOCK:
+                count = len(read_local_visitors())
+            resp = json.dumps({"ok": True, "count": count}).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(resp)))
+            self.end_headers()
+            self.wfile.write(resp)
+            return
 
         if path_only.startswith("/images/") and parsed.query:
             key = f"{path_only}?{canonical_query(parsed.query)}"

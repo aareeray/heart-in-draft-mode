@@ -172,4 +172,75 @@
       applyFilter();
     }
   }
+
+  // 5. Real human visitor counter in footer (bot-filtered, zero fake numbers)
+  const visitorEls = Array.from(document.querySelectorAll("[data-hidm-visitors]"));
+  if (visitorEls.length > 0) {
+    const setVisitorText = (val) => {
+      const text = typeof val === "number" && Number.isFinite(val) ? val.toLocaleString("en-US") : "—";
+      visitorEls.forEach((el) => {
+        el.textContent = text;
+      });
+    };
+
+    fetch("/api/visitors", { method: "GET", cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && d.ok && typeof d.count === "number") setVisitorText(d.count);
+      })
+      .catch(() => {});
+
+    const alreadyCounted = (() => {
+      try {
+        return localStorage.getItem("hidm_visitor_counted_v1") === "1";
+      } catch {
+        return false;
+      }
+    })();
+
+    const isAutomated =
+      navigator.webdriver === true ||
+      /headless|phantom|playwright|puppeteer|selenium|webdriver|bot|crawl|spider/i.test(navigator.userAgent || "") ||
+      window.screen.width < 200 ||
+      window.screen.height < 200;
+
+    if (!alreadyCounted && !isAutomated) {
+      const mountedAt = Date.now();
+      let sent = false;
+      const events = ["pointerdown", "pointermove", "touchstart", "keydown", "wheel", "scroll"];
+
+      const onHumanActivity = (ev) => {
+        if (sent || document.visibilityState !== "visible") return;
+        const dt = Date.now() - mountedAt;
+        if (dt < 80) return;
+        sent = true;
+        events.forEach((name) => window.removeEventListener(name, onHumanActivity, true));
+
+        fetch("/api/visitors", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            sw: window.screen.width,
+            sh: window.screen.height,
+            langs: Array.isArray(navigator.languages) ? navigator.languages.slice(0, 3) : [navigator.language || "en"],
+            webdriver: Boolean(navigator.webdriver),
+            eventType: ev.type,
+            dt,
+          }),
+        })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (d && d.ok && typeof d.count === "number") {
+              setVisitorText(d.count);
+              try {
+                localStorage.setItem("hidm_visitor_counted_v1", "1");
+              } catch {}
+            }
+          })
+          .catch(() => {});
+      };
+
+      events.forEach((name) => window.addEventListener(name, onHumanActivity, { capture: true, passive: true }));
+    }
+  }
 })();
