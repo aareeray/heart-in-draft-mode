@@ -28,8 +28,20 @@
       "destination": "/sign-up/index.html"
     },
     {
+      "source": "/en/letters",
+      "destination": "/letters/index.html"
+    },
+    {
+      "source": "/en/letters/",
+      "destination": "/letters/index.html"
+    },
+    {
       "source": "/en/letters/:slug",
       "destination": "/letters/:slug/index.html"
+    },
+    {
+      "source": "/en/topics/:slug",
+      "destination": "/topics/:slug/index.html"
     },
     {
       "source": "/en/posts/2026/02/bengali",
@@ -41,7 +53,7 @@
     },
     {
       "source": "/en/posts",
-      "destination": "/index.html"
+      "destination": "/letters/index.html"
     },
     {
       "source": "/about",
@@ -52,8 +64,32 @@
       "destination": "/sign-up/index.html"
     },
     {
+      "source": "/archive",
+      "destination": "/archive/index.html"
+    },
+    {
+      "source": "/archive/",
+      "destination": "/archive/index.html"
+    },
+    {
+      "source": "/letters",
+      "destination": "/letters/index.html"
+    },
+    {
+      "source": "/letters/",
+      "destination": "/letters/index.html"
+    },
+    {
       "source": "/letters/:slug",
       "destination": "/letters/:slug/index.html"
+    },
+    {
+      "source": "/topics/:slug",
+      "destination": "/topics/:slug/index.html"
+    },
+    {
+      "source": "/topics/:slug/",
+      "destination": "/topics/:slug/index.html"
     },
     {
       "source": "/_api/forms/subscribe",

@@ -461,3 +461,115 @@ a.framer-nbjh6z:hover .hidm-book-inner {
     margin-left: 0;
   }
 }
+.hidm-hub-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.hidm-hub-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(22, 20, 18, 0.14);
+  background: rgba(251, 247, 243, 0.72);
+  font-family: "Inter", "Tiro Bangla", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--token-m29CqtcFk, #161412);
+  text-decoration: none;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.hidm-hub-pill:hover,
+.hidm-hub-pill.is-active {
+  background: var(--token-sOPqJHfMr, #e8501c);
+  border-color: var(--token-sOPqJHfMr, #e8501c);
+  color: #FBF7F3;
+}
+.hidm-post-topics {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(22, 20, 18, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.hidm-post-topics-label {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.58));
+  margin-right: 4px;
+}
+.hidm-hub-shell {
+  width: 100%;
+  margin-top: 28px;
+}
+.hidm-hub-intro {
+  font-family: "Newsreader", "Tiro Bangla", "Noto Serif Bengali", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--token-m29CqtcFk, #161412);
+  max-width: 720px;
+  margin: 0 0 20px;
+}
+.hidm-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+.hidm-hub-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: rgba(251, 247, 243, 0.9);
+  border: 1px solid rgba(22, 20, 18, 0.12);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.hidm-hub-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--token-sOPqJHfMr, #e8501c);
+  box-shadow: 0 12px 28px -18px rgba(22, 20, 18, 0.25);
+}
+.hidm-hub-card img {
+  width: 100%;
+  height: 168px;
+  object-fit: cover;
+  display: block;
+}
+.hidm-hub-card-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hidm-hub-card-meta {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.58));
+}
+.hidm-hub-card-title {
+  margin: 0;
+  font-family: "Instrument Serif", "Tiro Bangla", "Noto Serif Bengali", Georgia, serif;
+  font-size: 23px;
+  line-height: 1.3;
+  font-weight: 400;
+  color: var(--token-m29CqtcFk, #161412);
+}
+.hidm-hub-card-desc {
+  margin: 0;
+  font-family: "Newsreader", "Tiro Bangla", "Noto Serif Bengali", Georgia, serif;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.72));
+}

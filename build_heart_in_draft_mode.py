@@ -57,6 +57,145 @@ EXTERNAL_MEDIA = {
     "https://i.gifer.com/7GHO.gif": "images/gifer-7gho.gif",
 }
 
+TOPIC_HUBS = [
+    {
+        "slug": "bangla-premer-golpo",
+        "path": "/topics/bangla-premer-golpo",
+        "label": "বাংলা প্রেমের গল্প",
+        "title": "বাংলা প্রেমের গল্প ও ভালোবাসার চিঠি — Bengali Love Stories by Ayaan",
+        "h1": "বাংলা প্রেমের গল্প ও চিঠি (Bengali Love Stories)",
+        "lang": "bn",
+        "description": "হৃদয়ছোঁয়া বাংলা প্রেমের গল্প, অভিমানের উপাখ্যান, সাহিত্যিক ভালোবাসার চিঠি ও আধুনিক বাংলা অনুভূতির সংকলন — অয়ান (Ayaan) এর কলমে Heart in Draft Mode।",
+        "intro": (
+            "বাংলা প্রেমের গল্প মানে কেবল মিলনের সহজ উপাখ্যান নয়; তাতে মিশে থাকে না-বলা অভিমান, "
+            "নীরব অপেক্ষা, তিলোত্তমার শহরের ধূসর বিকেল এবং চিরন্তন ভালোবাসার গভীর দর্শন। Heart in Draft Mode-এর "
+            "এই বিভাগে সংকলিত হয়েছে বাংলা রোমান্টিক গল্প, দীর্ঘ চিঠি এবং আধুনিক সম্পর্কের টানাপোড়েন নিয়ে লেখা গদ্য।"
+        ),
+        "keywords": "বাংলা প্রেমের গল্প, bengali premer golpo, bangla romantic golpo, bengali love stories, মনের মায়া, তিলোত্তমা, Ayaan",
+        "slugs": {
+            "obhimaner-godhuli-part-2", "obhimaner-godhuli", "nirabatar-nil-dewal",
+            "rupantarer-antarale-o-sattar-avokhoy", "a-moment-or-life",
+            "unfinished-love-architecture", "i-will-love-you-like-sunflower",
+            "architecture-of-intimacy-bengali",
+        },
+        "tag_hints": {"Bengali Literature", "Bengali Novel", "Bengali Essay", "ভালোবাসার চিঠি", "Bengali Poetry"},
+    },
+    {
+        "slug": "ekakitwa-o-biraho",
+        "path": "/topics/ekakitwa-o-biraho",
+        "label": "বিরহ ও একাকীত্ব",
+        "title": "বিরহ, অভিমান ও পুরুষের একাকীত্ব — বাংলা গল্প ও আত্মকথন | Ayaan",
+        "h1": "বিরহ, অভিমান ও একাকীত্ব (Heartbreak & Solitude)",
+        "lang": "bn",
+        "description": "পুরুষের একাকীত্ব, বিশ্বাসঘাতকতা, বাংলা অভিমানের গল্প, নিঃসঙ্গতার শতবর্ষ এবং ভাঙা হৃদয়ের আত্মকথন — Heart in Draft Mode।",
+        "intro": (
+            "মানুষ যখন সবটুকু উজাড় করে ভালোবেসেও শূন্য হাতে ফিরে আসে, তখন জন্ম নেয় এক নীরব একাকীত্ব। "
+            "এই সংকলনে রয়েছে বাংলা বিরহের গল্প, পুরুষের একাকীত্ব নিয়ে লেখা আত্মকথন, অভিমানের গোধূলি, "
+            "এবং হারিয়ে যাওয়া আলোর প্রহরে নিজের অস্তিত্বকে খুঁজে নেওয়ার দীর্ঘ স্বগতোক্তি।"
+        ),
+        "keywords": "বাংলা বিরহের গল্প, পুরুষের একাকীত্ব, বাংলা অভিমানের গল্প, heartbreak essays, loneliness bengali story, Ayaan",
+        "slugs": {
+            "bidhatar-nirabata-o-saralatar-danda", "harano-alor-prohore",
+            "obhimaner-godhuli-part-2", "obhimaner-godhuli",
+            "if-i-don-t-believe-in-love", "a-quiet-hunger",
+            "the-archaeology-of-fools-love-s-cruelest-education",
+            "the-geography-of-loneliness-when-love-seems-to-bypass-you",
+        },
+        "tag_hints": {"Soliloquy", "Heartbreak", "Loneliness", "পুরুষের একাকীত্ব", "Unrequited Love"},
+    },
+    {
+        "slug": "moner-maya",
+        "path": "/topics/moner-maya",
+        "label": "মনের মায়া সিরিজ",
+        "title": "মনের মায়া ও তিলোত্তমা সিরিজ — ধারাবাহিক বাংলা আখ্যান | Ayaan",
+        "h1": "মনের মায়া সিরিজ · তিলোত্তমা (Moner Maya Series)",
+        "lang": "bn",
+        "description": "তিলোত্তমা, নীরবতার নীল দেওয়াল, রূপান্তরের অন্তরালে ও অভিমানের গোধূলি সহ অয়ানের ধারাবাহিক 'মনের মায়া' সিরিজের সমস্ত পর্ব।",
+        "intro": (
+            "‘মনের মায়া’ সিরিজটি গড়ে উঠেছে স্মৃতি, তিলোত্তমার অদৃশ্য উপস্থিতি, সময়ের নির্মম দূরত্ব এবং "
+            "নীরবতার ভেতর জমে থাকা অপূর্ণ কথোপকথন নিয়ে। নীরবতার নীল দেওয়াল থেকে শুরু করে অভিমানের গোধূলি "
+            "এবং বিধাতার নীরবতা পর্যন্ত প্রতিটি অধ্যায় এখানে পরপর সাজানো হয়েছে।"
+        ),
+        "keywords": "মনের মায়া, মনোর মায়া, তিলোত্তমা গল্প, Moner Maya, Tilottama story, অভিমানের গোধূলি, নীরবতার নীল দেওয়াল",
+        "slugs": {
+            "bidhatar-nirabata-o-saralatar-danda", "harano-alor-prohore",
+            "obhimaner-godhuli-part-2", "obhimaner-godhuli",
+            "nirabatar-nil-dewal", "rupantarer-antarale-o-sattar-avokhoy",
+            "a-moment-or-life", "unfinished-love-architecture",
+        },
+        "tag_hints": {"মনের মায়া", "Moner Maya", "Tilottama"},
+    },
+    {
+        "slug": "love-philosophy",
+        "path": "/topics/love-philosophy",
+        "label": "Love & Intimacy Philosophy",
+        "title": "Philosophy of Love, Intimacy & Marriage — Essays by Ayaan",
+        "h1": "Philosophy of Love, Intimacy & Marriage",
+        "lang": "en",
+        "description": "Long-form philosophical essays by Ayaan on emotional maturity, marriage as sacred architecture, compatibility, and existential intimacy.",
+        "intro": (
+            "Beyond infatuation lies the quiet discipline of choosing someone intentionally. This archive gathers "
+            "Ayaan's philosophical essays on relational psychology, emotional depth, the chemistry of compatibility, "
+            "and why real intimacy endures beyond the wedding."
+        ),
+        "keywords": "love philosophy essays, marriage philosophy, relational psychology, intimacy essays, Heart in Draft Mode",
+        "slugs": {
+            "architecture-of-intimacy-bengali",
+            "the-architecture-of-intimacy-a-philosophy-of-marital-being",
+            "the-alchemy-of-desire-when-bodies-meet-souls",
+            "the-onion-paradox-on-being-completely-known-and-still-mysterious",
+            "the-hierarchy-of-desire", "priority-the-invisible-language-of-life",
+            "beyond-the-wedding-where-true-love-begins",
+            "falling-in-love-twice-the-turkish-wisdom-of-real-romance",
+            "the-chemistry-of-compatibility-why-love-cannot-be-forced",
+        },
+        "tag_hints": {"Love Philosophy", "Marriage Philosophy", "Desire Philosophy", "বিবাহ দর্শন", "Relational Psychology"},
+    },
+    {
+        "slug": "shayari-o-premer-kabita",
+        "path": "/topics/shayari-o-premer-kabita",
+        "label": "Poetry & Shayari",
+        "title": "Romantic Poetry, Urdu Shayari & Poetic Letters — Ayaan",
+        "h1": "Romantic Poetry, Shayari & Poetic Love Letters",
+        "lang": "en",
+        "description": "Bengali, Hindi/Urdu, and English romantic poetry, shayari, and lyrical love letters written by Ayaan on Heart in Draft Mode.",
+        "intro": (
+            "Poetic confessions written across English, Bengali, and Hinglish/Urdu: from Dil Ke Do Kinare and "
+            "Agar Shuru Se Shuru to sunflowers and sleepless letters to the nameless. Every piece here balances "
+            "self-respect, devotion, and lyrical longing."
+        ),
+        "keywords": "bengali love poem, hindi shayari prose, romantic poetry Ayaan, Dil Ke Do Kinare, Agar Shuru Se Shuru",
+        "slugs": {
+            "dil-ke-do-kinare-apnapan-ya-azaadi", "agar-suru-se-suru",
+            "men-in-love", "i-will-love-you-like-sunflower",
+            "the-longing-for-authentic-love-a-soul-s-declaration",
+            "you-are-my-fundamental-right",
+            "letter-to-the-nameless-a-philosophy-of-anonymous-longing",
+        },
+        "tag_hints": {"Shayari & Prose", "Urdu Poetry", "Love Poetry", "Romantic Poetry", "Poetic Longing"},
+    },
+]
+
+
+def detect_post_lang(text: str) -> str:
+    if not text:
+        return "en"
+    bn_chars = sum(1 for ch in text if "\u0980" <= ch <= "\u09FF")
+    alpha_chars = sum(1 for ch in text if ch.isalpha())
+    return "bn" if alpha_chars > 0 and (bn_chars / alpha_chars) >= 0.15 else "en"
+
+
+def hubs_for_post(post: Dict[str, object]) -> List[Dict[str, object]]:
+    slug = str(post.get("slug") or "")
+    tags = set(str(t) for t in (post.get("tags") or []))
+    matched = []
+    for hub in TOPIC_HUBS:
+        if slug in hub["slugs"] or bool(tags & hub["tag_hints"]):
+            matched.append(hub)
+    if not matched:
+        matched.append(TOPIC_HUBS[3])
+    return matched
+
 
 def download_optional(url: str, rel_dest: str) -> None:
     dest = OUTPUT_DIR / rel_dest
@@ -366,6 +505,7 @@ def load_all_posts() -> List[Dict[str, object]]:
                 "description": str(meta.get("description") or excerpt_raw),
                 "read_min": read_min,
                 "word_count": plain_words,
+                "lang": detect_post_lang(title + " " + strip_html_tags(body[:1200])),
                 "cover": cover,
                 "body_html": markdown_to_framer_html(body),
                 "source_file": str(md_path.relative_to(SOURCE_BLOG_DOCS)),
@@ -685,6 +825,118 @@ a.framer-nbjh6z:hover .hidm-book-inner {
     margin-left: 0;
   }
 }
+.hidm-hub-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.hidm-hub-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(22, 20, 18, 0.14);
+  background: rgba(251, 247, 243, 0.72);
+  font-family: "Inter", "Tiro Bangla", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--token-m29CqtcFk, #161412);
+  text-decoration: none;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.hidm-hub-pill:hover,
+.hidm-hub-pill.is-active {
+  background: var(--token-sOPqJHfMr, #e8501c);
+  border-color: var(--token-sOPqJHfMr, #e8501c);
+  color: #FBF7F3;
+}
+.hidm-post-topics {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(22, 20, 18, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.hidm-post-topics-label {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.58));
+  margin-right: 4px;
+}
+.hidm-hub-shell {
+  width: 100%;
+  margin-top: 28px;
+}
+.hidm-hub-intro {
+  font-family: "Newsreader", "Tiro Bangla", "Noto Serif Bengali", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--token-m29CqtcFk, #161412);
+  max-width: 720px;
+  margin: 0 0 20px;
+}
+.hidm-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+.hidm-hub-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: rgba(251, 247, 243, 0.9);
+  border: 1px solid rgba(22, 20, 18, 0.12);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.hidm-hub-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--token-sOPqJHfMr, #e8501c);
+  box-shadow: 0 12px 28px -18px rgba(22, 20, 18, 0.25);
+}
+.hidm-hub-card img {
+  width: 100%;
+  height: 168px;
+  object-fit: cover;
+  display: block;
+}
+.hidm-hub-card-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hidm-hub-card-meta {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.58));
+}
+.hidm-hub-card-title {
+  margin: 0;
+  font-family: "Instrument Serif", "Tiro Bangla", "Noto Serif Bengali", Georgia, serif;
+  font-size: 23px;
+  line-height: 1.3;
+  font-weight: 400;
+  color: var(--token-m29CqtcFk, #161412);
+}
+.hidm-hub-card-desc {
+  margin: 0;
+  font-family: "Newsreader", "Tiro Bangla", "Noto Serif Bengali", Georgia, serif;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.72));
+}
 """
     (OUTPUT_DIR / "assets" / "prose.css").write_text(prose_css.strip() + "\n", encoding="utf-8")
 
@@ -996,12 +1248,13 @@ def prepare_shell_soup(
     keywords: str = "Ayaan, Heart in Draft Mode, Ayaan blog, Ayaan Kolkata, Bengali literature, philosophical essays, love letters",
     json_ld: Dict[str, object] | None = None,
     extra_meta: List[Tuple[str, str, str]] | None = None,
+    lang: str = "en",
 ) -> BeautifulSoup:
     raw = (TEMPLATE_DIR / template_rel).read_text(encoding="utf-8")
     soup = BeautifulSoup(raw, "html.parser")
 
     if soup.html:
-        soup.html["lang"] = "en"
+        soup.html["lang"] = lang
 
     # Strip Framer React runtime scripts & modulepreload links so static content isn't overwritten
     for s in soup.find_all("script"):
@@ -1052,7 +1305,7 @@ def prepare_shell_soup(
 
     upsert_meta(soup, "property", "og:type", og_type)
     upsert_meta(soup, "property", "og:site_name", SITE_NAME)
-    upsert_meta(soup, "property", "og:locale", "en_US")
+    upsert_meta(soup, "property", "og:locale", "bn_IN" if lang == "bn" else "en_US")
     upsert_meta(soup, "property", "og:url", canonical_url)
     upsert_meta(soup, "property", "og:title", title)
     upsert_meta(soup, "property", "og:description", description)
@@ -1399,6 +1652,16 @@ def build_home_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
         if sub_p:
             sub_p.string = f"All {len(posts)} letters & essays, newest first"
         if hdr:
+            pills_wrap = soup.new_tag("div", attrs={"class": "hidm-hub-pills", "aria-label": "Browse letters by topic"})
+            all_pill = soup.new_tag("a", attrs={"href": "/letters", "class": "hidm-hub-pill"})
+            all_pill.string = f"All Letters ({len(posts)})"
+            pills_wrap.append(all_pill)
+            for hub in TOPIC_HUBS:
+                hp = soup.new_tag("a", attrs={"href": str(hub["path"]), "class": "hidm-hub-pill"})
+                hp.string = str(hub["label"])
+                pills_wrap.append(hp)
+            hdr.append(pills_wrap)
+
             search_wrap = soup.new_tag("div", attrs={"class": "hidm-archive-search"})
             s_input = soup.new_tag(
                 "input",
@@ -1602,6 +1865,184 @@ def build_signup_page(posts: List[Dict[str, object]], pinned: Dict[str, object])
     (out_dir / "index.html").write_text(str(soup), encoding="utf-8")
 
 
+def build_hub_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]) -> None:
+    """Build indexable /letters, /archive, and /topics/<slug> collection hub pages for SEO & navigation."""
+    all_specs = [
+        {
+            "out_dir": OUTPUT_DIR / "letters",
+            "canonical_path": "/letters",
+            "top_left": "Letters & Archive",
+            "title": f"All Letters, Bengali Stories & Essays — {AUTHOR_NAME} | {SITE_NAME}",
+            "h1": f"All {len(posts)} Letters, Bengali Stories & Essays",
+            "lang": "en",
+            "description": (
+                f"Complete archive of {len(posts)} Bengali love stories, heartbreak soliloquies, Hindi/Urdu prose, "
+                f"and philosophical essays on love by {AUTHOR_NAME} ({AUTHOR_LOCATION})."
+            ),
+            "intro": (
+                "Welcome to the complete archive of Heart in Draft Mode. Here every letter, Bengali short story, "
+                "Moner Maya chapter, Hinglish shayari, and philosophical essay on love and loneliness lives in one "
+                "chronological library—explore by topic below or browse every piece newest first."
+            ),
+            "keywords": f"Heart in Draft Mode letters, bengali golpo, premer golpo, Ayaan blog archive, {AUTHOR_NAME}, মনের মায়া",
+            "hub_posts": posts,
+            "active_path": "/letters",
+        },
+        {
+            "out_dir": OUTPUT_DIR / "archive",
+            "canonical_path": "/letters",
+            "top_left": "Letters & Archive",
+            "title": f"All Letters, Bengali Stories & Essays — {AUTHOR_NAME} | {SITE_NAME}",
+            "h1": f"All {len(posts)} Letters, Bengali Stories & Essays",
+            "lang": "en",
+            "description": (
+                f"Complete archive of {len(posts)} Bengali love stories, heartbreak soliloquies, Hindi/Urdu prose, "
+                f"and philosophical essays on love by {AUTHOR_NAME} ({AUTHOR_LOCATION})."
+            ),
+            "intro": (
+                "Welcome to the complete archive of Heart in Draft Mode. Here every letter, Bengali short story, "
+                "Moner Maya chapter, Hinglish shayari, and philosophical essay on love and loneliness lives in one "
+                "chronological library—explore by topic below or browse every piece newest first."
+            ),
+            "keywords": f"Heart in Draft Mode archive, bengali golpo, premer golpo, Ayaan blog, {AUTHOR_NAME}",
+            "hub_posts": posts,
+            "active_path": "/letters",
+        },
+    ]
+
+    for hub in TOPIC_HUBS:
+        h_posts = [p for p in posts if hub in hubs_for_post(p)]
+        all_specs.append(
+            {
+                "out_dir": OUTPUT_DIR / "topics" / str(hub["slug"]),
+                "canonical_path": str(hub["path"]),
+                "top_left": "Topic Collection",
+                "title": str(hub["title"]),
+                "h1": str(hub["h1"]),
+                "lang": str(hub["lang"]),
+                "description": str(hub["description"]),
+                "intro": str(hub["intro"]),
+                "keywords": str(hub["keywords"]),
+                "hub_posts": h_posts,
+                "active_path": str(hub["path"]),
+            }
+        )
+
+    for spec in all_specs:
+        hub_posts = spec["hub_posts"]
+        canon = str(spec["canonical_path"])
+        canon_url = f"{SITE_URL}{canon}"
+        collection_ld = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "CollectionPage",
+                    "@id": f"{canon_url}#collection",
+                    "url": canon_url,
+                    "name": str(spec["h1"]),
+                    "description": str(spec["description"]),
+                    "inLanguage": str(spec["lang"]),
+                    "isPartOf": {"@id": f"{SITE_URL}/#website"},
+                    "author": person_schema(),
+                    "mainEntity": {
+                        "@type": "ItemList",
+                        "numberOfItems": len(hub_posts),
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": i + 1,
+                                "url": f"{SITE_URL}/letters/{p['slug']}",
+                                "name": str(p["title"]),
+                            }
+                            for i, p in enumerate(hub_posts)
+                        ],
+                    },
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": f"{SITE_URL}/"},
+                        {"@type": "ListItem", "position": 2, "name": "Letters", "item": f"{SITE_URL}/letters"},
+                        *(
+                            [{"@type": "ListItem", "position": 3, "name": str(spec["h1"]), "item": canon_url}]
+                            if canon != "/letters"
+                            else []
+                        ),
+                    ],
+                },
+            ],
+        }
+
+        soup = prepare_shell_soup(
+            "about/index.html",
+            str(spec["title"]),
+            str(spec["description"]),
+            canonical_path=canon,
+            og_type="website",
+            image_path=str(hub_posts[0]["cover"]) if hub_posts else "/images/ava.png",
+            keywords=str(spec["keywords"]),
+            json_ld=collection_ld,
+            lang=str(spec["lang"]),
+        )
+        rebrand_chrome(soup, posts, pinned)
+
+        sec = soup.select_one('section[data-framer-name="About"]')
+        if sec:
+            top_bar = sec.select_one('[data-framer-name="Top Bar"]')
+            if top_bar:
+                ps = top_bar.find_all("p")
+                if len(ps) >= 2:
+                    ps[0].string = str(spec["top_left"])
+                    ps[1].string = f"{len(hub_posts)} pieces · {AUTHOR_LOCATION}"
+
+            replace_heading_variants(sec, "h1", str(spec["h1"]))
+
+            split = sec.select_one("div.framer-1nt4rc")
+            facts = sec.select_one('[data-framer-name="Facts"]')
+            if facts:
+                facts.decompose()
+
+            pills_html = [
+                f'<a href="/letters" class="hidm-hub-pill{" is-active" if spec["active_path"] == "/letters" else ""}">All Letters ({len(posts)})</a>'
+            ]
+            for h in TOPIC_HUBS:
+                is_act = " is-active" if spec["active_path"] == h["path"] else ""
+                cnt = sum(1 for p in posts if h in hubs_for_post(p))
+                pills_html.append(
+                    f'<a href="{html_lib.escape(str(h["path"]))}" class="hidm-hub-pill{is_act}">{html_lib.escape(str(h["label"]))} ({cnt})</a>'
+                )
+
+            cards_html = []
+            for p in hub_posts:
+                cards_html.append(
+                    f'<a class="hidm-hub-card" href="/letters/{html_lib.escape(str(p["slug"]))}">'
+                    f'<img src="{html_lib.escape(str(p["cover"]))}" alt="{html_lib.escape(str(p["title"]))}">'
+                    f'<div class="hidm-hub-card-body">'
+                    f'<div class="hidm-hub-card-meta">#{html_lib.escape(str(p["number"]))} · {html_lib.escape(str(p["category"]))} · {html_lib.escape(str(p["date_short"]))} · {p["read_min"]} min</div>'
+                    f'<h2 class="hidm-hub-card-title">{html_lib.escape(str(p["title"]))}</h2>'
+                    f'<p class="hidm-hub-card-desc">{html_lib.escape(str(p["excerpt"]))}</p>'
+                    f'</div></a>'
+                )
+
+            hub_shell = BeautifulSoup(
+                f'<div class="hidm-hub-shell">'
+                f'<p class="hidm-hub-intro">{html_lib.escape(str(spec["intro"]))}</p>'
+                f'<div class="hidm-hub-pills" aria-label="Topic collections">{"".join(pills_html)}</div>'
+                f'<div class="hidm-hub-grid">{"".join(cards_html)}</div>'
+                f'</div>',
+                "html.parser",
+            ).find("div")
+
+            if split and hub_shell:
+                split.replace_with(hub_shell)
+            elif hub_shell:
+                sec.append(hub_shell)
+
+        out_dir: Path = spec["out_dir"]  # type: ignore[assignment]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "index.html").write_text(str(soup), encoding="utf-8")
+
+
 def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]) -> None:
     letters_dir = OUTPUT_DIR / "letters"
     letters_dir.mkdir(parents=True, exist_ok=True)
@@ -1610,7 +2051,15 @@ def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]
         post_url = f"{SITE_URL}/letters/{post['slug']}"
         cover_abs = f"{SITE_URL}{str(post['cover']).split('?')[0]}"
         tags_list = [str(t) for t in post["tags"]] if isinstance(post["tags"], list) else []
-        kw_str = ", ".join([AUTHOR_NAME, SITE_NAME] + tags_list)
+        post_hubs = hubs_for_post(post)
+        primary_hub = post_hubs[0]
+        post_lang = str(post.get("lang") or "en")
+        kw_str = ", ".join([AUTHOR_NAME, SITE_NAME, "Heart in Draft Mode"] + tags_list + [str(h["label"]) for h in post_hubs])
+        page_title = (
+            f"{post['title']} — বাংলা গল্প ও অনুভূতি | {AUTHOR_NAME}"
+            if post_lang == "bn"
+            else f"{post['title']} — {AUTHOR_NAME} | {SITE_NAME}"
+        )
         post_ld = {
             "@context": "https://schema.org",
             "@graph": [
@@ -1624,6 +2073,7 @@ def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]
                     "datePublished": str(post["date"]),
                     "dateModified": str(post["date"]),
                     "wordCount": int(post["word_count"]),
+                    "inLanguage": post_lang,
                     "keywords": tags_list,
                     "articleSection": str(post["category"]),
                     "author": person_schema(),
@@ -1638,7 +2088,9 @@ def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]
                     "@type": "BreadcrumbList",
                     "itemListElement": [
                         {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": f"{SITE_URL}/"},
-                        {"@type": "ListItem", "position": 2, "name": str(post["title"]), "item": post_url},
+                        {"@type": "ListItem", "position": 2, "name": "Letters", "item": f"{SITE_URL}/letters"},
+                        {"@type": "ListItem", "position": 3, "name": str(primary_hub["label"]), "item": f"{SITE_URL}{primary_hub['path']}"},
+                        {"@type": "ListItem", "position": 4, "name": str(post["title"]), "item": post_url},
                     ],
                 },
             ],
@@ -1651,7 +2103,7 @@ def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]
 
         soup = prepare_shell_soup(
             "letters/writing-in-public/index.html",
-            f"{post['title']} — {AUTHOR_NAME} | {SITE_NAME}",
+            page_title,
             str(post["description"]),
             canonical_path=f"/letters/{post['slug']}",
             og_type="article",
@@ -1659,6 +2111,7 @@ def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]
             keywords=kw_str,
             json_ld=post_ld,
             extra_meta=extra_meta,
+            lang=post_lang,
         )
         rebrand_chrome(soup, posts, pinned)
 
@@ -1702,6 +2155,19 @@ def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]
                 frag = BeautifulSoup(str(post["body_html"]), "html.parser")
                 for child in list(frag.contents):
                     body_div.append(child)
+
+                topics_bar = soup.new_tag("div", attrs={"class": "hidm-post-topics", "aria-label": "Related collections"})
+                t_lbl = soup.new_tag("span", attrs={"class": "hidm-post-topics-label"})
+                t_lbl.string = "Explore Topic:"
+                topics_bar.append(t_lbl)
+                for h in post_hubs:
+                    ha = soup.new_tag("a", attrs={"href": str(h["path"]), "class": "hidm-hub-pill"})
+                    ha.string = str(h["label"])
+                    topics_bar.append(ha)
+                all_a = soup.new_tag("a", attrs={"href": "/letters", "class": "hidm-hub-pill"})
+                all_a.string = f"All {len(posts)} Letters →"
+                topics_bar.append(all_a)
+                body_div.append(topics_bar)
 
             # Sign-off
             signoff = article.select_one('[data-framer-name="Sign-off"]')
@@ -1792,6 +2258,23 @@ def write_seo_files(posts: List[Dict[str, object]]) -> None:
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>""",
+        f"""  <url>
+    <loc>{SITE_URL}/letters</loc>
+    <lastmod>{latest_date}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}/letters"/>
+  </url>""",
+        *[
+            f"""  <url>
+    <loc>{SITE_URL}{hub['path']}</loc>
+    <lastmod>{latest_date}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="{hub['lang']}" href="{SITE_URL}{hub['path']}"/>
+  </url>"""
+            for hub in TOPIC_HUBS
+        ],
         f"""  <url>
     <loc>{SITE_URL}/en</loc>
     <lastmod>{latest_date}</lastmod>
@@ -1931,6 +2414,7 @@ def main() -> None:
     build_home_page(posts, pinned)
     build_about_page(posts, pinned)
     build_signup_page(posts, pinned)
+    build_hub_pages(posts, pinned)
     build_letter_pages(posts, pinned)
     write_seo_files(posts)
 

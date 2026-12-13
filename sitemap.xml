@@ -34,6 +34,48 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://heartindraftmode.me/letters</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/topics/bangla-premer-golpo</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/topics/bangla-premer-golpo"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/topics/ekakitwa-o-biraho</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/topics/ekakitwa-o-biraho"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/topics/moner-maya</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/topics/moner-maya"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/topics/love-philosophy</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/topics/love-philosophy"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/topics/shayari-o-premer-kabita</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/topics/shayari-o-premer-kabita"/>
+  </url>
+  <url>
     <loc>https://heartindraftmode.me/en</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
