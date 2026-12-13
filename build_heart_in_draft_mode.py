@@ -38,9 +38,9 @@ SITE_NAME = "Heart in Draft Mode"
 SITE_URL = "https://heartindraftmode.me"
 AUTHOR_NAME = "Ayaan"
 AUTHOR_LOCATION = "Kolkata, India"
-AUTHOR_EMAIL = "letsmailtoAyaan@gmail.com"
-SOCIAL_INSTAGRAM = "https://www.instagram.com/ayaan.ji_"
-SOCIAL_X = "https://x.com/akaayaan"
+AUTHOR_EMAIL = "teamoayaan@gmail.com"
+SOCIAL_INSTAGRAM = "https://www.instagram.com/aareeray/?utm_source=ig_web_button_share_sheet"
+SOCIAL_X = "https://x.com/aareeray"
 SOCIAL_GITHUB = "https://github.com/aslam-byte"
 
 COVER_IMAGES = [
@@ -864,7 +864,7 @@ def person_schema() -> Dict[str, object]:
         "email": f"mailto:{AUTHOR_EMAIL}",
         "jobTitle": "Writer & Software Developer",
         "description": (
-            "Ayaan (also searched as Ayan, Ayyan, Ayaan Aslam, akaayaan) is a writer and T-shaped software developer "
+            "Ayaan (also searched as Ayan, Ayyan, Ayaan Aslam, aareeray) is a writer and T-shaped software developer "
             "in Kolkata, India — creator of Heart in Draft Mode, writing slow-burn letters, Bengali & English fiction, "
             "Urdu/Hindi reflections, and philosophical essays on love and longing."
         ),
@@ -951,8 +951,8 @@ def prepare_shell_soup(
     upsert_meta(soup, "property", "og:image", abs_image)
 
     upsert_meta(soup, "name", "twitter:card", "summary_large_image")
-    upsert_meta(soup, "name", "twitter:site", "@akaayaan")
-    upsert_meta(soup, "name", "twitter:creator", "@akaayaan")
+    upsert_meta(soup, "name", "twitter:site", "@aareeray")
+    upsert_meta(soup, "name", "twitter:creator", "@aareeray")
     upsert_meta(soup, "name", "twitter:title", title)
     upsert_meta(soup, "name", "twitter:description", description)
     upsert_meta(soup, "name", "twitter:image", abs_image)
@@ -1352,7 +1352,7 @@ def build_about_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) 
         canonical_path="/about",
         og_type="profile",
         image_path="/images/ava.png",
-        keywords=f"Ayaan, About Ayaan, Ayaan Kolkata, {SITE_NAME}, akaayaan, aslam-byte, writer developer",
+        keywords=f"Ayaan, About Ayaan, Ayaan Kolkata, {SITE_NAME}, aareeray, aslam-byte, writer developer",
         json_ld=about_ld,
     )
     rebrand_chrome(soup, posts, pinned)
