@@ -100,6 +100,18 @@ class HeartInDraftHandler(http.server.SimpleHTTPRequestHandler):
                 self.path = "/" + variant_rel
                 return super().do_GET()
 
+        # Map legacy /en/* routes to root routes
+        if path_only in ("/en", "/en/", "/en/posts", "/en/posts/"):
+            path_only = "/"
+        elif path_only.startswith("/en/posts/"):
+            parts = [p for p in path_only.split("/") if p]
+            slug = parts[-1].removesuffix(".html") if len(parts) >= 3 else ""
+            if slug == "bengali":
+                slug = "architecture-of-intimacy-bengali"
+            path_only = f"/letters/{slug}" if slug else "/"
+        elif path_only.startswith("/en/"):
+            path_only = path_only[3:]
+
         rel = path_only.lstrip("/")
         candidate = ROOT_DIR / rel
         if path_only in ("", "/"):
@@ -107,9 +119,9 @@ class HeartInDraftHandler(http.server.SimpleHTTPRequestHandler):
         elif candidate.is_dir() and (candidate / "index.html").is_file():
             self.path = "/" + rel.rstrip("/") + "/index.html"
         elif not candidate.exists() and not os.path.splitext(path_only)[1]:
-            html_sub = ROOT_DIR / rel / "index.html"
+            html_sub = ROOT_DIR / rel.rstrip("/") / "index.html"
             if html_sub.is_file():
-                self.path = "/" + rel + "/index.html"
+                self.path = "/" + rel.rstrip("/") + "/index.html"
             else:
                 self.path = "/index.html"
 

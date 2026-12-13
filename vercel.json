@@ -4,6 +4,46 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/en",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/en/about/",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/en/sign-up",
+      "destination": "/sign-up/index.html"
+    },
+    {
+      "source": "/en/sign-up/",
+      "destination": "/sign-up/index.html"
+    },
+    {
+      "source": "/en/letters/:slug",
+      "destination": "/letters/:slug/index.html"
+    },
+    {
+      "source": "/en/posts/2026/02/bengali",
+      "destination": "/letters/architecture-of-intimacy-bengali/index.html"
+    },
+    {
+      "source": "/en/posts/:year/:month/:slug",
+      "destination": "/letters/:slug/index.html"
+    },
+    {
+      "source": "/en/posts",
+      "destination": "/index.html"
+    },
+    {
       "source": "/about",
       "destination": "/about/index.html"
     },
