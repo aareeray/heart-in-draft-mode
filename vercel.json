@@ -44,6 +44,10 @@
       "destination": "/topics/:slug/index.html"
     },
     {
+      "source": "/en/tags/:slug",
+      "destination": "/tags/:slug/index.html"
+    },
+    {
       "source": "/en/posts/2026/02/bengali",
       "destination": "/letters/architecture-of-intimacy-bengali/index.html"
     },
@@ -90,6 +94,14 @@
     {
       "source": "/topics/:slug/",
       "destination": "/topics/:slug/index.html"
+    },
+    {
+      "source": "/tags/:slug",
+      "destination": "/tags/:slug/index.html"
+    },
+    {
+      "source": "/tags/:slug/",
+      "destination": "/tags/:slug/index.html"
     },
     {
       "source": "/_api/forms/subscribe",

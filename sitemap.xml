@@ -41,11 +41,32 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters"/>
   </url>
   <url>
+    <loc>https://heartindraftmode.me/topics/bengali-blog</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/topics/bengali-blog"/>
+  </url>
+  <url>
     <loc>https://heartindraftmode.me/topics/bangla-premer-golpo</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/topics/bangla-premer-golpo"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/topics/romantic-golpo</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/topics/romantic-golpo"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/topics/choto-golpo</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/topics/choto-golpo"/>
   </url>
   <url>
     <loc>https://heartindraftmode.me/topics/ekakitwa-o-biraho</loc>
@@ -62,6 +83,13 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/topics/moner-maya"/>
   </url>
   <url>
+    <loc>https://heartindraftmode.me/topics/bengali-opinion-blog</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/topics/bengali-opinion-blog"/>
+  </url>
+  <url>
     <loc>https://heartindraftmode.me/topics/love-philosophy</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -69,11 +97,207 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/topics/love-philosophy"/>
   </url>
   <url>
+    <loc>https://heartindraftmode.me/topics/relationship-psychology</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/topics/relationship-psychology"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/topics/mental-health-and-solitude</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/topics/mental-health-and-solitude"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/topics/bhalobashar-chithi</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/topics/bhalobashar-chithi"/>
+  </url>
+  <url>
     <loc>https://heartindraftmode.me/topics/shayari-o-premer-kabita</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/topics/shayari-o-premer-kabita"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/moner-maya-bengali</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/tags/moner-maya-bengali"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/bengali-literature</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/bengali-literature"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/soliloquy</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/soliloquy"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/tilottama</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/tilottama"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/astitwabadi-prem</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/tags/astitwabadi-prem"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/ayaan</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/ayaan"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/unrequited-love</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/unrequited-love"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/authentic-connection</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/authentic-connection"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/bengali-novel</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/bengali-novel"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/bengali-poetry</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/bengali-poetry"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/heartbreak</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/heartbreak"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/love-philosophy</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/love-philosophy"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/marriage-philosophy</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/marriage-philosophy"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/moner-maya</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/moner-maya"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/philosophical-reflection</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/philosophical-reflection"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/poetic-longing</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/poetic-longing"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/relational-psychology</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/relational-psychology"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/romantic-philosophy</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/romantic-philosophy"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/romantic-poetry</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/romantic-poetry"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/vulnerability</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/tags/vulnerability"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/opekkha-waiting</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/tags/opekkha-waiting"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/obhimaner-godhuli-tag</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/tags/obhimaner-godhuli-tag"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/purusher-ekakitwa</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/tags/purusher-ekakitwa"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/bishwasghatokota-betrayal</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/tags/bishwasghatokota-betrayal"/>
+  </url>
+  <url>
+    <loc>https://heartindraftmode.me/tags/somporker-monobigyan</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/tags/somporker-monobigyan"/>
   </url>
   <url>
     <loc>https://heartindraftmode.me/en</loc>
@@ -101,7 +325,7 @@
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/bidhatar-nirabata-o-saralatar-danda"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/letters/bidhatar-nirabata-o-saralatar-danda"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg</image:loc>
       <image:title>বিধাতার নীরবতা ও সরলতার দণ্ড</image:title>
@@ -113,7 +337,7 @@
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/harano-alor-prohore"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/letters/harano-alor-prohore"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg</image:loc>
       <image:title>হারানো আলোর প্রহরে</image:title>
@@ -137,7 +361,7 @@
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/obhimaner-godhuli-part-2"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/letters/obhimaner-godhuli-part-2"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg</image:loc>
       <image:title>অভিমানের গোধূলি (দ্বিতীয় পর্ব)</image:title>
@@ -149,7 +373,7 @@
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/obhimaner-godhuli"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/letters/obhimaner-godhuli"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/gh1B2kEvKbfcOglTeyCVos5Ahc.jpg</image:loc>
       <image:title>অভিমানের গোধূলি</image:title>
@@ -161,7 +385,7 @@
     <lastmod>2026-06-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/nirabatar-nil-dewal"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/letters/nirabatar-nil-dewal"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/IbAZH9kuCGTtejFwdvuMoZNU.jpg</image:loc>
       <image:title>নীরবতার নীল দেওয়াল</image:title>
@@ -173,7 +397,7 @@
     <lastmod>2026-06-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/rupantarer-antarale-o-sattar-avokhoy"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/letters/rupantarer-antarale-o-sattar-avokhoy"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg</image:loc>
       <image:title>রূপান্তরের অন্তরালে ও সত্তার অবক্ষয়</image:title>
@@ -197,7 +421,7 @@
     <lastmod>2026-06-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/unfinished-love-architecture"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/letters/unfinished-love-architecture"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg</image:loc>
       <image:title>অসমাপ্ত ভালোবাসার স্থাপত্য</image:title>
@@ -245,7 +469,7 @@
     <lastmod>2026-04-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/if-i-don-t-believe-in-love"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/letters/if-i-don-t-believe-in-love"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg</image:loc>
       <image:title>যদি ভালোবাসায় বিশ্বাস না-ই থাকে  -  তাহলে এখনো কেন অপেক্ষা করছি?</image:title>
@@ -257,7 +481,7 @@
     <lastmod>2026-04-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/a-quiet-hunger"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/letters/a-quiet-hunger"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg</image:loc>
       <image:title>A Quiet Hunger - আমার নীরব দহন, স্বীকারোক্তি</image:title>
@@ -281,7 +505,7 @@
     <lastmod>2026-02-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://heartindraftmode.me/letters/architecture-of-intimacy-bengali"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://heartindraftmode.me/letters/architecture-of-intimacy-bengali"/>
     <image:image>
       <image:loc>https://heartindraftmode.me/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg</image:loc>
       <image:title>অন্তরঙ্গতার স্থাপত্য - দাম্পত্য সত্তার এক দার্শনিক অনুসন্ধান</image:title>

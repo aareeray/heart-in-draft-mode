@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
   <ShortName>Heart in Draft Mode</ShortName>
-  <Description>Search letters, Bengali &amp; English stories, and essays by Ayaan on Heart in Draft Mode.</Description>
-  <Tags>Ayaan Ayan Heart in Draft Mode Kolkata Bengali Literature Philosophy</Tags>
+  <Description>Search Bangla Blog (বাংলা ব্লগ), Premer Golpo, Bengali stories, and essays by Ayaan on Heart in Draft Mode.</Description>
+  <Tags>Bengali Blog Bangla Blog বাংলা ব্লগ Premer Golpo Romantic Golpo Ayaan Heart in Draft Mode Kolkata</Tags>
   <Contact>teamoayaan@gmail.com</Contact>
   <Url type="text/html" template="https://heartindraftmode.me/?q={searchTerms}#archive"/>
   <Image height="64" width="64" type="image/png">https://heartindraftmode.me/images/ava.png</Image>

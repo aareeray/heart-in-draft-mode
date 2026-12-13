@@ -59,19 +59,44 @@ EXTERNAL_MEDIA = {
 
 TOPIC_HUBS = [
     {
+        "slug": "bengali-blog",
+        "path": "/topics/bengali-blog",
+        "label": "Bangla Blog · বাংলা ব্লগ",
+        "title": "Bangla Blog — বাংলা ব্লগ, গল্প ও প্রবন্ধ | Heart in Draft Mode by Ayaan",
+        "h1": "Bangla Blog · বাংলা ব্লগ (Bengali Stories & Reflections)",
+        "lang": "bn",
+        "description": "Heart in Draft Mode — India's intimate Bengali & bilingual literary blog (বাংলা ব্লগ) from Kolkata by Ayaan. Read Bengali short stories, premer golpo, opinions, and soliloquies.",
+        "intro": (
+            "স্বাগতম Heart in Draft Mode-এর বাংলা ব্লগ (Bangla Blog) সংকলনে। কলকাতার প্রেক্ষাপটে লেখা "
+            "আধুনিক বাংলা ছোট গল্প, প্রেমের গল্প, নীরব অভিমান, সম্পর্কের মনোবিজ্ঞান এবং আত্মকথনমূলক "
+            "গদ্যের এক নিভৃত সংগ্রহশালা এটি—যেখানে প্রতিটি লেখা সাজানো হয়েছে মন ও স্মৃতির সূক্ষ্ম অনুভূতিতে।"
+        ),
+        "keywords": "bengali blog, bangla blog, বাংলা ব্লগ, famous bangla blogs, bengali opinion blogs, kolkata bengali blog, Ayaan, aareeray",
+        "slugs": {
+            "bidhatar-nirabata-o-saralatar-danda", "harano-alor-prohore",
+            "obhimaner-godhuli-part-2", "obhimaner-godhuli",
+            "nirabatar-nil-dewal", "rupantarer-antarale-o-sattar-avokhoy",
+            "a-moment-or-life", "unfinished-love-architecture",
+            "i-will-love-you-like-sunflower", "if-i-don-t-believe-in-love",
+            "a-quiet-hunger", "architecture-of-intimacy-bengali",
+            "you-are-my-fundamental-right",
+        },
+        "tag_hints": {"Bengali Literature", "Bengali Novel", "Bengali Essay", "ভালোবাসার চিঠি", "পুরুষের একাকীত্ব", "বিবাহ দর্শন", "মনের মায়া"},
+    },
+    {
         "slug": "bangla-premer-golpo",
         "path": "/topics/bangla-premer-golpo",
         "label": "বাংলা প্রেমের গল্প",
-        "title": "বাংলা প্রেমের গল্প ও ভালোবাসার চিঠি — Bengali Love Stories by Ayaan",
-        "h1": "বাংলা প্রেমের গল্প ও চিঠি (Bengali Love Stories)",
+        "title": "বাংলা প্রেমের গল্প ও ভালোবাসার চিঠি — Premer Golpo | Bangla Blog by Ayaan",
+        "h1": "বাংলা প্রেমের গল্প ও চিঠি (Bangla Premer Golpo)",
         "lang": "bn",
-        "description": "হৃদয়ছোঁয়া বাংলা প্রেমের গল্প, অভিমানের উপাখ্যান, সাহিত্যিক ভালোবাসার চিঠি ও আধুনিক বাংলা অনুভূতির সংকলন — অয়ান (Ayaan) এর কলমে Heart in Draft Mode।",
+        "description": "হৃদয়ছোঁয়া বাংলা প্রেমের গল্প (Bangla Premer Golpo), অভিমানের উপাখ্যান, সাহিত্যিক ভালোবাসার চিঠি ও আধুনিক বাংলা অনুভূতির সংকলন — অয়ান (Ayaan)।",
         "intro": (
             "বাংলা প্রেমের গল্প মানে কেবল মিলনের সহজ উপাখ্যান নয়; তাতে মিশে থাকে না-বলা অভিমান, "
             "নীরব অপেক্ষা, তিলোত্তমার শহরের ধূসর বিকেল এবং চিরন্তন ভালোবাসার গভীর দর্শন। Heart in Draft Mode-এর "
             "এই বিভাগে সংকলিত হয়েছে বাংলা রোমান্টিক গল্প, দীর্ঘ চিঠি এবং আধুনিক সম্পর্কের টানাপোড়েন নিয়ে লেখা গদ্য।"
         ),
-        "keywords": "বাংলা প্রেমের গল্প, bengali premer golpo, bangla romantic golpo, bengali love stories, মনের মায়া, তিলোত্তমা, Ayaan",
+        "keywords": "বাংলা প্রেমের গল্প, bengali premer golpo, premer golpo, bangla romantic golpo, bengali love stories, মনের মায়া, তিলোত্তমা",
         "slugs": {
             "obhimaner-godhuli-part-2", "obhimaner-godhuli", "nirabatar-nil-dewal",
             "rupantarer-antarale-o-sattar-avokhoy", "a-moment-or-life",
@@ -79,6 +104,51 @@ TOPIC_HUBS = [
             "architecture-of-intimacy-bengali",
         },
         "tag_hints": {"Bengali Literature", "Bengali Novel", "Bengali Essay", "ভালোবাসার চিঠি", "Bengali Poetry"},
+    },
+    {
+        "slug": "romantic-golpo",
+        "path": "/topics/romantic-golpo",
+        "label": "Romantic Golpo",
+        "title": "Romantic Golpo — রোমান্টিক বাংলা গল্প, প্রেমের চিঠি ও কবিতা | Ayaan",
+        "h1": "Romantic Golpo & Love Stories (রোমান্টিক গল্প)",
+        "lang": "bn",
+        "description": "Read Romantic Golpo (রোমান্টিক গল্প), slow-burn Bengali & English love stories, soulful love letters, and romantic shayari by Ayaan.",
+        "intro": (
+            "Selected romantic golpo and love letters exploring quiet tenderness, unforgettable longing, and deep "
+            "devotion across Bengali, English, and Hindi. Each piece is written like an intimate late-night draft rather "
+            "than hurried fiction."
+        ),
+        "keywords": "romantic golpo, bangla romantic golpo, রোমান্টিক গল্প, premer golpo, romantic bengali story, love story bangla",
+        "slugs": {
+            "a-moment-or-life", "i-will-love-you-like-sunflower", "nirabatar-nil-dewal",
+            "unfinished-love-architecture", "men-in-love", "agar-suru-se-suru",
+            "dil-ke-do-kinare-apnapan-ya-azaadi", "the-longing-for-authentic-love-a-soul-s-declaration",
+            "you-are-my-fundamental-right", "letter-to-the-nameless-a-philosophy-of-anonymous-longing",
+            "falling-in-love-twice-the-turkish-wisdom-of-real-romance",
+        },
+        "tag_hints": {"Romantic Poetry", "Love Poetry", "Romantic Philosophy", "Deep Love", "Authentic Love"},
+    },
+    {
+        "slug": "choto-golpo",
+        "path": "/topics/choto-golpo",
+        "label": "বাংলা ছোট গল্প",
+        "title": "বাংলা ছোট গল্প (Bangla Choto Golpo) — আধুনিক সাহিত্যিক গদ্য | Ayaan",
+        "h1": "বাংলা ছোট গল্প (Bangla Choto Golpo)",
+        "lang": "bn",
+        "description": "আধুনিক বাংলা ছোট গল্প (Bangla Choto Golpo), নীরবতার নীল দেওয়াল, রূপান্তরের অন্তরালে, অভিমানের গোধূলি ও অসমাপ্ত ভালোবাসার স্থাপত্য — Ayaan।",
+        "intro": (
+            "জীবনের ছোট ছোট মুহূর্ত, কলকাতার বৃষ্টির বিকেল, এক কাপ ঠান্ডা কফি আর হৃদয়ের ভেতরকার না-বলা "
+            "গল্পগুলো নিয়ে রচিত বাংলা ছোট গল্পের আসর। সহজ ভাষায় গভীর মানবিক অনুভূতি এবং সাহিত্যিক পরিমিতিবোধ "
+            "এই প্রতিটি ছোট গল্পের মূল প্রাণ।"
+        ),
+        "keywords": "বাংলা ছোট গল্প, choto golpo, bangla choto golpo, bengali short story, গল্প সংকলন",
+        "slugs": {
+            "nirabatar-nil-dewal", "rupantarer-antarale-o-sattar-avokhoy",
+            "a-moment-or-life", "unfinished-love-architecture",
+            "obhimaner-godhuli", "obhimaner-godhuli-part-2",
+            "harano-alor-prohore", "bidhatar-nirabata-o-saralatar-danda",
+        },
+        "tag_hints": {"Bengali Novel", "Bengali Essay", "Bengali Literature"},
     },
     {
         "slug": "ekakitwa-o-biraho",
@@ -93,7 +163,7 @@ TOPIC_HUBS = [
             "এই সংকলনে রয়েছে বাংলা বিরহের গল্প, পুরুষের একাকীত্ব নিয়ে লেখা আত্মকথন, অভিমানের গোধূলি, "
             "এবং হারিয়ে যাওয়া আলোর প্রহরে নিজের অস্তিত্বকে খুঁজে নেওয়ার দীর্ঘ স্বগতোক্তি।"
         ),
-        "keywords": "বাংলা বিরহের গল্প, পুরুষের একাকীত্ব, বাংলা অভিমানের গল্প, heartbreak essays, loneliness bengali story, Ayaan",
+        "keywords": "বাংলা বিরহের গল্প, পুরুষের একাকীত্ব, বাংলা অভিমানের গল্প, heartbreak essays, loneliness bengali story, sad golpo",
         "slugs": {
             "bidhatar-nirabata-o-saralatar-danda", "harano-alor-prohore",
             "obhimaner-godhuli-part-2", "obhimaner-godhuli",
@@ -101,7 +171,7 @@ TOPIC_HUBS = [
             "the-archaeology-of-fools-love-s-cruelest-education",
             "the-geography-of-loneliness-when-love-seems-to-bypass-you",
         },
-        "tag_hints": {"Soliloquy", "Heartbreak", "Loneliness", "পুরুষের একাকীত্ব", "Unrequited Love"},
+        "tag_hints": {"Soliloquy", "Heartbreak", "Loneliness", "পুরুষের একাকীত্ব", "Unrequited Love", "বিশ্বাসঘাতকতা"},
     },
     {
         "slug": "moner-maya",
@@ -124,6 +194,26 @@ TOPIC_HUBS = [
             "a-moment-or-life", "unfinished-love-architecture",
         },
         "tag_hints": {"মনের মায়া", "Moner Maya", "Tilottama"},
+    },
+    {
+        "slug": "bengali-opinion-blog",
+        "path": "/topics/bengali-opinion-blog",
+        "label": "Opinion & Essays · মতামত",
+        "title": "Bengali Opinion Blog & Philosophical Reflections — বাংলা মতামত ও প্রবন্ধ | Ayaan",
+        "h1": "Bengali Opinion & Reflection Blog (বাংলা মতামত)",
+        "lang": "bn",
+        "description": "Thoughtful Bengali opinion pieces and philosophical reflections on modern love, solitude, conscience, and mental fatigue from Kolkata by Ayaan.",
+        "intro": (
+            "Candid personal essays and opinion pieces examining love, betrayal, loneliness, self-respect, and modern "
+            "relationships. Blending Bengali literary tradition with crisp contemporary reflection."
+        ),
+        "keywords": "bengali opinion blogs, bangla opinion blog, বাংলা মতামত, বাংলা প্রবন্ধ, bengali personal essays, Ayaan",
+        "slugs": {
+            "bidhatar-nirabata-o-saralatar-danda", "harano-alor-prohore",
+            "architecture-of-intimacy-bengali", "if-i-don-t-believe-in-love",
+            "a-quiet-hunger", "unfinished-love-architecture", "a-moment-or-life",
+        },
+        "tag_hints": {"Philosophical Reflection", "Philosophical Literature", "বিবাহ দর্শন", "Mental Health"},
     },
     {
         "slug": "love-philosophy",
@@ -149,7 +239,73 @@ TOPIC_HUBS = [
             "falling-in-love-twice-the-turkish-wisdom-of-real-romance",
             "the-chemistry-of-compatibility-why-love-cannot-be-forced",
         },
-        "tag_hints": {"Love Philosophy", "Marriage Philosophy", "Desire Philosophy", "বিবাহ দর্শন", "Relational Psychology"},
+        "tag_hints": {"Love Philosophy", "Marriage Philosophy", "Desire Philosophy", "বিবাহ দর্শন", "অস্তিত্ববাদী প্রেম"},
+    },
+    {
+        "slug": "relationship-psychology",
+        "path": "/topics/relationship-psychology",
+        "label": "সম্পর্কের মনোবিজ্ঞান",
+        "title": "Relationship Psychology & Maturity — সম্পর্কের মনোবিজ্ঞান | Ayaan",
+        "h1": "Relationship Psychology & Emotional Depth (সম্পর্কের মনোবিজ্ঞান)",
+        "lang": "en",
+        "description": "Essays exploring emotional maturity, compatibility, desire vs priority, and relational psychology in love and marriage by Ayaan.",
+        "intro": (
+            "Why do two hearts sometimes miss each other despite intense feeling? These essays unpack priority, "
+            "compatibility, attachment, and the quiet psychology that sustains or breaks human bonds."
+        ),
+        "keywords": "সম্পর্কের মনোবিজ্ঞান, relationship psychology essays, emotional maturity love, compatibility philosophy",
+        "slugs": {
+            "the-hierarchy-of-desire", "priority-the-invisible-language-of-life",
+            "the-onion-paradox-on-being-completely-known-and-still-mysterious",
+            "beyond-the-wedding-where-true-love-begins",
+            "falling-in-love-twice-the-turkish-wisdom-of-real-romance",
+            "the-chemistry-of-compatibility-why-love-cannot-be-forced",
+            "architecture-of-intimacy-bengali",
+        },
+        "tag_hints": {"Relational Psychology", "Relationship Psychology", "সম্পর্কের মনোবিজ্ঞান", "Emotional Intelligence"},
+    },
+    {
+        "slug": "mental-health-and-solitude",
+        "path": "/topics/mental-health-and-solitude",
+        "label": "মানসিক ক্লান্তি ও আত্মকথন",
+        "title": "Burnout, Anxiety & Quiet Survival — মানসিক ক্লান্তি ও আত্মকথন | Ayaan",
+        "h1": "Burnout, Anxiety & Quiet Survival (মানসিক ক্লান্তি)",
+        "lang": "bn",
+        "description": "Unfiltered soliloquies on burnout, anxiety, silent grief, self-doubt, and choosing to endure — written in Bengali and English by Ayaan.",
+        "intro": (
+            "Honest writing about the invisible weight behind ordinary days: burnout, persistent sadness, isolation "
+            "inside crowded rooms, and finding reasons to keep breathing through the longest night."
+        ),
+        "keywords": "মানসিক অবসাদ, বার্নআউট বাংলা, burnout anxiety bengali blog, mental health soliloquy, depression essay",
+        "slugs": {
+            "bidhatar-nirabata-o-saralatar-danda", "harano-alor-prohore",
+            "if-i-don-t-believe-in-love", "a-quiet-hunger",
+            "the-geography-of-loneliness-when-love-seems-to-bypass-you",
+            "the-archaeology-of-fools-love-s-cruelest-education",
+        },
+        "tag_hints": {"Mental Health", "Loneliness", "Vulnerability", "আত্মিক দহন"},
+    },
+    {
+        "slug": "bhalobashar-chithi",
+        "path": "/topics/bhalobashar-chithi",
+        "label": "ভালোবাসার চিঠি",
+        "title": "ভালোবাসার চিঠি — Bengali & English Love Letters by Ayaan",
+        "h1": "ভালোবাসার চিঠি (Unsent Love Letters)",
+        "lang": "bn",
+        "description": "আবেগঘন বাংলা ভালোবাসার চিঠি (Bhalobashar Chithi), সূর্যমুখীর প্রতিজ্ঞা ও নামহীন প্রিয়তমার উদ্দেশে লেখা চিঠি — Heart in Draft Mode।",
+        "intro": (
+            "চিঠির মতো করে লেখা কিছু কথা, যেগুলো কখনো পাঠানো হয়নি কিংবা পাঠানোর আগেই সময়ের ওপারে চলে গেছে। "
+            "সূর্যমুখীর মতো ভালোবাসা থেকে অভিমানের গোধূলি পর্যন্ত প্রতিটি চিঠি এখানে সঞ্চিত আছে।"
+        ),
+        "keywords": "ভালোবাসার চিঠি, bangla love letter, bhalobashar chithi, চিঠি কাউকে মিস করার, unsent love letters",
+        "slugs": {
+            "i-will-love-you-like-sunflower",
+            "letter-to-the-nameless-a-philosophy-of-anonymous-longing",
+            "you-are-my-fundamental-right",
+            "the-longing-for-authentic-love-a-soul-s-declaration",
+            "a-moment-or-life", "obhimaner-godhuli", "obhimaner-godhuli-part-2",
+        },
+        "tag_hints": {"ভালোবাসার চিঠি", "Love Letters", "অপেক্ষা"},
     },
     {
         "slug": "shayari-o-premer-kabita",
@@ -175,6 +331,58 @@ TOPIC_HUBS = [
         "tag_hints": {"Shayari & Prose", "Urdu Poetry", "Love Poetry", "Romantic Poetry", "Poetic Longing"},
     },
 ]
+
+TAG_SLUG_OVERRIDES = {
+    "মনের মায়া": "moner-maya-bengali",
+    "অস্তিত্ববাদী প্রেম": "astitwabadi-prem",
+    "অভিমানের গোধূলি": "obhimaner-godhuli-tag",
+    "পুরুষের একাকীত্ব": "purusher-ekakitwa",
+    "অপেক্ষা": "opekkha-waiting",
+    "বিশ্বাসঘাতকতা": "bishwasghatokota-betrayal",
+    "সম্পর্কের মনোবিজ্ঞান": "somporker-monobigyan",
+    "ভালোবাসার চিঠি": "bhalobashar-chithi-tag",
+    "বিবাহ দর্শন": "bibaho-darshan",
+    "হারানো আলোর প্রহরে": "harano-alor-prohore-tag",
+    "বিধাতার নীরবতা ও সরলতার দণ্ড": "bidhatar-nirabata-tag",
+    "সরলতার দণ্ড": "saralatar-danda",
+    "নীরবতার নীল দেওয়াল": "nirabatar-nil-dewal-tag",
+}
+
+
+def tag_to_slug(tag: str) -> str:
+    if tag in TAG_SLUG_OVERRIDES:
+        return TAG_SLUG_OVERRIDES[tag]
+    s = slugify(tag)
+    if s == "letter":
+        h = abs(hash(tag)) % 100000
+        return f"tag-{h}"
+    return s
+
+
+def build_tag_groups(posts: List[Dict[str, object]]) -> List[Dict[str, object]]:
+    by_tag: Dict[str, List[Dict[str, object]]] = {}
+    for p in posts:
+        for t in (p.get("tags") or []):
+            ts = str(t).strip()
+            if ts:
+                by_tag.setdefault(ts, []).append(p)
+    groups: List[Dict[str, object]] = []
+    used_slugs: set[str] = set()
+    for tag, tposts in sorted(by_tag.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        if len(tposts) < 2:
+            continue
+        tslug = tag_to_slug(tag)
+        if tslug in used_slugs:
+            continue
+        used_slugs.add(tslug)
+        groups.append({
+            "tag": tag,
+            "slug": tslug,
+            "path": f"/tags/{tslug}",
+            "lang": detect_post_lang(tag),
+            "posts": tposts,
+        })
+    return groups
 
 
 def detect_post_lang(text: str) -> str:
@@ -1476,6 +1684,9 @@ def build_home_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
                     "Heart Draft Mode",
                     "Hart in Draft Mode",
                     "Heart in Draft Mode by Ayaan",
+                    "Bengali Blog",
+                    "Bangla Blog",
+                    "বাংলা ব্লগ",
                     "Ayaan's Blog",
                     "Ayaan Blog",
                     "Ayan Blog",
@@ -1483,6 +1694,15 @@ def build_home_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
                 "keywords": [
                     "Heart in Draft Mode",
                     "heartindraftmode",
+                    "Bengali Blog",
+                    "Bangla Blog",
+                    "বাংলা ব্লগ",
+                    "Bengali Opinion Blog",
+                    "Bangla Golpo",
+                    "বাংলা গল্প",
+                    "Premer Golpo",
+                    "Romantic Golpo",
+                    "Choto Golpo",
                     "Heart in Draftt Mode",
                     "Hart in Draft Mode",
                     "Ayaan",
@@ -1541,12 +1761,12 @@ def build_home_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
     }
     soup = prepare_shell_soup(
         "index.html",
-        f"{SITE_NAME} — {AUTHOR_NAME}'s Blog, Letters & Essays",
-        f"{SITE_NAME} by {AUTHOR_NAME} ({AUTHOR_LOCATION}): An Analogue Heartbeat in a Binary World. Long letters, Bengali & English fiction, and essays on love and philosophy.",
+        f"{SITE_NAME} — {AUTHOR_NAME}'s Bengali Blog, Letters & Essays (বাংলা ব্লগ)",
+        f"{SITE_NAME} by {AUTHOR_NAME} ({AUTHOR_LOCATION}): Bengali blog (বাংলা ব্লগ), Bangla premer golpo, romantic golpo, choto golpo, and philosophical essays on love.",
         canonical_path="/",
         og_type="website",
         image_path="/images/bg.jpg" if (OUTPUT_DIR / "images" / "bg.jpg").is_file() else "/images/ava.png",
-        keywords="Heart in Draft Mode, heartindraftmode, Hart in Draft Mode, Ayaan, Ayan, Ayyan, Ayaan Aslam, aareeray, Ayaan blog, Ayaan Kolkata, Heart in Draft Mode Ayaan, Bengali literature, বিধাতার নীরবতা ও সরলতার দণ্ড, হারানো আলোর প্রহরে, অভিমানের গোধূলি, Dil Ke Do Kinare, philosophical essays, love letters",
+        keywords="Bengali Blog, Bangla Blog, বাংলা ব্লগ, Bangla Golpo, Premer Golpo, Romantic Golpo, Choto Golpo, Bengali Opinion Blog, Heart in Draft Mode, Ayaan, aareeray, Ayaan Kolkata, বিধাতার নীরবতা ও সরলতার দণ্ড, হারানো আলোর প্রহরে, অভিমানের গোধূলি, Dil Ke Do Kinare",
         json_ld=home_ld,
     )
     rebrand_chrome(soup, posts, pinned)
@@ -1940,6 +2160,27 @@ def build_hub_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
             }
         )
 
+    tag_groups = build_tag_groups(posts)
+    for tg in tag_groups:
+        t_posts = tg["posts"]
+        t_label = str(tg["tag"])
+        t_lang = str(tg["lang"])
+        all_specs.append(
+            {
+                "out_dir": OUTPUT_DIR / "tags" / str(tg["slug"]),
+                "canonical_path": str(tg["path"]),
+                "top_left": "Tag Archive",
+                "title": f"{t_label} — বাংলা ও ইংরেজি ব্লগ | {SITE_NAME} by {AUTHOR_NAME}" if t_lang == "bn" else f"{t_label} — Bengali Blog Tag | {SITE_NAME} by {AUTHOR_NAME}",
+                "h1": f"#{t_label} ({len(t_posts)})",
+                "lang": t_lang,
+                "description": f"Read all {len(t_posts)} letters, Bengali stories, and essays tagged #{t_label} on {SITE_NAME} by {AUTHOR_NAME} in Kolkata.",
+                "intro": f"A curated collection of {len(t_posts)} letters, Bengali stories, and personal essays exploring #{t_label} across Heart in Draft Mode.",
+                "keywords": f"{t_label}, {SITE_NAME}, Bengali Blog, Bangla Blog, {AUTHOR_NAME}, aareeray",
+                "hub_posts": t_posts,
+                "active_path": str(tg["path"]),
+            }
+        )
+
     for spec in all_specs:
         hub_posts = spec["hub_posts"]
         canon = str(spec["canonical_path"])
@@ -2039,6 +2280,13 @@ def build_hub_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
                     f'<a href="{html_lib.escape(str(h["path"]))}" class="hidm-hub-pill{is_act}">{html_lib.escape(str(h["label"]))} ({cnt})</a>'
                 )
 
+            tag_chips_html = []
+            for tg in tag_groups:
+                is_t_act = " is-active" if spec["active_path"] == tg["path"] else ""
+                tag_chips_html.append(
+                    f'<a href="{html_lib.escape(str(tg["path"]))}" class="hidm-hub-pill{is_t_act}">#{html_lib.escape(str(tg["tag"]))} ({len(tg["posts"])})</a>'
+                )
+
             cards_html = []
             for p in hub_posts:
                 excerpt_clean = re.sub(r"।(\s*।)+", "।", str(p["excerpt"])).strip()
@@ -2065,6 +2313,7 @@ def build_hub_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
                 f'<div class="hidm-hub-shell">'
                 f'<p class="hidm-hub-intro">{html_lib.escape(str(spec["intro"]))}</p>'
                 f'<div class="hidm-hub-pills" aria-label="Topic collections">{"".join(pills_html)}</div>'
+                f'<div class="hidm-hub-pills" aria-label="Browse by tags" style="margin-top:10px;opacity:0.92">{"".join(tag_chips_html)}</div>'
                 f'{search_html}'
                 f'<div class="hidm-hub-grid">{"".join(cards_html)}</div>'
                 f'</div>',
@@ -2084,6 +2333,7 @@ def build_hub_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
 def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]) -> None:
     letters_dir = OUTPUT_DIR / "letters"
     letters_dir.mkdir(parents=True, exist_ok=True)
+    valid_tag_paths = {str(tg["tag"]): str(tg["path"]) for tg in build_tag_groups(posts)}
 
     for idx, post in enumerate(posts):
         post_url = f"{SITE_URL}/letters/{post['slug']}"
@@ -2202,6 +2452,11 @@ def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]
                     ha = soup.new_tag("a", attrs={"href": str(h["path"]), "class": "hidm-hub-pill"})
                     ha.string = str(h["label"])
                     topics_bar.append(ha)
+                for t in tags_list:
+                    if t in valid_tag_paths:
+                        ta = soup.new_tag("a", attrs={"href": valid_tag_paths[t], "class": "hidm-hub-pill"})
+                        ta.string = f"#{t}"
+                        topics_bar.append(ta)
                 all_a = soup.new_tag("a", attrs={"href": "/letters", "class": "hidm-hub-pill"})
                 all_a.string = f"All {len(posts)} Letters →"
                 topics_bar.append(all_a)
@@ -2313,6 +2568,16 @@ def write_seo_files(posts: List[Dict[str, object]]) -> None:
   </url>"""
             for hub in TOPIC_HUBS
         ],
+        *[
+            f"""  <url>
+    <loc>{SITE_URL}{tg['path']}</loc>
+    <lastmod>{latest_date}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="{tg['lang']}" href="{SITE_URL}{tg['path']}"/>
+  </url>"""
+            for tg in build_tag_groups(posts)
+        ],
         f"""  <url>
     <loc>{SITE_URL}/en</loc>
     <lastmod>{latest_date}</lastmod>
@@ -2348,7 +2613,7 @@ def write_seo_files(posts: List[Dict[str, object]]) -> None:
     <lastmod>{p['date']}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="{post_url}"/>
+    <xhtml:link rel="alternate" hreflang="{p.get('lang', 'en')}" href="{post_url}"/>
     <image:image>
       <image:loc>{html_lib.escape(cover_abs)}</image:loc>
       <image:title>{title_esc}</image:title>
@@ -2371,8 +2636,8 @@ def write_seo_files(posts: List[Dict[str, object]]) -> None:
     opensearch_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
   <ShortName>{SITE_NAME}</ShortName>
-  <Description>Search letters, Bengali &amp; English stories, and essays by {AUTHOR_NAME} on {SITE_NAME}.</Description>
-  <Tags>Ayaan Ayan Heart in Draft Mode Kolkata Bengali Literature Philosophy</Tags>
+  <Description>Search Bangla Blog (বাংলা ব্লগ), Premer Golpo, Bengali stories, and essays by {AUTHOR_NAME} on {SITE_NAME}.</Description>
+  <Tags>Bengali Blog Bangla Blog বাংলা ব্লগ Premer Golpo Romantic Golpo Ayaan Heart in Draft Mode Kolkata</Tags>
   <Contact>{AUTHOR_EMAIL}</Contact>
   <Url type="text/html" template="{SITE_URL}/?q={{searchTerms}}#archive"/>
   <Image height="64" width="64" type="image/png">{SITE_URL}/images/ava.png</Image>
