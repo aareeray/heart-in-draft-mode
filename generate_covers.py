@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import base64
 import html as html_lib
 import json
@@ -21,8 +22,24 @@ def b64_file(rel_path: str, mime: str) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate 1200x630 cover cards for posts.")
+    parser.add_argument("--force", action="store_true", help="Regenerate existing cover images.")
+    args = parser.parse_args()
+
     COVERS_DIR.mkdir(parents=True, exist_ok=True)
     posts = json.loads(POSTS_JSON.read_text(encoding="utf-8"))
+
+    pending: list[tuple[int, dict, Path]] = []
+    for idx, post in enumerate(posts):
+        slug = str(post["slug"])
+        out_path = COVERS_DIR / f"{slug}.jpg"
+        if not args.force and out_path.is_file():
+            continue
+        pending.append((idx, post, out_path))
+
+    if not pending:
+        print(f"All {len(posts)} cover cards already exist in {COVERS_DIR} (pass --force to rebuild).")
+        return
 
     # Inline local woff2 fonts so Chromium shapes Bengali conjuncts & Instrument Serif reliably
     font_css = f"""
@@ -66,9 +83,8 @@ def main() -> None:
         page = browser.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
 
         generated = 0
-        for idx, post in enumerate(posts):
+        for idx, post, out_path in pending:
             slug = str(post["slug"])
-            out_path = COVERS_DIR / f"{slug}.jpg"
             raw_cover = str(post.get("cover", "")).split("?")[0].lstrip("/")
             if raw_cover.startswith("images/covers/"):
                 raw_cover = base_backdrops[idx % len(base_backdrops)]

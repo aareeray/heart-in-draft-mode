@@ -696,3 +696,50 @@ a.framer-nbjh6z:hover .hidm-book-inner {
     grid-template-columns: 1fr;
   }
 }
+.hidm-share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(22, 20, 18, 0.14);
+}
+.hidm-share-label {
+  font-family: "Inter", "Noto Sans Bengali", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(22, 20, 18, 0.62);
+  margin-right: 4px;
+}
+.hidm-share-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(22, 20, 18, 0.18);
+  background: #FBF7F3;
+  color: #161412 !important;
+  font-family: "Inter", "Noto Sans Bengali", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.hidm-share-btn:hover,
+.hidm-share-btn:focus-visible {
+  border-color: #e8501c;
+  color: #e8501c !important;
+  outline: none;
+}
+.hidm-share-btn.is-copied {
+  background: #161412;
+  border-color: #161412;
+  color: #FBF7F3 !important;
+}

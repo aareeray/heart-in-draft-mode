@@ -20,6 +20,7 @@ import re
 import shutil
 import ssl
 import unicodedata
+import urllib.parse
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -1302,6 +1303,53 @@ a.framer-nbjh6z:hover .hidm-book-inner {
     grid-template-columns: 1fr;
   }
 }
+.hidm-share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(22, 20, 18, 0.14);
+}
+.hidm-share-label {
+  font-family: "Inter", "Noto Sans Bengali", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(22, 20, 18, 0.62);
+  margin-right: 4px;
+}
+.hidm-share-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(22, 20, 18, 0.18);
+  background: #FBF7F3;
+  color: #161412 !important;
+  font-family: "Inter", "Noto Sans Bengali", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.hidm-share-btn:hover,
+.hidm-share-btn:focus-visible {
+  border-color: #e8501c;
+  color: #e8501c !important;
+  outline: none;
+}
+.hidm-share-btn.is-copied {
+  background: #161412;
+  border-color: #161412;
+  color: #FBF7F3 !important;
+}
 """
     (OUTPUT_DIR / "assets" / "prose.css").write_text(prose_css.strip() + "\n", encoding="utf-8")
 
@@ -1549,6 +1597,54 @@ a.framer-nbjh6z:hover .hidm-book-inner {
 
       events.forEach((name) => window.addEventListener(name, onHumanActivity, { capture: true, passive: true }));
     }
+  }
+
+  // 6. Reader Share buttons (Copy Link clipboard + feedback state)
+  const copyButtons = Array.from(document.querySelectorAll("[data-hidm-copy-url]"));
+  if (copyButtons.length) {
+    const fallbackCopy = (text) => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {}
+      ta.remove();
+      return ok;
+    };
+
+    copyButtons.forEach((btn) => {
+      const defaultLabel = btn.textContent || "Copy Link";
+      let resetTimer = null;
+      btn.addEventListener("click", async () => {
+        const targetUrl = btn.getAttribute("data-hidm-copy-url") || window.location.href;
+        let copied = false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(targetUrl);
+            copied = true;
+          }
+        } catch (_) {}
+        if (!copied) {
+          copied = fallbackCopy(targetUrl);
+        }
+        if (copied) {
+          btn.textContent = "Copied \u2713";
+          btn.classList.add("is-copied");
+          if (resetTimer) window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            btn.textContent = defaultLabel;
+            btn.classList.remove("is-copied");
+          }, 2000);
+        }
+      });
+    });
   }
 })();
 """
@@ -2636,6 +2732,54 @@ def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]
                 frag = BeautifulSoup(str(post["body_html"]), "html.parser")
                 for child in list(frag.contents):
                     body_div.append(child)
+
+                post_url = f"{SITE_URL}/letters/{post['slug']}"
+                share_text = f"{post['title']} | Heart in Draft Mode"
+                wa_href = f"https://wa.me/?text={urllib.parse.quote(share_text + chr(10) + post_url)}"
+                x_href = (
+                    "https://twitter.com/intent/tweet?text="
+                    + urllib.parse.quote(f"{post['title']} | Heart in Draft Mode by @aareeray")
+                    + "&url="
+                    + urllib.parse.quote(post_url)
+                )
+                share_bar = soup.new_tag("div", attrs={"class": "hidm-share-bar", "aria-label": "Share this letter"})
+                s_lbl = soup.new_tag("span", attrs={"class": "hidm-share-label"})
+                s_lbl.string = "Share this letter:"
+                share_bar.append(s_lbl)
+                copy_btn = soup.new_tag(
+                    "button",
+                    attrs={
+                        "type": "button",
+                        "class": "hidm-share-btn",
+                        "data-hidm-copy-url": post_url,
+                        "aria-label": "Copy link to this letter",
+                    },
+                )
+                copy_btn.string = "Copy Link"
+                share_bar.append(copy_btn)
+                wa_a = soup.new_tag(
+                    "a",
+                    attrs={
+                        "href": wa_href,
+                        "class": "hidm-share-btn",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer",
+                    },
+                )
+                wa_a.string = "Share on WhatsApp"
+                share_bar.append(wa_a)
+                x_a = soup.new_tag(
+                    "a",
+                    attrs={
+                        "href": x_href,
+                        "class": "hidm-share-btn",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer",
+                    },
+                )
+                x_a.string = "Share on X"
+                share_bar.append(x_a)
+                body_div.append(share_bar)
 
                 topics_bar = soup.new_tag("div", attrs={"class": "hidm-post-topics", "aria-label": "Related collections"})
                 t_lbl = soup.new_tag("span", attrs={"class": "hidm-post-topics-label"})

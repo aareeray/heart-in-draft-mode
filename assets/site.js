@@ -243,4 +243,52 @@
       events.forEach((name) => window.addEventListener(name, onHumanActivity, { capture: true, passive: true }));
     }
   }
+
+  // 6. Reader Share buttons (Copy Link clipboard + feedback state)
+  const copyButtons = Array.from(document.querySelectorAll("[data-hidm-copy-url]"));
+  if (copyButtons.length) {
+    const fallbackCopy = (text) => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {}
+      ta.remove();
+      return ok;
+    };
+
+    copyButtons.forEach((btn) => {
+      const defaultLabel = btn.textContent || "Copy Link";
+      let resetTimer = null;
+      btn.addEventListener("click", async () => {
+        const targetUrl = btn.getAttribute("data-hidm-copy-url") || window.location.href;
+        let copied = false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(targetUrl);
+            copied = true;
+          }
+        } catch (_) {}
+        if (!copied) {
+          copied = fallbackCopy(targetUrl);
+        }
+        if (copied) {
+          btn.textContent = "Copied ✓";
+          btn.classList.add("is-copied");
+          if (resetTimer) window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            btn.textContent = defaultLabel;
+            btn.classList.remove("is-copied");
+          }, 2000);
+        }
+      });
+    });
+  }
 })();
