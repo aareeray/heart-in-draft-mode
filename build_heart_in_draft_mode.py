@@ -1650,7 +1650,7 @@ def write_seo_files(posts: List[Dict[str, object]]) -> None:
     <image:image>
       <image:loc>{SITE_URL}/images/ava.png</image:loc>
       <image:title>About {AUTHOR_NAME} — {SITE_NAME}</image:title>
-      <image:caption>{AUTHOR_NAME} (Ayan, Ayaan Aslam) — Writer and developer in {AUTHOR_LOCATION}</image:caption>
+      <image:caption>{AUTHOR_NAME} (Ayan, Ayaan Aslam, aareeray) — Writer and developer in {AUTHOR_LOCATION}</image:caption>
     </image:image>
   </url>""",
         f"""  <url>
@@ -1658,6 +1658,27 @@ def write_seo_files(posts: List[Dict[str, object]]) -> None:
     <lastmod>{latest_date}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>""",
+        f"""  <url>
+    <loc>{SITE_URL}/en</loc>
+    <lastmod>{latest_date}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}/"/>
+  </url>""",
+        f"""  <url>
+    <loc>{SITE_URL}/en/about</loc>
+    <lastmod>{latest_date}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}/about"/>
+  </url>""",
+        f"""  <url>
+    <loc>{SITE_URL}/en/sign-up</loc>
+    <lastmod>{latest_date}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}/sign-up"/>
   </url>""",
     ]
 
