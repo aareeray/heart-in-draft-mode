@@ -520,8 +520,8 @@ a.framer-nbjh6z:hover .hidm-book-inner {
 }
 .hidm-hub-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
   margin-top: 24px;
 }
 .hidm-hub-card {
@@ -716,6 +716,7 @@ a.framer-nbjh6z:hover .hidm-book-inner {
 .rmc-card *, .rmc-card *::before, .rmc-card *::after {
   box-sizing: border-box;
 }
+.rmc-card img.rmc-slide,
 .framer-1ny3z03 .rmc-card img.rmc-slide {
   max-width: none !important;
   width: 100% !important;
@@ -808,6 +809,7 @@ a.framer-nbjh6z:hover .hidm-book-inner {
 .rmc-ghost-b .rmc-a {
   margin-top: 3px;
 }
+.rmc-card p.rmc-syn,
 .framer-1ny3z03 .rmc-card p.rmc-syn {
   display: -webkit-box !important;
   -webkit-box-orient: vertical !important;
@@ -820,6 +822,7 @@ a.framer-nbjh6z:hover .hidm-book-inner {
   color: #5b5752 !important;
   font-weight: 400 !important;
 }
+.rmc-card p.rmc-live.rmc-syn,
 .framer-1ny3z03 .rmc-card p.rmc-live.rmc-syn {
   margin: 0 !important;
 }

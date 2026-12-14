@@ -1127,8 +1127,8 @@ a.framer-nbjh6z:hover .hidm-book-inner {
 }
 .hidm-hub-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
   margin-top: 24px;
 }
 .hidm-hub-card {
@@ -1323,6 +1323,7 @@ a.framer-nbjh6z:hover .hidm-book-inner {
 .rmc-card *, .rmc-card *::before, .rmc-card *::after {
   box-sizing: border-box;
 }
+.rmc-card img.rmc-slide,
 .framer-1ny3z03 .rmc-card img.rmc-slide {
   max-width: none !important;
   width: 100% !important;
@@ -1415,6 +1416,7 @@ a.framer-nbjh6z:hover .hidm-book-inner {
 .rmc-ghost-b .rmc-a {
   margin-top: 3px;
 }
+.rmc-card p.rmc-syn,
 .framer-1ny3z03 .rmc-card p.rmc-syn {
   display: -webkit-box !important;
   -webkit-box-orient: vertical !important;
@@ -1427,6 +1429,7 @@ a.framer-nbjh6z:hover .hidm-book-inner {
   color: #5b5752 !important;
   font-weight: 400 !important;
 }
+.rmc-card p.rmc-live.rmc-syn,
 .framer-1ny3z03 .rmc-card p.rmc-live.rmc-syn {
   margin: 0 !important;
 }
@@ -1845,7 +1848,7 @@ a.framer-nbjh6z:hover .hidm-book-inner {
   const searchInput = document.getElementById("hidm-archive-filter");
   const countBadge = document.getElementById("hidm-archive-count");
   if (searchInput) {
-    const rows = Array.from(document.querySelectorAll('a[data-framer-name="Archive Row"], a.hidm-hub-card'));
+    const rows = Array.from(document.querySelectorAll('a[data-framer-name="Archive Row"], a.hidm-hub-card, .hidm-hub-grid .rmc-card'));
     const norm = (s) => (s || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9\\u0980-\\u09ff\\s]/g, " ").replace(/\\s+/g, " ").trim();
     const editDist = (a, b) => {
       if (Math.abs(a.length - b.length) > 2) return 99;
@@ -3036,6 +3039,114 @@ def build_signup_page(posts: List[Dict[str, object]], pinned: Dict[str, object])
     (out_dir / "index.html").write_text(str(soup), encoding="utf-8")
 
 
+def render_morph_card(rp: Dict[str, object], card_idx: int, search_attr: str = "") -> str:
+    """Render an interactive Reading Morph Card for hub grids and Continue Reading sections."""
+    rp_slug = html_lib.escape(str(rp["slug"]))
+    rp_href = f"/letters/{rp_slug}"
+    rp_title = html_lib.escape(str(rp["title"]))
+    rp_author = f"by {html_lib.escape(AUTHOR_NAME)}"
+    syn_raw = re.sub(r"।(\s*।)+", "।", str(rp.get("excerpt") or rp.get("description") or "")).strip()
+    rp_syn = html_lib.escape(syn_raw)
+    rp_wc = int(rp.get("word_count") or 0)
+    rp_wc_fmt = f"{rp_wc / 1000:.1f}k" if rp_wc >= 1000 else str(rp_wc)
+    rp_date_short = html_lib.escape(str(rp.get("date_short") or "").split(",")[0])
+    rp_stats = [
+        (f"{rp['read_min']} min", "Read Time", False),
+        (rp_wc_fmt, "Words", False),
+        (f"N° {html_lib.escape(str(rp.get('number') or ''))}", "Letter", False),
+        (rp_date_short, "Published", True),
+    ]
+    cover_main = str(rp["cover"])
+    try:
+        c_pos = COVER_IMAGES.index(cover_main)
+    except ValueError:
+        c_pos = card_idx % len(COVER_IMAGES)
+    scenes = [
+        cover_main,
+        COVER_IMAGES[(c_pos + 1) % len(COVER_IMAGES)],
+        COVER_IMAGES[(c_pos + 2) % len(COVER_IMAGES)],
+    ]
+    scenes_html = "".join(
+        f'<img class="rmc-slide" src="{html_lib.escape(sc)}" alt="{rp_title if sj == 0 else ""}"'
+        f'{" aria-hidden=\"true\"" if sj > 0 else ""} loading="eager" decoding="async" draggable="false">'
+        for sj, sc in enumerate(scenes)
+    )
+    dots_html = "".join(
+        f'<button type="button" class="rmc-dot" aria-label="Show scene {sj + 1} of {len(scenes)}"'
+        f' aria-current="{"true" if sj == 0 else "false"}"></button>'
+        for sj in range(len(scenes))
+    )
+    ghost_a_stats = "".join(
+        '<div style="position:relative">'
+        + ('<span class="rmc-gdiv" style="position:absolute;left:0;top:2px;bottom:2px;width:1px"></span>' if si > 0 else "")
+        + f'<div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">{sv}</span><span class="rmc-sl">{sl}</span></span></div></div>'
+        for si, (sv, sl, _) in enumerate(rp_stats)
+    )
+    ghost_b_stats = "".join(
+        f'<div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">{sv}</span><span class="rmc-sl">{sl}</span></span></div>'
+        for sv, sl, rest_only in rp_stats if not rest_only
+    )
+    live_stats = "".join(
+        f'<div class="rmc-live rmc-ink" data-rmc-live-stat="{si}" data-rest-only="{"1" if rest_only else "0"}" style="z-index:2">'
+        f'<span class="rmc-inkl"><span class="rmc-sv">{sv}</span><span class="rmc-sl">{sl}</span></span>'
+        f'<span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">{sv}</span><span class="rmc-sl">{sl}</span></span>'
+        f'</div>'
+        for si, (sv, sl, rest_only) in enumerate(rp_stats)
+    )
+    dividers_html = "".join(
+        f'<div class="rmc-live rmc-div" data-rmc-div="{si}" style="width:1px;z-index:2" aria-hidden="true"></div>'
+        for si in range(len(rp_stats) - 1)
+    )
+    data_search_attr = f' data-search="{search_attr}"' if search_attr else ""
+    return (
+        f'<div class="rmc-card" tabindex="0" role="group" aria-roledescription="letter card" aria-label="{rp_title}, {rp_author}" data-open="false"{data_search_attr}>'
+        f'<div class="rmc-ghost rmc-ghost-a" aria-hidden="true">'
+        f'<div class="rmc-head"><div class="rmc-headtxt">'
+        f'<span class="rmc-t" style="font-size:21px">{rp_title}</span>'
+        f'<span class="rmc-a">{rp_author}</span>'
+        f'</div><span class="rmc-gbtn">Read \u2192</span></div>'
+        f'<div class="rmc-gstats">{ghost_a_stats}</div>'
+        f'</div>'
+        f'<div class="rmc-ghost rmc-ghost-b" aria-hidden="true">'
+        f'<div class="rmc-gframe"></div>'
+        f'<div class="rmc-body">'
+        f'<span class="rmc-t" style="font-size:24px">{rp_title}</span>'
+        f'<span class="rmc-a">{rp_author}</span>'
+        f'<p class="rmc-syn">{rp_syn}</p>'
+        f'<div class="rmc-foot"><div class="rmc-gstats">{ghost_b_stats}</div><span class="rmc-gbtn">Read \u2192</span></div>'
+        f'</div></div>'
+        f'<div class="rmc-frame">'
+        f'{scenes_html}'
+        f'<div class="rmc-scrim"></div>'
+        f'<div class="rmc-ctl" style="opacity:0">'
+        f'<button type="button" class="rmc-arrow" data-rmc-prev style="left:10px" aria-label="Previous scene">'
+        f'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5"></path></svg>'
+        f'</button>'
+        f'<button type="button" class="rmc-arrow" data-rmc-next style="right:10px" aria-label="Next scene">'
+        f'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"></path></svg>'
+        f'</button>'
+        f'<div class="rmc-dots">{dots_html}</div>'
+        f'</div></div>'
+        f'<div class="rmc-live rmc-ink" data-rmc-live="title" style="z-index:2">'
+        f'<span class="rmc-inkl"><span class="rmc-t" style="font-size:inherit">{rp_title}</span></span>'
+        f'<span class="rmc-inkd" aria-hidden="true"><span class="rmc-t" style="font-size:inherit">{rp_title}</span></span>'
+        f'</div>'
+        f'<div class="rmc-live rmc-ink" data-rmc-live="author" style="z-index:2">'
+        f'<span class="rmc-inkl"><span class="rmc-a" style="margin-top:0">{rp_author}</span></span>'
+        f'<span class="rmc-inkd" aria-hidden="true"><span class="rmc-a" style="margin-top:0">{rp_author}</span></span>'
+        f'</div>'
+        f'<p class="rmc-live rmc-syn" style="opacity:0;z-index:1">{rp_syn}</p>'
+        f'{live_stats}{dividers_html}'
+        f'<div class="rmc-btnshadow" aria-hidden="true"></div>'
+        f'<a class="rmc-btn" href="{rp_href}">'
+        f'<span class="rmc-glass"></span>'
+        f'<span class="rmc-solid"></span>'
+        f'<span class="rmc-bl rmc-bl-l">Read \u2192</span>'
+        f'<span class="rmc-bl rmc-bl-d" aria-hidden="true">Read \u2192</span>'
+        f'</a></div>'
+    )
+
+
 def build_hub_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]) -> None:
     """Build indexable /letters, /archive, and /topics/<slug> collection hub pages for SEO & navigation."""
     all_specs = [
@@ -3227,19 +3338,11 @@ def build_hub_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
                 )
 
             cards_html = []
-            for p in hub_posts:
+            for p_idx, p in enumerate(hub_posts):
                 excerpt_clean = re.sub(r"।(\s*।)+", "।", str(p["excerpt"])).strip()
                 tags_joined = " ".join(str(t) for t in (p.get("tags") or []))
                 search_attr = html_lib.escape(f"{p['title']} {str(p['slug']).replace('-', ' ')} {tags_joined} {excerpt_clean} {AUTHOR_NAME}")
-                cards_html.append(
-                    f'<a class="hidm-hub-card" href="/letters/{html_lib.escape(str(p["slug"]))}" data-search="{search_attr}">'
-                    f'<img src="{html_lib.escape(str(p["cover"]))}" alt="{html_lib.escape(str(p["title"]))}" decoding="async">'
-                    f'<div class="hidm-hub-card-body">'
-                    f'<div class="hidm-hub-card-meta"><span>#{html_lib.escape(str(p["number"]))}</span><span>·</span><span>{html_lib.escape(str(p["category"]))}</span><span>·</span><span>{html_lib.escape(str(p["date_short"]))}</span><span>·</span><span style="white-space:nowrap">{p["read_min"]} min</span></div>'
-                    f'<h2 class="hidm-hub-card-title">{html_lib.escape(str(p["title"]))}</h2>'
-                    f'<p class="hidm-hub-card-desc">{html_lib.escape(excerpt_clean)}</p>'
-                    f'</div></a>'
-                )
+                cards_html.append(render_morph_card(p, p_idx, search_attr=search_attr))
 
             search_html = (
                 f'<div class="hidm-archive-search">'
@@ -3528,110 +3631,7 @@ def build_letter_pages(posts: List[Dict[str, object]], pinned: Dict[str, object]
                 # 4 Related Stories cards rendered as interactive Reading Morph Cards
                 rel_posts = related_posts_for(post, posts, limit=4)
                 if rel_posts:
-                    rel_cards = []
-                    for r_idx, rp in enumerate(rel_posts):
-                        rp_slug = html_lib.escape(str(rp["slug"]))
-                        rp_href = f"/letters/{rp_slug}"
-                        rp_title = html_lib.escape(str(rp["title"]))
-                        rp_author = f"by {html_lib.escape(AUTHOR_NAME)}"
-                        rp_syn = html_lib.escape(str(rp.get("excerpt") or rp.get("description") or ""))
-                        rp_wc = int(rp.get("word_count") or 0)
-                        rp_wc_fmt = f"{rp_wc / 1000:.1f}k" if rp_wc >= 1000 else str(rp_wc)
-                        rp_date_short = html_lib.escape(str(rp.get("date_short") or "").split(",")[0])
-                        rp_stats = [
-                            (f"{rp['read_min']} min", "Read Time", False),
-                            (rp_wc_fmt, "Words", False),
-                            (f"N° {html_lib.escape(str(rp.get('number') or ''))}", "Letter", False),
-                            (rp_date_short, "Published", True),
-                        ]
-                        cover_main = str(rp["cover"])
-                        try:
-                            c_pos = COVER_IMAGES.index(cover_main)
-                        except ValueError:
-                            c_pos = r_idx % len(COVER_IMAGES)
-                        scenes = [
-                            cover_main,
-                            COVER_IMAGES[(c_pos + 1) % len(COVER_IMAGES)],
-                            COVER_IMAGES[(c_pos + 2) % len(COVER_IMAGES)],
-                        ]
-                        scenes_html = "".join(
-                            f'<img class="rmc-slide" src="{html_lib.escape(sc)}" alt="{rp_title if sj == 0 else ""}"'
-                            f'{" aria-hidden=\"true\"" if sj > 0 else ""} loading="eager" decoding="async" draggable="false">'
-                            for sj, sc in enumerate(scenes)
-                        )
-                        dots_html = "".join(
-                            f'<button type="button" class="rmc-dot" aria-label="Show scene {sj + 1} of {len(scenes)}"'
-                            f' aria-current="{"true" if sj == 0 else "false"}"></button>'
-                            for sj in range(len(scenes))
-                        )
-                        ghost_a_stats = "".join(
-                            '<div style="position:relative">'
-                            + ('<span class="rmc-gdiv" style="position:absolute;left:0;top:2px;bottom:2px;width:1px"></span>' if si > 0 else "")
-                            + f'<div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">{sv}</span><span class="rmc-sl">{sl}</span></span></div></div>'
-                            for si, (sv, sl, _) in enumerate(rp_stats)
-                        )
-                        ghost_b_stats = "".join(
-                            f'<div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">{sv}</span><span class="rmc-sl">{sl}</span></span></div>'
-                            for sv, sl, rest_only in rp_stats if not rest_only
-                        )
-                        live_stats = "".join(
-                            f'<div class="rmc-live rmc-ink" data-rmc-live-stat="{si}" data-rest-only="{"1" if rest_only else "0"}" style="z-index:2">'
-                            f'<span class="rmc-inkl"><span class="rmc-sv">{sv}</span><span class="rmc-sl">{sl}</span></span>'
-                            f'<span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">{sv}</span><span class="rmc-sl">{sl}</span></span>'
-                            f'</div>'
-                            for si, (sv, sl, rest_only) in enumerate(rp_stats)
-                        )
-                        dividers_html = "".join(
-                            f'<div class="rmc-live rmc-div" data-rmc-div="{si}" style="width:1px;z-index:2" aria-hidden="true"></div>'
-                            for si in range(len(rp_stats) - 1)
-                        )
-                        rel_cards.append(
-                            f'<div class="rmc-card" tabindex="0" role="group" aria-roledescription="letter card" aria-label="{rp_title}, {rp_author}" data-open="false">'
-                            f'<div class="rmc-ghost rmc-ghost-a" aria-hidden="true">'
-                            f'<div class="rmc-head"><div class="rmc-headtxt">'
-                            f'<span class="rmc-t" style="font-size:21px">{rp_title}</span>'
-                            f'<span class="rmc-a">{rp_author}</span>'
-                            f'</div><span class="rmc-gbtn">Read \u2192</span></div>'
-                            f'<div class="rmc-gstats">{ghost_a_stats}</div>'
-                            f'</div>'
-                            f'<div class="rmc-ghost rmc-ghost-b" aria-hidden="true">'
-                            f'<div class="rmc-gframe"></div>'
-                            f'<div class="rmc-body">'
-                            f'<span class="rmc-t" style="font-size:24px">{rp_title}</span>'
-                            f'<span class="rmc-a">{rp_author}</span>'
-                            f'<p class="rmc-syn">{rp_syn}</p>'
-                            f'<div class="rmc-foot"><div class="rmc-gstats">{ghost_b_stats}</div><span class="rmc-gbtn">Read \u2192</span></div>'
-                            f'</div></div>'
-                            f'<div class="rmc-frame">'
-                            f'{scenes_html}'
-                            f'<div class="rmc-scrim"></div>'
-                            f'<div class="rmc-ctl" style="opacity:0">'
-                            f'<button type="button" class="rmc-arrow" data-rmc-prev style="left:10px" aria-label="Previous scene">'
-                            f'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5"></path></svg>'
-                            f'</button>'
-                            f'<button type="button" class="rmc-arrow" data-rmc-next style="right:10px" aria-label="Next scene">'
-                            f'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"></path></svg>'
-                            f'</button>'
-                            f'<div class="rmc-dots">{dots_html}</div>'
-                            f'</div></div>'
-                            f'<div class="rmc-live rmc-ink" data-rmc-live="title" style="z-index:2">'
-                            f'<span class="rmc-inkl"><span class="rmc-t" style="font-size:inherit">{rp_title}</span></span>'
-                            f'<span class="rmc-inkd" aria-hidden="true"><span class="rmc-t" style="font-size:inherit">{rp_title}</span></span>'
-                            f'</div>'
-                            f'<div class="rmc-live rmc-ink" data-rmc-live="author" style="z-index:2">'
-                            f'<span class="rmc-inkl"><span class="rmc-a" style="margin-top:0">{rp_author}</span></span>'
-                            f'<span class="rmc-inkd" aria-hidden="true"><span class="rmc-a" style="margin-top:0">{rp_author}</span></span>'
-                            f'</div>'
-                            f'<p class="rmc-live rmc-syn" style="opacity:0;z-index:1">{rp_syn}</p>'
-                            f'{live_stats}{dividers_html}'
-                            f'<div class="rmc-btnshadow" aria-hidden="true"></div>'
-                            f'<a class="rmc-btn" href="{rp_href}">'
-                            f'<span class="rmc-glass"></span>'
-                            f'<span class="rmc-solid"></span>'
-                            f'<span class="rmc-bl rmc-bl-l">Read \u2192</span>'
-                            f'<span class="rmc-bl rmc-bl-d" aria-hidden="true">Read \u2192</span>'
-                            f'</a></div>'
-                        )
+                    rel_cards = [render_morph_card(rp, r_idx) for r_idx, rp in enumerate(rel_posts)]
                     rel_node = BeautifulSoup(
                         f'<section class="hidm-related-section" aria-label="Related letters and stories">'
                         f'<h3 class="hidm-related-heading">Continue Reading · আরও পড়ুন</h3>'
