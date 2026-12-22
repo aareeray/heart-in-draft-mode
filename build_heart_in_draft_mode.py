@@ -1131,6 +1131,39 @@ a.framer-nbjh6z:hover .hidm-book-inner {
     max-height: 560px !important;
     padding: 20px 8px 28px !important;
   }
+  header[data-framer-name="Top Bar"] {
+    flex-wrap: wrap !important;
+    padding: 12px 18px !important;
+    gap: 8px 16px !important;
+  }
+  header[data-framer-name="Top Bar"] [data-framer-name="Wordmark"] p,
+  header[data-framer-name="Top Bar"] [data-framer-name="Wordmark"] span {
+    font-size: 23px !important;
+    --framer-font-size: 23px !important;
+    white-space: nowrap !important;
+  }
+  header[data-framer-name="Top Bar"] nav[data-framer-name="Navigation"] {
+    gap: 14px !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+  }
+  header[data-framer-name="Top Bar"] nav[data-framer-name="Navigation"] p,
+  header[data-framer-name="Top Bar"] nav[data-framer-name="Navigation"] span,
+  header[data-framer-name="Top Bar"] nav[data-framer-name="Navigation"] a {
+    font-size: 16px !important;
+    --framer-font-size: 16px !important;
+    white-space: nowrap !important;
+  }
+}
+@media (max-width: 560px) {
+  header[data-framer-name="Top Bar"] nav[data-framer-name="Navigation"] {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid rgba(22, 20, 18, 0.08);
+  }
 }
 [data-framer-name="Footer"] [data-framer-name="Legal"] {
   display: flex;
@@ -3742,29 +3775,39 @@ def rebrand_chrome(soup: BeautifulSoup, posts: List[Dict[str, object]], pinned: 
                         sp["style"] = re.sub(r"--framer-text-color:[^;]+", "--framer-text-color:var(--token-m29CqtcFk)", sp["style"])
                 nav_letters.insert_after(books_nav)
 
-    # 3b. Top Bar & Footer "Books" navigation links
-    for nav_a in soup.select('header nav a[href="/letters"], footer a[href="/letters"]'):
+    # 3b. Top Bar & Footer "Books" navigation links (preserve .ssr-variant wrappers for proper flex gap)
+    for nav_a in list(soup.select('header nav a[href="/letters"], footer a[href="/letters"]')):
         if nav_a.find_parent(attrs={"class": "hidm-books-section"}):
             continue
         p_parent = nav_a.find_parent("p")
-        if p_parent and p_parent.parent and not p_parent.parent.find("a", href="/books"):
-            b_copy = BeautifulSoup(str(p_parent.parent if p_parent.parent.name == "div" and p_parent.parent.get("data-framer-component-type") == "RichTextContainer" else p_parent), "html.parser")
-            b_link = b_copy.find("a")
-            if b_link:
-                b_link["href"] = "/books"
-                if b_link.has_attr("data-framer-page-link-current"):
-                    del b_link["data-framer-page-link-current"]
-                sp = b_link.find("span")
-                if sp:
-                    sp.string = "Books"
-                    if sp.has_attr("style"):
-                        sp["style"] = re.sub(r"--framer-text-color:[^;]+", "--framer-text-color:var(--token-m29CqtcFk)", sp["style"])
-                else:
-                    b_link.string = "Books"
-                target_container = p_parent.parent if (p_parent.parent.name == "div" and p_parent.parent.get("data-framer-component-type") == "RichTextContainer") else p_parent
-                first_child = next(iter(b_copy.contents), None)
-                if first_child:
-                    target_container.insert_after(first_child)
+        if not p_parent or not p_parent.parent:
+            continue
+        target_container = (
+            p_parent.parent
+            if (p_parent.parent.name == "div" and p_parent.parent.get("data-framer-component-type") == "RichTextContainer")
+            else p_parent
+        )
+        if target_container.parent and "ssr-variant" in (target_container.parent.get("class") or []):
+            target_container = target_container.parent
+        nxt = target_container.find_next_sibling()
+        if nxt and nxt.find("a", href="/books"):
+            continue
+        b_copy = BeautifulSoup(str(target_container), "html.parser")
+        b_link = b_copy.find("a")
+        if b_link:
+            b_link["href"] = "/books"
+            if b_link.has_attr("data-framer-page-link-current"):
+                del b_link["data-framer-page-link-current"]
+            sp = b_link.find("span")
+            if sp:
+                sp.string = "Books"
+                if sp.has_attr("style"):
+                    sp["style"] = re.sub(r"--framer-text-color:[^;]+", "--framer-text-color:var(--token-m29CqtcFk)", sp["style"])
+            else:
+                b_link.string = "Books"
+            first_child = next(iter(b_copy.contents), None)
+            if first_child:
+                target_container.insert_after(first_child)
 
     # 4. Sidebar Pinned item
     pinned_sidebar = soup.select_one('aside [data-framer-name="Pinned Item"]')

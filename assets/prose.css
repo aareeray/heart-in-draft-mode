@@ -452,6 +452,39 @@ a.framer-nbjh6z:hover .hidm-book-inner {
     max-height: 560px !important;
     padding: 20px 8px 28px !important;
   }
+  header[data-framer-name="Top Bar"] {
+    flex-wrap: wrap !important;
+    padding: 12px 18px !important;
+    gap: 8px 16px !important;
+  }
+  header[data-framer-name="Top Bar"] [data-framer-name="Wordmark"] p,
+  header[data-framer-name="Top Bar"] [data-framer-name="Wordmark"] span {
+    font-size: 23px !important;
+    --framer-font-size: 23px !important;
+    white-space: nowrap !important;
+  }
+  header[data-framer-name="Top Bar"] nav[data-framer-name="Navigation"] {
+    gap: 14px !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+  }
+  header[data-framer-name="Top Bar"] nav[data-framer-name="Navigation"] p,
+  header[data-framer-name="Top Bar"] nav[data-framer-name="Navigation"] span,
+  header[data-framer-name="Top Bar"] nav[data-framer-name="Navigation"] a {
+    font-size: 16px !important;
+    --framer-font-size: 16px !important;
+    white-space: nowrap !important;
+  }
+}
+@media (max-width: 560px) {
+  header[data-framer-name="Top Bar"] nav[data-framer-name="Navigation"] {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid rgba(22, 20, 18, 0.08);
+  }
 }
 [data-framer-name="Footer"] [data-framer-name="Legal"] {
   display: flex;
