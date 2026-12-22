@@ -1,5 +1,31 @@
 [
   {
+    "title": "অভিমানের নির্জনতা ও পুরোনো গানের আশ্রয়",
+    "slug": "abhimaner-nirjanata-o-purono-ganer-ashroy",
+    "date": "2026-12-22",
+    "sort_key": "2026-12-22T23:30",
+    "date_long": "December 22, 2026",
+    "date_short": "Dec 22, 2026",
+    "tags": [
+      "Bengali Literature",
+      "Soliloquy",
+      "Heartbreak",
+      "অভিমানের নির্জনতা ও পুরোনো গানের আশ্রয়",
+      "মনের মায়া",
+      "Ayaan"
+    ],
+    "category": "Bengali Literature",
+    "excerpt": "সময়ের স্রোতে বদলে যাওয়া অভিমান, ভাঙা বিশ্বাস, নীরব আত্মসম্মান এবং শায়েরি ও পুরোনো গানের কোলে আশ্রয় নেওয়ার এক নিভৃত আত্মকথন।",
+    "description": "অভিমানের নির্জনতা ও পুরোনো গানের আশ্রয়: সময়ের স্রোতে বদলে যাওয়া অভিমান, ভাঙা বিশ্বাস, নীরব আত্মসম্মান এবং শায়েরি ও পুরোনো গানের কোলে আশ্রয় নেওয়ার এক নিভৃত আত্মকথন।",
+    "read_min": 12,
+    "word_count": 2406,
+    "lang": "bn",
+    "cover": "/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg?width=2400&height=1536",
+    "source_file": "en\\posts\\2026\\12\\abhimaner-nirjanata-o-purono-ganer-ashroy.md",
+    "number": "01",
+    "og_cover": "/images/covers/abhimaner-nirjanata-o-purono-ganer-ashroy.jpg"
+  },
+  {
     "title": "বিধাতার নীরবতা ও সরলতার দণ্ড",
     "slug": "bidhatar-nirabata-o-saralatar-danda",
     "date": "2026-12-13",
@@ -21,9 +47,9 @@
     "read_min": 15,
     "word_count": 3062,
     "lang": "bn",
-    "cover": "/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg?width=2400&height=1536",
+    "cover": "/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg?width=2400&height=3600",
     "source_file": "en\\posts\\2026\\12\\bidhatar-nirabata-o-saralatar-danda.md",
-    "number": "01",
+    "number": "02",
     "og_cover": "/images/covers/bidhatar-nirabata-o-saralatar-danda.jpg"
   },
   {
@@ -47,9 +73,9 @@
     "read_min": 27,
     "word_count": 5377,
     "lang": "bn",
-    "cover": "/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg?width=2400&height=3600",
+    "cover": "/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2026\\12\\harano-alor-prohore.md",
-    "number": "02",
+    "number": "03",
     "og_cover": "/images/covers/harano-alor-prohore.jpg"
   },
   {
@@ -73,9 +99,9 @@
     "read_min": 9,
     "word_count": 1859,
     "lang": "en",
-    "cover": "/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg?width=2400&height=1600",
+    "cover": "/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2026\\12\\dil-ke-do-kinare-apnapan-ya-azaadi.md",
-    "number": "03",
+    "number": "04",
     "og_cover": "/images/covers/dil-ke-do-kinare-apnapan-ya-azaadi.jpg"
   },
   {
@@ -99,9 +125,9 @@
     "read_min": 12,
     "word_count": 2377,
     "lang": "bn",
-    "cover": "/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg?width=2400&height=1600",
+    "cover": "/images/gh1B2kEvKbfcOglTeyCVos5Ahc.jpg?width=2400&height=4276",
     "source_file": "en\\posts\\2026\\12\\obhimaner-godhuli-part-2.md",
-    "number": "04",
+    "number": "05",
     "og_cover": "/images/covers/obhimaner-godhuli-part-2.jpg"
   },
   {
@@ -125,9 +151,9 @@
     "read_min": 6,
     "word_count": 1236,
     "lang": "bn",
-    "cover": "/images/gh1B2kEvKbfcOglTeyCVos5Ahc.jpg?width=2400&height=4276",
+    "cover": "/images/IbAZH9kuCGTtejFwdvuMoZNU.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2026\\12\\obhimaner-godhuli.md",
-    "number": "05",
+    "number": "06",
     "og_cover": "/images/covers/obhimaner-godhuli.jpg"
   },
   {
@@ -152,9 +178,9 @@
     "read_min": 6,
     "word_count": 1125,
     "lang": "bn",
-    "cover": "/images/IbAZH9kuCGTtejFwdvuMoZNU.jpg?width=2400&height=1600",
+    "cover": "/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg?width=2400&height=1536",
     "source_file": "en\\posts\\2026\\06\\nirabatar-nil-dewal.md",
-    "number": "06",
+    "number": "07",
     "og_cover": "/images/covers/nirabatar-nil-dewal.jpg"
   },
   {
@@ -179,9 +205,9 @@
     "read_min": 6,
     "word_count": 1200,
     "lang": "bn",
-    "cover": "/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg?width=2400&height=1536",
+    "cover": "/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg?width=2400&height=3600",
     "source_file": "en\\posts\\2026\\06\\rupantarer-antarale-o-sattar-avokhoy.md",
-    "number": "07",
+    "number": "08",
     "og_cover": "/images/covers/rupantarer-antarale-o-sattar-avokhoy.jpg"
   },
   {
@@ -205,9 +231,9 @@
     "read_min": 10,
     "word_count": 2041,
     "lang": "en",
-    "cover": "/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg?width=2400&height=3600",
+    "cover": "/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2026\\06\\a-moment-or-life.md",
-    "number": "08",
+    "number": "09",
     "og_cover": "/images/covers/a-moment-or-life.jpg"
   },
   {
@@ -231,9 +257,9 @@
     "read_min": 5,
     "word_count": 935,
     "lang": "bn",
-    "cover": "/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg?width=2400&height=1600",
+    "cover": "/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2026\\06\\unfinished-love-architecture.md",
-    "number": "09",
+    "number": "10",
     "og_cover": "/images/covers/unfinished-love-architecture.jpg"
   },
   {
@@ -260,7 +286,7 @@
     "lang": "en",
     "cover": "/images/agarsurusesuru.png",
     "source_file": "en\\posts\\2026\\05\\Agar suru se suru.md",
-    "number": "10",
+    "number": "11",
     "og_cover": "/images/covers/agar-suru-se-suru.jpg"
   },
   {
@@ -286,7 +312,7 @@
     "lang": "en",
     "cover": "/images/men-in-love.jpg",
     "source_file": "en\\posts\\2026\\05\\men in love.md",
-    "number": "11",
+    "number": "12",
     "og_cover": "/images/covers/men-in-love.jpg"
   },
   {
@@ -312,9 +338,9 @@
     "read_min": 12,
     "word_count": 2403,
     "lang": "en",
-    "cover": "/images/IbAZH9kuCGTtejFwdvuMoZNU.jpg?width=2400&height=1600",
+    "cover": "/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg?width=2400&height=1536",
     "source_file": "en\\posts\\2026\\04\\i will love you like sunflower.md",
-    "number": "12",
+    "number": "13",
     "og_cover": "/images/covers/i-will-love-you-like-sunflower.jpg"
   },
   {
@@ -338,9 +364,9 @@
     "read_min": 10,
     "word_count": 1920,
     "lang": "bn",
-    "cover": "/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg?width=2400&height=1536",
+    "cover": "/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg?width=2400&height=3600",
     "source_file": "en\\posts\\2026\\04\\If i don't believe in love.md",
-    "number": "13",
+    "number": "14",
     "og_cover": "/images/covers/if-i-don-t-believe-in-love.jpg"
   },
   {
@@ -364,9 +390,9 @@
     "read_min": 11,
     "word_count": 2147,
     "lang": "bn",
-    "cover": "/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg?width=2400&height=3600",
+    "cover": "/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2026\\04\\A Quiet Hunger.md",
-    "number": "14",
+    "number": "15",
     "og_cover": "/images/covers/a-quiet-hunger.jpg"
   },
   {
@@ -390,9 +416,9 @@
     "read_min": 16,
     "word_count": 3285,
     "lang": "en",
-    "cover": "/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg?width=2400&height=1600",
+    "cover": "/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2026\\03\\The Hierarchy of Desire.md",
-    "number": "15",
+    "number": "16",
     "og_cover": "/images/covers/the-hierarchy-of-desire.jpg"
   },
   {
@@ -416,9 +442,9 @@
     "read_min": 13,
     "word_count": 2529,
     "lang": "bn",
-    "cover": "/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg?width=2400&height=1600",
+    "cover": "/images/gh1B2kEvKbfcOglTeyCVos5Ahc.jpg?width=2400&height=4276",
     "source_file": "en\\posts\\2026\\01\\BENGALI.md",
-    "number": "16",
+    "number": "17",
     "og_cover": "/images/covers/architecture-of-intimacy-bengali.jpg"
   },
   {
@@ -442,9 +468,9 @@
     "read_min": 19,
     "word_count": 3754,
     "lang": "en",
-    "cover": "/images/gh1B2kEvKbfcOglTeyCVos5Ahc.jpg?width=2400&height=4276",
+    "cover": "/images/IbAZH9kuCGTtejFwdvuMoZNU.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2026\\01\\The Architecture of Intimacy - A Philosophy of Marital Being.md",
-    "number": "17",
+    "number": "18",
     "og_cover": "/images/covers/the-architecture-of-intimacy-a-philosophy-of-marital-being.jpg"
   },
   {
@@ -468,9 +494,9 @@
     "read_min": 17,
     "word_count": 3452,
     "lang": "en",
-    "cover": "/images/IbAZH9kuCGTtejFwdvuMoZNU.jpg?width=2400&height=1600",
+    "cover": "/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg?width=2400&height=1536",
     "source_file": "en\\posts\\2025\\04\\The Alchemy of Desire - When Bodies Meet Souls.md",
-    "number": "18",
+    "number": "19",
     "og_cover": "/images/covers/the-alchemy-of-desire-when-bodies-meet-souls.jpg"
   },
   {
@@ -494,9 +520,9 @@
     "read_min": 18,
     "word_count": 3676,
     "lang": "en",
-    "cover": "/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg?width=2400&height=1536",
+    "cover": "/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg?width=2400&height=3600",
     "source_file": "en\\posts\\2025\\04\\The Onion Paradox - On Being Completely Known and Still Mysterious.md",
-    "number": "19",
+    "number": "20",
     "og_cover": "/images/covers/the-onion-paradox-on-being-completely-known-and-still-mysterious.jpg"
   },
   {
@@ -521,9 +547,9 @@
     "read_min": 19,
     "word_count": 3862,
     "lang": "en",
-    "cover": "/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg?width=2400&height=3600",
+    "cover": "/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2025\\03\\The Archaeology of Fools - Love's Cruelest Education.md",
-    "number": "20",
+    "number": "21",
     "og_cover": "/images/covers/the-archaeology-of-fools-love-s-cruelest-education.jpg"
   },
   {
@@ -547,9 +573,9 @@
     "read_min": 20,
     "word_count": 4047,
     "lang": "en",
-    "cover": "/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg?width=2400&height=1600",
+    "cover": "/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2025\\03\\The Geography of Loneliness - When Love Seems to Bypass You.md",
-    "number": "21",
+    "number": "22",
     "og_cover": "/images/covers/the-geography-of-loneliness-when-love-seems-to-bypass-you.jpg"
   },
   {
@@ -574,9 +600,9 @@
     "read_min": 7,
     "word_count": 1346,
     "lang": "en",
-    "cover": "/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg?width=2400&height=1600",
+    "cover": "/images/gh1B2kEvKbfcOglTeyCVos5Ahc.jpg?width=2400&height=4276",
     "source_file": "en\\posts\\2025\\01\\Priority - The Invisible Language of Life.md",
-    "number": "22",
+    "number": "23",
     "og_cover": "/images/covers/priority-the-invisible-language-of-life.jpg"
   },
   {
@@ -600,9 +626,9 @@
     "read_min": 12,
     "word_count": 2379,
     "lang": "en",
-    "cover": "/images/gh1B2kEvKbfcOglTeyCVos5Ahc.jpg?width=2400&height=4276",
+    "cover": "/images/IbAZH9kuCGTtejFwdvuMoZNU.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2025\\01\\Beyond the Wedding - Where True Love Begins.md",
-    "number": "23",
+    "number": "24",
     "og_cover": "/images/covers/beyond-the-wedding-where-true-love-begins.jpg"
   },
   {
@@ -626,9 +652,9 @@
     "read_min": 13,
     "word_count": 2534,
     "lang": "en",
-    "cover": "/images/IbAZH9kuCGTtejFwdvuMoZNU.jpg?width=2400&height=1600",
+    "cover": "/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg?width=2400&height=1536",
     "source_file": "en\\posts\\2024\\02\\Falling in Love Twice - The Turkish Wisdom of Real Romance.md",
-    "number": "24",
+    "number": "25",
     "og_cover": "/images/covers/falling-in-love-twice-the-turkish-wisdom-of-real-romance.jpg"
   },
   {
@@ -652,9 +678,9 @@
     "read_min": 12,
     "word_count": 2301,
     "lang": "en",
-    "cover": "/images/yN6FygPaHMelgtt9Kx2wQMPL80.jpg?width=2400&height=1536",
+    "cover": "/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg?width=2400&height=3600",
     "source_file": "en\\posts\\2024\\01\\The Longing for Authentic Love - A Soul's Declaration.md",
-    "number": "25",
+    "number": "26",
     "og_cover": "/images/covers/the-longing-for-authentic-love-a-soul-s-declaration.jpg"
   },
   {
@@ -679,9 +705,9 @@
     "read_min": 11,
     "word_count": 2187,
     "lang": "en",
-    "cover": "/images/WmGiRA8t97CmsCcuUp0WbUEs7MM.jpg?width=2400&height=3600",
+    "cover": "/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2023\\12\\You Are My Fundamental Right.md",
-    "number": "26",
+    "number": "27",
     "og_cover": "/images/covers/you-are-my-fundamental-right.jpg"
   },
   {
@@ -706,9 +732,9 @@
     "read_min": 12,
     "word_count": 2350,
     "lang": "en",
-    "cover": "/images/eWyjzI1r4KGRNWz51Icbljbiubw.jpg?width=2400&height=1600",
+    "cover": "/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg?width=2400&height=1600",
     "source_file": "en\\posts\\2023\\01\\Letter to the Nameless - A Philosophy of Anonymous Longing.md",
-    "number": "27",
+    "number": "28",
     "og_cover": "/images/covers/letter-to-the-nameless-a-philosophy-of-anonymous-longing.jpg"
   },
   {
@@ -733,9 +759,9 @@
     "read_min": 12,
     "word_count": 2453,
     "lang": "en",
-    "cover": "/images/rpV1TWVKWKsNDBd4XwA43KDP38.jpg?width=2400&height=1600",
+    "cover": "/images/gh1B2kEvKbfcOglTeyCVos5Ahc.jpg?width=2400&height=4276",
     "source_file": "en\\posts\\2022\\10\\The Chemistry of Compatibility - Why Love Cannot Be Forced.md",
-    "number": "28",
+    "number": "29",
     "og_cover": "/images/covers/the-chemistry-of-compatibility-why-love-cannot-be-forced.jpg"
   }
 ]

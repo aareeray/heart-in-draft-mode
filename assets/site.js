@@ -609,4 +609,361 @@
       updateDots();
     });
   }
+
+  // 8. Cue 3D Book Carousel Reading Mode (CSS 3D shelf + rise-and-swing spread)
+  const bookStages = Array.from(document.querySelectorAll("[data-bc-stage]"));
+  if (bookStages.length) {
+    const OPEN_W = 230;
+    const GAP = 76;
+    const smoothstep = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+    bookStages.forEach((stage) => {
+      const wrappers = Array.from(stage.querySelectorAll(".bc-wrapper"));
+      if (!wrappers.length) return;
+      const header = stage.querySelector(".bc-header");
+      const titleEl = stage.querySelector(".bc-title");
+      const closeBtn = stage.querySelector(".bc-close");
+      const progressBar = stage.querySelector(".bc-progress-bar");
+      const prevBtn = stage.querySelector("[data-bc-prev]");
+      const nextBtn = stage.querySelector("[data-bc-next]");
+      const sceneEl = stage.querySelector(".bc-scene") || stage;
+      const section = stage.closest(".hidm-books-section, .hidm-hub-shell") || document;
+      const indexCards = Array.from(section.querySelectorAll(".hidm-book-card[data-bc-jump]"));
+
+      const n = wrappers.length;
+      const initialIndex = Math.max(0, Math.min(n - 1, parseInt(stage.getAttribute("data-bc-initial") || "1", 10)));
+      const spineWidths = wrappers.map((w) => parseFloat(w.getAttribute("data-spine-w") || "48"));
+      const rotZs = wrappers.map((w) => parseFloat(w.getAttribute("data-rot-z") || "0"));
+      const titles = wrappers.map((w) => w.getAttribute("data-title") || "");
+      const glowColors = [
+        "rgba(158, 51, 23, 0.22)",
+        "rgba(25, 32, 65, 0.20)",
+        "rgba(36, 58, 48, 0.22)",
+      ];
+      let lastActiveIdx = -1;
+      const orbEl = stage.querySelector(".bc-ambient-orb");
+
+      const st = {
+        target: initialIndex,
+        current: initialIndex,
+        dragging: false,
+        moved: false,
+        startX: 0,
+        scrollStart: 0,
+        opened: -1,
+        openness: new Array(n).fill(0),
+      };
+
+      const clampIdx = (v) => Math.max(0, Math.min(v, n - 1));
+
+      const setReading = (idx) => {
+        st.opened = idx;
+        const isOpen = idx !== -1;
+        stage.setAttribute("data-reading", isOpen ? "true" : "false");
+        if (header) header.classList.toggle("hidden", isOpen);
+        if (closeBtn) closeBtn.classList.toggle("visible", isOpen);
+      };
+
+      const step = () => {
+        st.current += (st.target - st.current) * 0.08;
+
+        const positions = [];
+        let left = 0;
+        for (let i = 0; i < n; i++) {
+          positions[i] = left;
+          const diff = i - st.current;
+          const openness = Math.max(0, 1 - Math.abs(diff));
+          const eo = smoothstep(openness);
+          const w = spineWidths[i] + eo * (OPEN_W - spineWidths[i]);
+          left += w + GAP;
+        }
+
+        const getCenter = (i, prog) => {
+          const d = i - prog;
+          const openness = Math.max(0, 1 - Math.abs(d));
+          const eo = smoothstep(openness);
+          const w = spineWidths[i] + eo * (OPEN_W - spineWidths[i]);
+          return positions[i] + w / 2;
+        };
+
+        const prev = clampIdx(Math.floor(st.current));
+        const next = Math.min(n - 1, prev + 1);
+        const frac = st.current - prev;
+        const c1 = getCenter(prev, st.current);
+        const c2 = getCenter(next, st.current);
+        const cameraX = c1 * (1 - frac) + c2 * frac;
+
+        const activeIndex = clampIdx(Math.round(st.current));
+        if (activeIndex !== lastActiveIdx) {
+          lastActiveIdx = activeIndex;
+          if (titleEl) {
+            titleEl.textContent = titles[activeIndex];
+            if (typeof gsap !== "undefined") {
+              gsap.fromTo(titleEl, { y: 8, opacity: 0.25 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out", overwrite: "auto" });
+            }
+          }
+          if (orbEl && typeof gsap !== "undefined") {
+            gsap.to(stage, { "--bc-glow": glowColors[activeIndex % glowColors.length], duration: 0.65, ease: "power2.out" });
+          } else {
+            stage.style.setProperty("--bc-glow", glowColors[activeIndex % glowColors.length]);
+          }
+        }
+        indexCards.forEach((card, idx) => {
+          card.classList.toggle("is-selected", idx === activeIndex);
+        });
+
+        wrappers.forEach((el, i) => {
+          const diff = i - st.current;
+          const openness = Math.max(0, 1 - Math.abs(diff));
+          const eo = smoothstep(openness);
+
+          let x = positions[i] - cameraX + (1 - eo) * (spineWidths[i] / 2);
+          let z = eo * 60;
+          let y = 0;
+          const rotateY = (1 - eo) * 90;
+          const zIndex = Math.round(100 - Math.abs(diff) * 10);
+          const scale = 1 + eo * 0.05;
+          const rotZ = rotZs[i] * (1 - eo);
+
+          const openTarget = st.opened === i ? 1 : 0;
+          st.openness[i] += (openTarget - st.openness[i]) * 0.07;
+          const cOpen = st.openness[i];
+
+          const riseP = Math.min(1, cOpen * 2);
+          const swingP = Math.max(0, (cOpen - 0.5) * 2);
+          const easeRise = smoothstep(riseP);
+          const easeSwing = smoothstep(swingP);
+
+          x += easeSwing * (OPEN_W / 2);
+          z += easeRise * 150;
+          y += easeRise * -48;
+
+          el.style.zIndex = String(zIndex);
+          el.style.transform =
+            "translateX(" + x + "px) translateY(" + y + "px) translateZ(" + z + "px) scale(" + scale + ") rotateZ(" + rotZ + "deg)";
+
+          const inner = el.querySelector(".bc-book");
+          if (inner) inner.style.transform = "rotateY(" + rotateY + "deg)";
+
+          const hinge = el.querySelector(".bc-hinge");
+          if (hinge) hinge.style.transform = "translateZ(" + spineWidths[i] / 2 + "px) rotateY(" + easeSwing * -140 + "deg)";
+
+          const spine = el.querySelector(".bc-spine");
+          if (spine) spine.style.filter = "brightness(" + (0.62 + eo * 0.38) + ")";
+        });
+
+        if (progressBar && n > 1) {
+          progressBar.style.width = (st.current / (n - 1)) * 100 + "%";
+        }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+
+      wrappers.forEach((el, i) => {
+        el.querySelectorAll(".bc-page-link").forEach((lnk) => {
+          lnk.addEventListener("click", (e) => e.stopPropagation());
+          lnk.addEventListener("pointerdown", (e) => e.stopPropagation());
+        });
+        el.addEventListener("click", () => {
+          if (st.moved) return;
+          if (Math.round(st.current) === i) {
+            setReading(st.opened === i ? -1 : i);
+          } else {
+            setReading(-1);
+            st.target = i;
+          }
+        });
+      });
+
+      indexCards.forEach((card) => {
+        const jIdx = parseInt(card.getAttribute("data-bc-jump") || "0", 10);
+        card.querySelectorAll("a").forEach((lnk) => {
+          lnk.addEventListener("click", (e) => e.stopPropagation());
+        });
+        card.addEventListener("click", () => {
+          st.target = clampIdx(jIdx);
+          setReading(jIdx);
+        });
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setReading(-1);
+        });
+      }
+      if (prevBtn) {
+        prevBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setReading(-1);
+          st.target = clampIdx(Math.round(st.target) - 1);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setReading(-1);
+          st.target = clampIdx(Math.round(st.target) + 1);
+        });
+      }
+
+      sceneEl.addEventListener(
+        "wheel",
+        (e) => {
+          if (st.opened !== -1) return;
+          if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+            e.preventDefault();
+            st.target = clampIdx(st.target + Math.sign(e.deltaX) * 0.35);
+          }
+        },
+        { passive: false }
+      );
+
+      sceneEl.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("a, button")) return;
+        st.dragging = true;
+        st.moved = false;
+        st.startX = e.clientX;
+        st.scrollStart = st.target;
+      });
+      stage.addEventListener("pointermove", (e) => {
+        const rect = stage.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const px = ((e.clientX - rect.left) / rect.width * 100).toFixed(1) + "%";
+          const py = ((e.clientY - rect.top) / rect.height * 100).toFixed(1) + "%";
+          stage.style.setProperty("--mx", px);
+          stage.style.setProperty("--my", py);
+        }
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!st.dragging || st.opened !== -1) return;
+        const dx = e.clientX - st.startX;
+        if (Math.abs(dx) > 5) st.moved = true;
+        st.target = clampIdx(st.scrollStart + dx * -0.008);
+      });
+      const stopDrag = () => {
+        st.dragging = false;
+        window.setTimeout(() => { st.moved = false; }, 30);
+      };
+      window.addEventListener("pointerup", stopDrag);
+      window.addEventListener("pointercancel", stopDrag);
+    });
+  }
+
+  // 9. Framer + GSAP Editorial Motion System
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (typeof gsap !== "undefined" && !reduceMotion) {
+    if (typeof ScrollTrigger !== "undefined") {
+      gsap.registerPlugin(ScrollTrigger);
+    }
+
+    // Top scrubbed reading progress rail
+    let rail = document.querySelector(".hidm-scroll-rail");
+    if (!rail) {
+      rail = document.createElement("div");
+      rail.className = "hidm-scroll-rail";
+      rail.setAttribute("aria-hidden", "true");
+      document.body.appendChild(rail);
+    }
+    if (typeof ScrollTrigger !== "undefined") {
+      gsap.to(rail, {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.2,
+        },
+      });
+    }
+
+    // Hero entrance choreography
+    const introSec = document.querySelector('section[data-framer-name="Introduction"]');
+    if (introSec) {
+      const heroEls = introSec.querySelectorAll('[data-framer-name="Issue Meta"], h1, p');
+      if (heroEls.length) {
+        gsap.from(heroEls, {
+          y: 18,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        });
+      }
+    }
+
+    if (typeof ScrollTrigger !== "undefined") {
+      // Reveal editorial sections on scroll (Framer-like spring ease)
+      const revealTargets = document.querySelectorAll(
+        'section[data-framer-name="Pinned Letter"], section[data-framer-name="Letter Stack"], #archive [data-framer-name="Header"], .hidm-archive-toolbar, #books .hidm-books-header, .bc-stage, section[data-framer-name="Mission"]'
+      );
+      revealTargets.forEach((el) => {
+        gsap.from(el, {
+          y: 24,
+          opacity: 0,
+          duration: 0.75,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            once: true,
+          },
+        });
+      });
+
+      // Staggered archive rows
+      const archiveRows = document.querySelectorAll('#archive a[data-framer-name="Archive Row"]');
+      if (archiveRows.length) {
+        ScrollTrigger.batch(archiveRows, {
+          start: "top 92%",
+          once: true,
+          onEnter: (batch) => {
+            gsap.from(batch, {
+              y: 16,
+              opacity: 0,
+              duration: 0.55,
+              stagger: 0.04,
+              ease: "power2.out",
+              clearProps: "transform,opacity",
+            });
+          },
+        });
+      }
+
+      // Staggered Book Shelf Index cards
+      const bookCards = document.querySelectorAll(".hidm-book-card");
+      if (bookCards.length) {
+        ScrollTrigger.batch(bookCards, {
+          start: "top 90%",
+          once: true,
+          onEnter: (batch) => {
+            gsap.from(batch, {
+              y: 20,
+              opacity: 0,
+              duration: 0.65,
+              stagger: 0.1,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+            });
+          },
+        });
+      }
+    }
+
+    // Framer-style magnetic spring hover on CTA pills & shelf arrows
+    document.querySelectorAll(".bc-nav-btn, .hidm-book-link.is-primary, .bc-close").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = ((e.clientX - r.left) / r.width - 0.5) * 6;
+        const dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
+        gsap.to(btn, { x: dx, y: dy, duration: 0.25, ease: "power2.out", overwrite: "auto" });
+      });
+      btn.addEventListener("pointerleave", () => {
+        gsap.to(btn, { x: 0, y: 0, duration: 0.55, ease: "elastic.out(1, 0.45)", overwrite: "auto" });
+      });
+    });
+  }
 })();

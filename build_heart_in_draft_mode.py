@@ -46,6 +46,78 @@ SOCIAL_X = "https://x.com/aareeray"
 SOCIAL_GITHUB = "https://github.com/aslam-byte"
 INDEXNOW_KEY = "a7e8501c9b4f2d3e8c1a6f40b5d9e217"
 
+PUBLISHED_BOOKS = [
+    {
+        "num": "VOL. I",
+        "title": "Esho Amar Shohore | এসো আমার শহরে",
+        "cover_title": "Esho Amar\nShohore",
+        "cover_sub": "এসো আমার শহরে",
+        "author": "by Ayaan",
+        "language": "Bengali · English Edition",
+        "blurb": "An invitation into a quiet city of late-night memories, unspoken longing, and letters written along familiar lanes.",
+        "spine_bg": "linear-gradient(155deg, #9E3317 0%, #6A1F0D 62%, #471206 100%)",
+        "spine_ink": "#FBF7F3",
+        "accent": "#F3C391",
+        "spineW": 44,
+        "h": 325,
+        "rotZ": -2.0,
+        "color": "#8B2B13",
+        "textColor": "#FBF7F3",
+        "isMain": False,
+        "img": "/images/books/esho-amar-shohore.jpg",
+        "links": [
+            {"label": "Amazon", "url": "https://www.amazon.in/dp/9368031363", "primary": True},
+            {"label": "Flipkart", "url": "https://www.flipkart.com/esho-amar-shohore/p/itm0dbf93f0f3158?pid=9789368031369", "primary": False},
+        ],
+    },
+    {
+        "num": "VOL. II",
+        "title": "I Was There, But I Was Never Home",
+        "cover_title": "I Was There,\nBut I Was\nNever Home",
+        "cover_sub": "Reflections on Solitude & Distance",
+        "author": "by MD ASLAM",
+        "language": "English · Paperback Edition",
+        "blurb": "On occupying crowded rooms while carrying an unseen absence—prose about estrangement, quiet endurance, and returning to oneself.",
+        "spine_bg": "linear-gradient(155deg, #252B3B 0%, #151822 65%, #0D0F16 100%)",
+        "spine_ink": "#F7F3EE",
+        "accent": "#D4C6B4",
+        "spineW": 54,
+        "h": 355,
+        "rotZ": 0,
+        "color": "#192041",
+        "textColor": "#FBF7F3",
+        "isMain": True,
+        "img": "/images/books/i-was-there-never-home.jpg",
+        "links": [
+            {"label": "Amazon", "url": "https://www.amazon.in/dp/9370462279", "primary": True},
+            {"label": "Flipkart", "url": "https://www.flipkart.com/there-never-home/p/itm5e2e2a2d1135a", "primary": False},
+        ],
+    },
+    {
+        "num": "VOL. III",
+        "title": "I WILL LOVE YOU AS LONG AS LIFE LETS ME",
+        "cover_title": "I Will Love You\nAs Long As Life\nLets Me",
+        "cover_sub": "Unconditional Devotion in Verse & Prose",
+        "author": "by Ayaan",
+        "language": "Paperback & Ebook Edition",
+        "blurb": "A tender chronicle of patience, devotion, and promises whispered against time—available in print paperback and digital ebook editions.",
+        "spine_bg": "linear-gradient(155deg, #2A4036 0%, #1A2922 64%, #101A15 100%)",
+        "spine_ink": "#FBF7F3",
+        "accent": "#E6CFA6",
+        "spineW": 48,
+        "h": 338,
+        "rotZ": 2.2,
+        "color": "#23392F",
+        "textColor": "#FBF7F3",
+        "isMain": False,
+        "img": "/images/books/i-will-love-you.jpg",
+        "links": [
+            {"label": "Pothi Paperback", "url": "https://store.pothi.com/book/ayaan-i-will-love-you-long-life-lets-me/", "primary": True},
+            {"label": "Pothi Ebook", "url": "https://store.pothi.com/book/ebook-ayaan-i-will-love-you-long-life-lets-me/", "primary": False},
+        ],
+    },
+]
+
 MONER_MAYA_SERIES = [
     "unfinished-love-architecture",
     "a-moment-or-life",
@@ -971,34 +1043,62 @@ a.framer-nbjh6z:hover .hidm-book-inner {
   font-size: 12px;
   color: var(--token-sOPqJHfMr, #e8501c);
 }
+.hidm-archive-toolbar {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 0 20px;
+  margin: 4px 0 10px;
+  border-top: 1px solid rgba(22, 20, 18, 0.1);
+  border-bottom: 1px solid rgba(22, 20, 18, 0.1);
+  box-sizing: border-box;
+}
 .hidm-archive-search {
   width: 100%;
-  margin: 18px 0 6px;
+  margin: 0;
   display: flex;
   align-items: center;
-  gap: 12px;
-  border-bottom: 1px solid rgba(22, 20, 18, 0.22);
-  padding-bottom: 8px;
+  gap: 10px;
+  background: rgba(251, 247, 243, 0.85);
+  border: 1px solid rgba(22, 20, 18, 0.14);
+  border-radius: 999px;
+  padding: 9px 16px;
+  box-sizing: border-box;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.hidm-archive-search:focus-within {
+  background: #FBF7F3;
+  border-color: var(--token-sOPqJHfMr, #e8501c);
+  box-shadow: 0 6px 20px -12px rgba(232, 80, 28, 0.35);
+}
+.hidm-archive-search svg {
+  flex: none;
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.48));
 }
 .hidm-archive-search input {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: 0;
   outline: none;
   font-family: "Newsreader", "Tiro Bangla", Georgia, serif;
-  font-size: 16px;
+  font-size: 15.5px;
   color: var(--token-m29CqtcFk, #161412);
 }
 .hidm-archive-search input::placeholder {
-  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.5));
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.48));
 }
 .hidm-archive-search-count {
   font-family: "Inter", sans-serif;
   font-size: 11px;
+  font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.55));
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.58));
   white-space: nowrap;
+  padding-left: 10px;
+  border-left: 1px solid rgba(22, 20, 18, 0.12);
 }
 [data-framer-name="Letter Stack"] [data-framer-name="Stack"] {
   max-height: 760px !important;
@@ -1071,8 +1171,10 @@ a.framer-nbjh6z:hover .hidm-book-inner {
 .hidm-hub-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
+  align-items: center;
+  width: 100%;
+  gap: 7px;
+  margin-top: 0;
 }
 .hidm-hub-pill {
   display: inline-flex;
@@ -1080,20 +1182,25 @@ a.framer-nbjh6z:hover .hidm-book-inner {
   gap: 6px;
   padding: 6px 13px;
   border-radius: 999px;
-  border: 1px solid rgba(22, 20, 18, 0.14);
-  background: rgba(251, 247, 243, 0.72);
+  border: 1px solid rgba(22, 20, 18, 0.13);
+  background: rgba(251, 247, 243, 0.78);
   font-family: "Inter", "Tiro Bangla", sans-serif;
   font-size: 12px;
   font-weight: 500;
+  line-height: 1.35;
   color: var(--token-m29CqtcFk, #161412);
   text-decoration: none;
-  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
 }
 .hidm-hub-pill:hover,
 .hidm-hub-pill.is-active {
   background: var(--token-sOPqJHfMr, #e8501c);
   border-color: var(--token-sOPqJHfMr, #e8501c);
   color: #FBF7F3;
+}
+.hidm-hub-pill:hover {
+  transform: translateY(-1px);
 }
 .hidm-post-topics {
   margin-top: 32px;
@@ -1116,6 +1223,703 @@ a.framer-nbjh6z:hover .hidm-book-inner {
 .hidm-hub-shell {
   width: 100%;
   margin-top: 28px;
+}
+/* Top editorial reading rail (GSAP ScrollTrigger scrubbed) */
+.hidm-scroll-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--token-sOPqJHfMr, #e8501c) 0%, #c83d11 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Cue 3D Book Carousel Reading Mode + Framer Vitrine & GSAP Polish */
+.bc-stage {
+  position: relative;
+  width: 100%;
+  height: 575px;
+  border-radius: 12px;
+  border: 1px solid rgba(22, 20, 18, 0.13);
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(251, 247, 243, 0.97) 0%, rgba(241, 233, 223, 0.88) 70%, rgba(229, 218, 205, 0.94) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 24px 56px -34px rgba(22, 20, 18, 0.3);
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+  --mx: 50%;
+  --my: 45%;
+  --bc-glow: rgba(25, 32, 65, 0.16);
+}
+.bc-ambient-orb {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 520px;
+  height: 420px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--bc-glow) 0%, transparent 68%);
+  filter: blur(36px);
+  pointer-events: none;
+  z-index: 1;
+}
+.bc-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(460px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.42), transparent 65%);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.bc-stage:hover .bc-spotlight {
+  opacity: 1;
+}
+.bc-floor-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 54px;
+  width: 440px;
+  max-width: 78%;
+  height: 26px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(22, 20, 18, 0.22) 0%, rgba(22, 20, 18, 0.06) 52%, transparent 75%);
+  filter: blur(6px);
+  pointer-events: none;
+  z-index: 3;
+}
+.bc-stage::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 62px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(22, 20, 18, 0.15) 22%, rgba(22, 20, 18, 0.15) 78%, transparent 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+.bc-tl, .bc-tr {
+  position: absolute;
+  top: 24px;
+  z-index: 15;
+  opacity: 0.78;
+  font-family: "Inter", sans-serif;
+  color: var(--token-m29CqtcFk, #161412);
+}
+.bc-tl {
+  left: 28px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.bc-tr {
+  right: 28px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: opacity 0.25s ease;
+}
+.bc-stage[data-reading="true"] .bc-tr {
+  opacity: 0;
+  pointer-events: none;
+}
+.bc-header {
+  position: absolute;
+  top: 56px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 12;
+  pointer-events: none;
+  padding: 0 24px;
+  box-sizing: border-box;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.bc-header.hidden {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+.bc-title {
+  font-family: "Inter", "Tiro Bangla", sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2.6px;
+  margin: 0;
+  color: var(--token-m29CqtcFk, #161412);
+}
+.bc-hint {
+  margin: 6px 0 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.56));
+}
+.bc-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(22, 20, 18, 0.16);
+  border-radius: 999px;
+  background: rgba(251, 247, 243, 0.9);
+  cursor: pointer;
+  z-index: 120;
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.3s ease;
+}
+.bc-close:hover {
+  transform: scale(1.08);
+  border-color: var(--token-sOPqJHfMr, #e8501c);
+}
+.bc-close.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.bc-close-wrap {
+  position: relative;
+  width: 14px;
+  height: 14px;
+}
+.bc-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #161412;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.bc-close.visible .bc-line-1 { transform: translateY(-50%) rotate(45deg); }
+.bc-close.visible .bc-line-2 { transform: translateY(-50%) rotate(-45deg); }
+.bc-close:hover .bc-line-1 { transform: translateY(-50%) rotate(135deg); }
+.bc-close:hover .bc-line-2 { transform: translateY(-50%) rotate(45deg); }
+
+.bc-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  perspective: 3000px;
+  overflow: hidden;
+  cursor: grab;
+}
+.bc-scene:active {
+  cursor: grabbing;
+}
+.bc-track {
+  position: absolute;
+  bottom: 66px;
+  left: 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.bc-wrapper {
+  position: absolute;
+  bottom: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  cursor: pointer;
+}
+.bc-book {
+  position: relative;
+  width: 230px;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+}
+.bc-face {
+  position: absolute;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.bc-hinge {
+  position: absolute;
+  width: 230px;
+  height: 100%;
+  top: 0;
+  left: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.bc-front {
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  border-radius: 2px 6px 6px 2px;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24px 20px 22px 26px;
+  box-sizing: border-box;
+  box-shadow:
+    inset 12px 0 18px -10px rgba(0, 0, 0, 0.52),
+    inset 2px 0 0 rgba(255, 255, 255, 0.16),
+    0 16px 32px -18px rgba(16, 12, 10, 0.5);
+}
+.bc-front::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 11px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 1px 0 0 rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  z-index: 3;
+}
+.bc-front.has-cover-img {
+  padding: 0;
+}
+.bc-cover-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.bc-inside {
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: #F3ECE2;
+  transform: rotateY(180deg) translateZ(1px);
+  background-image: linear-gradient(to left, rgba(22, 20, 18, 0.16) 0%, rgba(22, 20, 18, 0) 14%);
+  padding: 26px 22px;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  border-radius: 6px 2px 2px 6px;
+}
+.bc-inside-quote {
+  font-family: "Newsreader", "Tiro Bangla", Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(22, 20, 18, 0.72);
+  margin: 0;
+}
+.bc-inside-mark {
+  margin-top: 16px;
+  font-family: "Inter", sans-serif;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(22, 20, 18, 0.45);
+}
+.bc-page {
+  width: 226px;
+  height: calc(100% - 4px);
+  top: 2px;
+  left: 2px;
+  background: #FCF9F5;
+  box-sizing: border-box;
+  box-shadow: inset 8px 0 16px -8px rgba(22, 20, 18, 0.16), inset -4px 0 10px rgba(0, 0, 0, 0.03);
+  border-radius: 1px 4px 4px 1px;
+  align-items: stretch;
+  justify-content: stretch;
+}
+.bc-page-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  padding: 22px 18px 18px 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.bc-page-eyebrow {
+  font-family: "Inter", sans-serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--token-sOPqJHfMr, #e8501c);
+  margin-bottom: 6px;
+}
+.bc-page-title {
+  font-family: "Instrument Serif", "Tiro Bangla", Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.18;
+  color: #161412;
+  margin: 0;
+}
+.bc-page-rule {
+  width: 24px;
+  height: 1px;
+  background: rgba(22, 20, 18, 0.28);
+  margin: 10px 0;
+}
+.bc-page-blurb {
+  font-family: "Newsreader", "Tiro Bangla", Georgia, serif;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: rgba(22, 20, 18, 0.76);
+  margin: 0;
+}
+.bc-page-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+.bc-page-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(22, 20, 18, 0.16);
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: #161412;
+  text-decoration: none;
+  background: #FBF7F3;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.bc-page-link.is-primary {
+  background: #161412;
+  border-color: #161412;
+  color: #FBF7F3;
+}
+.bc-page-link:hover {
+  background: var(--token-sOPqJHfMr, #e8501c);
+  border-color: var(--token-sOPqJHfMr, #e8501c);
+  color: #FBF7F3;
+}
+.bc-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 12%, rgba(0, 0, 0, 0.08) 94%, rgba(0, 0, 0, 0.22) 100%);
+}
+.bc-front-vol {
+  position: relative;
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.bc-front-mid {
+  position: relative;
+}
+.bc-front-title {
+  font-family: "Instrument Serif", "Tiro Bangla", Georgia, serif;
+  font-size: 27px;
+  line-height: 1.1;
+  white-space: pre-line;
+}
+.bc-front-sub {
+  margin-top: 8px;
+  font-family: "Newsreader", "Tiro Bangla", Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.35;
+  opacity: 0.85;
+}
+.bc-front-author {
+  position: relative;
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.bc-back {
+  width: 230px;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+.bc-spine {
+  width: 44px;
+  height: 100%;
+  top: 0;
+  left: -22px;
+  transform: rotateY(-90deg);
+  box-shadow: inset 5px 0 10px rgba(255, 255, 255, 0.18), inset -5px 0 10px rgba(0, 0, 0, 0.35);
+  border-right: 1px solid rgba(0, 0, 0, 0.12);
+}
+.bc-spine-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font-family: "Inter", "Tiro Bangla", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 16px 0;
+  max-height: 92%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bc-pages {
+  background: #f4efe8;
+  background-image: repeating-linear-gradient(to right, transparent, transparent 2px, rgba(0, 0, 0, 0.05) 2px, rgba(0, 0, 0, 0.05) 3px);
+}
+.bc-pages-right { width: 44px; height: 100%; top: 0; left: 208px; transform: rotateY(90deg); }
+.bc-pages-top {
+  width: 230px;
+  height: 44px;
+  left: 0;
+  top: -22px;
+  transform: rotateX(90deg);
+  background-image: repeating-linear-gradient(to bottom, transparent, transparent 2px, rgba(0, 0, 0, 0.05) 2px, rgba(0, 0, 0, 0.05) 3px);
+}
+.bc-pages-bottom {
+  width: 230px;
+  height: 44px;
+  left: 0;
+  bottom: -22px;
+  transform: rotateX(-90deg);
+  background-image: repeating-linear-gradient(to bottom, transparent, transparent 2px, rgba(0, 0, 0, 0.05) 2px, rgba(0, 0, 0, 0.05) 3px);
+  box-shadow: 0 0 18px 4px rgba(22, 20, 18, 0.16);
+}
+.bc-controls {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 25;
+}
+.bc-nav-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(22, 20, 18, 0.16);
+  background: rgba(251, 247, 243, 0.88);
+  color: #161412;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.bc-nav-btn:hover {
+  background: var(--token-sOPqJHfMr, #e8501c);
+  border-color: var(--token-sOPqJHfMr, #e8501c);
+  color: #FBF7F3;
+}
+.bc-progress {
+  width: 160px;
+  height: 2px;
+  background: rgba(22, 20, 18, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.bc-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--token-m29CqtcFk, #161412);
+  will-change: width;
+}
+@media (max-width: 720px) {
+  .bc-stage { height: 500px; }
+  .bc-tl, .bc-tr { display: none; }
+  .bc-scene { perspective: 2000px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bc-book, .bc-hinge, .bc-header, .bc-close, .bc-line { transition: none !important; }
+}
+
+.hidm-books-section {
+  width: 100%;
+  max-width: 1120px;
+  padding: 56px 56px 72px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-top: 1px solid rgba(22, 20, 18, 0.1);
+}
+@media (max-width: 1199.98px) {
+  .hidm-books-section {
+    padding: 52px 32px 64px;
+  }
+}
+@media (max-width: 809.98px) {
+  .hidm-books-section {
+    padding: 40px 20px 56px;
+  }
+}
+.hidm-books-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(22, 20, 18, 0.12);
+}
+.hidm-books-eyebrow {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--token-sOPqJHfMr, #e8501c);
+  margin: 0 0 6px;
+}
+.hidm-books-heading {
+  font-family: "Instrument Serif", "Tiro Bangla", Georgia, serif;
+  font-size: clamp(38px, 4.5vw, 54px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+  color: var(--token-m29CqtcFk, #161412);
+  margin: 0;
+}
+.hidm-books-sub {
+  font-family: "Inter", sans-serif;
+  font-size: 11.5px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.58));
+  text-decoration: none;
+  white-space: nowrap;
+  padding-bottom: 4px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+.hidm-books-sub:hover {
+  color: var(--token-sOPqJHfMr, #e8501c);
+  border-color: var(--token-sOPqJHfMr, #e8501c);
+}
+.hidm-books-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+@media (max-width: 1060px) {
+  .hidm-books-index {
+    grid-template-columns: 1fr;
+  }
+}
+.hidm-book-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgba(251, 247, 243, 0.9);
+  border: 1px solid rgba(22, 20, 18, 0.12);
+  border-radius: 8px;
+  padding: 18px 20px;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.hidm-book-card:hover,
+.hidm-book-card.is-selected {
+  transform: translateY(-2px);
+  border-color: rgba(232, 80, 28, 0.52);
+  box-shadow: 0 14px 28px -20px rgba(22, 20, 18, 0.26);
+}
+.hidm-book-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.hidm-book-thumb {
+  width: 52px;
+  height: 76px;
+  border-radius: 3px;
+  object-fit: cover;
+  flex: none;
+  box-shadow: 0 6px 14px -8px rgba(22, 20, 18, 0.45);
+  border: 1px solid rgba(22, 20, 18, 0.1);
+}
+.hidm-book-meta {
+  font-family: "Inter", sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--token-sOPqJHfMr, #e8501c);
+  margin: 0 0 6px;
+}
+.hidm-book-title {
+  font-family: "Instrument Serif", "Tiro Bangla", Georgia, serif;
+  font-size: 23px;
+  line-height: 1.24;
+  font-weight: 400;
+  color: var(--token-m29CqtcFk, #161412);
+  margin: 0 0 8px;
+}
+.hidm-book-blurb {
+  font-family: "Newsreader", "Tiro Bangla", Georgia, serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--token-HSIX_QD4O, rgba(22, 20, 18, 0.72));
+  margin: 0 0 14px;
+}
+.hidm-book-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(22, 20, 18, 0.1);
+}
+.hidm-book-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-family: "Inter", sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid rgba(22, 20, 18, 0.18);
+  color: var(--token-m29CqtcFk, #161412);
+  background: transparent;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.hidm-book-link.is-primary {
+  background: var(--token-m29CqtcFk, #161412);
+  border-color: var(--token-m29CqtcFk, #161412);
+  color: #FBF7F3;
+}
+.hidm-book-link:hover {
+  background: var(--token-sOPqJHfMr, #e8501c);
+  border-color: var(--token-sOPqJHfMr, #e8501c);
+  color: #FBF7F3;
 }
 .hidm-hub-intro {
   font-family: "Newsreader", "Tiro Bangla", "Noto Serif Bengali", Georgia, serif;
@@ -2330,6 +3134,363 @@ a.framer-nbjh6z:hover .hidm-book-inner {
       updateDots();
     });
   }
+
+  // 8. Cue 3D Book Carousel Reading Mode (CSS 3D shelf + rise-and-swing spread)
+  const bookStages = Array.from(document.querySelectorAll("[data-bc-stage]"));
+  if (bookStages.length) {
+    const OPEN_W = 230;
+    const GAP = 76;
+    const smoothstep = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+    bookStages.forEach((stage) => {
+      const wrappers = Array.from(stage.querySelectorAll(".bc-wrapper"));
+      if (!wrappers.length) return;
+      const header = stage.querySelector(".bc-header");
+      const titleEl = stage.querySelector(".bc-title");
+      const closeBtn = stage.querySelector(".bc-close");
+      const progressBar = stage.querySelector(".bc-progress-bar");
+      const prevBtn = stage.querySelector("[data-bc-prev]");
+      const nextBtn = stage.querySelector("[data-bc-next]");
+      const sceneEl = stage.querySelector(".bc-scene") || stage;
+      const section = stage.closest(".hidm-books-section, .hidm-hub-shell") || document;
+      const indexCards = Array.from(section.querySelectorAll(".hidm-book-card[data-bc-jump]"));
+
+      const n = wrappers.length;
+      const initialIndex = Math.max(0, Math.min(n - 1, parseInt(stage.getAttribute("data-bc-initial") || "1", 10)));
+      const spineWidths = wrappers.map((w) => parseFloat(w.getAttribute("data-spine-w") || "48"));
+      const rotZs = wrappers.map((w) => parseFloat(w.getAttribute("data-rot-z") || "0"));
+      const titles = wrappers.map((w) => w.getAttribute("data-title") || "");
+      const glowColors = [
+        "rgba(158, 51, 23, 0.22)",
+        "rgba(25, 32, 65, 0.20)",
+        "rgba(36, 58, 48, 0.22)",
+      ];
+      let lastActiveIdx = -1;
+      const orbEl = stage.querySelector(".bc-ambient-orb");
+
+      const st = {
+        target: initialIndex,
+        current: initialIndex,
+        dragging: false,
+        moved: false,
+        startX: 0,
+        scrollStart: 0,
+        opened: -1,
+        openness: new Array(n).fill(0),
+      };
+
+      const clampIdx = (v) => Math.max(0, Math.min(v, n - 1));
+
+      const setReading = (idx) => {
+        st.opened = idx;
+        const isOpen = idx !== -1;
+        stage.setAttribute("data-reading", isOpen ? "true" : "false");
+        if (header) header.classList.toggle("hidden", isOpen);
+        if (closeBtn) closeBtn.classList.toggle("visible", isOpen);
+      };
+
+      const step = () => {
+        st.current += (st.target - st.current) * 0.08;
+
+        const positions = [];
+        let left = 0;
+        for (let i = 0; i < n; i++) {
+          positions[i] = left;
+          const diff = i - st.current;
+          const openness = Math.max(0, 1 - Math.abs(diff));
+          const eo = smoothstep(openness);
+          const w = spineWidths[i] + eo * (OPEN_W - spineWidths[i]);
+          left += w + GAP;
+        }
+
+        const getCenter = (i, prog) => {
+          const d = i - prog;
+          const openness = Math.max(0, 1 - Math.abs(d));
+          const eo = smoothstep(openness);
+          const w = spineWidths[i] + eo * (OPEN_W - spineWidths[i]);
+          return positions[i] + w / 2;
+        };
+
+        const prev = clampIdx(Math.floor(st.current));
+        const next = Math.min(n - 1, prev + 1);
+        const frac = st.current - prev;
+        const c1 = getCenter(prev, st.current);
+        const c2 = getCenter(next, st.current);
+        const cameraX = c1 * (1 - frac) + c2 * frac;
+
+        const activeIndex = clampIdx(Math.round(st.current));
+        if (activeIndex !== lastActiveIdx) {
+          lastActiveIdx = activeIndex;
+          if (titleEl) {
+            titleEl.textContent = titles[activeIndex];
+            if (typeof gsap !== "undefined") {
+              gsap.fromTo(titleEl, { y: 8, opacity: 0.25 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out", overwrite: "auto" });
+            }
+          }
+          if (orbEl && typeof gsap !== "undefined") {
+            gsap.to(stage, { "--bc-glow": glowColors[activeIndex % glowColors.length], duration: 0.65, ease: "power2.out" });
+          } else {
+            stage.style.setProperty("--bc-glow", glowColors[activeIndex % glowColors.length]);
+          }
+        }
+        indexCards.forEach((card, idx) => {
+          card.classList.toggle("is-selected", idx === activeIndex);
+        });
+
+        wrappers.forEach((el, i) => {
+          const diff = i - st.current;
+          const openness = Math.max(0, 1 - Math.abs(diff));
+          const eo = smoothstep(openness);
+
+          let x = positions[i] - cameraX + (1 - eo) * (spineWidths[i] / 2);
+          let z = eo * 60;
+          let y = 0;
+          const rotateY = (1 - eo) * 90;
+          const zIndex = Math.round(100 - Math.abs(diff) * 10);
+          const scale = 1 + eo * 0.05;
+          const rotZ = rotZs[i] * (1 - eo);
+
+          const openTarget = st.opened === i ? 1 : 0;
+          st.openness[i] += (openTarget - st.openness[i]) * 0.07;
+          const cOpen = st.openness[i];
+
+          const riseP = Math.min(1, cOpen * 2);
+          const swingP = Math.max(0, (cOpen - 0.5) * 2);
+          const easeRise = smoothstep(riseP);
+          const easeSwing = smoothstep(swingP);
+
+          x += easeSwing * (OPEN_W / 2);
+          z += easeRise * 150;
+          y += easeRise * -48;
+
+          el.style.zIndex = String(zIndex);
+          el.style.transform =
+            "translateX(" + x + "px) translateY(" + y + "px) translateZ(" + z + "px) scale(" + scale + ") rotateZ(" + rotZ + "deg)";
+
+          const inner = el.querySelector(".bc-book");
+          if (inner) inner.style.transform = "rotateY(" + rotateY + "deg)";
+
+          const hinge = el.querySelector(".bc-hinge");
+          if (hinge) hinge.style.transform = "translateZ(" + spineWidths[i] / 2 + "px) rotateY(" + easeSwing * -140 + "deg)";
+
+          const spine = el.querySelector(".bc-spine");
+          if (spine) spine.style.filter = "brightness(" + (0.62 + eo * 0.38) + ")";
+        });
+
+        if (progressBar && n > 1) {
+          progressBar.style.width = (st.current / (n - 1)) * 100 + "%";
+        }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+
+      wrappers.forEach((el, i) => {
+        el.querySelectorAll(".bc-page-link").forEach((lnk) => {
+          lnk.addEventListener("click", (e) => e.stopPropagation());
+          lnk.addEventListener("pointerdown", (e) => e.stopPropagation());
+        });
+        el.addEventListener("click", () => {
+          if (st.moved) return;
+          if (Math.round(st.current) === i) {
+            setReading(st.opened === i ? -1 : i);
+          } else {
+            setReading(-1);
+            st.target = i;
+          }
+        });
+      });
+
+      indexCards.forEach((card) => {
+        const jIdx = parseInt(card.getAttribute("data-bc-jump") || "0", 10);
+        card.querySelectorAll("a").forEach((lnk) => {
+          lnk.addEventListener("click", (e) => e.stopPropagation());
+        });
+        card.addEventListener("click", () => {
+          st.target = clampIdx(jIdx);
+          setReading(jIdx);
+        });
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setReading(-1);
+        });
+      }
+      if (prevBtn) {
+        prevBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setReading(-1);
+          st.target = clampIdx(Math.round(st.target) - 1);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setReading(-1);
+          st.target = clampIdx(Math.round(st.target) + 1);
+        });
+      }
+
+      sceneEl.addEventListener(
+        "wheel",
+        (e) => {
+          if (st.opened !== -1) return;
+          if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+            e.preventDefault();
+            st.target = clampIdx(st.target + Math.sign(e.deltaX) * 0.35);
+          }
+        },
+        { passive: false }
+      );
+
+      sceneEl.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("a, button")) return;
+        st.dragging = true;
+        st.moved = false;
+        st.startX = e.clientX;
+        st.scrollStart = st.target;
+      });
+      stage.addEventListener("pointermove", (e) => {
+        const rect = stage.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const px = ((e.clientX - rect.left) / rect.width * 100).toFixed(1) + "%";
+          const py = ((e.clientY - rect.top) / rect.height * 100).toFixed(1) + "%";
+          stage.style.setProperty("--mx", px);
+          stage.style.setProperty("--my", py);
+        }
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!st.dragging || st.opened !== -1) return;
+        const dx = e.clientX - st.startX;
+        if (Math.abs(dx) > 5) st.moved = true;
+        st.target = clampIdx(st.scrollStart + dx * -0.008);
+      });
+      const stopDrag = () => {
+        st.dragging = false;
+        window.setTimeout(() => { st.moved = false; }, 30);
+      };
+      window.addEventListener("pointerup", stopDrag);
+      window.addEventListener("pointercancel", stopDrag);
+    });
+  }
+
+  // 9. Framer + GSAP Editorial Motion System
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (typeof gsap !== "undefined" && !reduceMotion) {
+    if (typeof ScrollTrigger !== "undefined") {
+      gsap.registerPlugin(ScrollTrigger);
+    }
+
+    // Top scrubbed reading progress rail
+    let rail = document.querySelector(".hidm-scroll-rail");
+    if (!rail) {
+      rail = document.createElement("div");
+      rail.className = "hidm-scroll-rail";
+      rail.setAttribute("aria-hidden", "true");
+      document.body.appendChild(rail);
+    }
+    if (typeof ScrollTrigger !== "undefined") {
+      gsap.to(rail, {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.2,
+        },
+      });
+    }
+
+    // Hero entrance choreography
+    const introSec = document.querySelector('section[data-framer-name="Introduction"]');
+    if (introSec) {
+      const heroEls = introSec.querySelectorAll('[data-framer-name="Issue Meta"], h1, p');
+      if (heroEls.length) {
+        gsap.from(heroEls, {
+          y: 18,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        });
+      }
+    }
+
+    if (typeof ScrollTrigger !== "undefined") {
+      // Reveal editorial sections on scroll (Framer-like spring ease)
+      const revealTargets = document.querySelectorAll(
+        'section[data-framer-name="Pinned Letter"], section[data-framer-name="Letter Stack"], #archive [data-framer-name="Header"], .hidm-archive-toolbar, #books .hidm-books-header, .bc-stage, section[data-framer-name="Mission"]'
+      );
+      revealTargets.forEach((el) => {
+        gsap.from(el, {
+          y: 24,
+          opacity: 0,
+          duration: 0.75,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            once: true,
+          },
+        });
+      });
+
+      // Staggered archive rows
+      const archiveRows = document.querySelectorAll('#archive a[data-framer-name="Archive Row"]');
+      if (archiveRows.length) {
+        ScrollTrigger.batch(archiveRows, {
+          start: "top 92%",
+          once: true,
+          onEnter: (batch) => {
+            gsap.from(batch, {
+              y: 16,
+              opacity: 0,
+              duration: 0.55,
+              stagger: 0.04,
+              ease: "power2.out",
+              clearProps: "transform,opacity",
+            });
+          },
+        });
+      }
+
+      // Staggered Book Shelf Index cards
+      const bookCards = document.querySelectorAll(".hidm-book-card");
+      if (bookCards.length) {
+        ScrollTrigger.batch(bookCards, {
+          start: "top 90%",
+          once: true,
+          onEnter: (batch) => {
+            gsap.from(batch, {
+              y: 20,
+              opacity: 0,
+              duration: 0.65,
+              stagger: 0.1,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+            });
+          },
+        });
+      }
+    }
+
+    // Framer-style magnetic spring hover on CTA pills & shelf arrows
+    document.querySelectorAll(".bc-nav-btn, .hidm-book-link.is-primary, .bc-close").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = ((e.clientX - r.left) / r.width - 0.5) * 6;
+        const dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
+        gsap.to(btn, { x: dx, y: dy, duration: 0.25, ease: "power2.out", overwrite: "auto" });
+      });
+      btn.addEventListener("pointerleave", () => {
+        gsap.to(btn, { x: 0, y: 0, duration: 0.55, ease: "elastic.out(1, 0.45)", overwrite: "auto" });
+      });
+    });
+  }
 })();
 """
     (OUTPUT_DIR / "assets" / "site.js").write_text(site_js, encoding="utf-8")
@@ -2503,6 +3664,10 @@ def prepare_shell_soup(
         css_tag = soup.new_tag("link", rel="stylesheet", href=f"/assets/prose.css?v={css_v}")
         soup.head.append(css_tag)
     if soup.body:
+        if (OUTPUT_DIR / "assets" / "gsap.min.js").is_file():
+            soup.body.append(soup.new_tag("script", src="/assets/gsap.min.js", defer=True))
+        if (OUTPUT_DIR / "assets" / "ScrollTrigger.min.js").is_file():
+            soup.body.append(soup.new_tag("script", src="/assets/ScrollTrigger.min.js", defer=True))
         js_tag = soup.new_tag("script", src=f"/assets/site.js?v={js_v}", defer=True)
         soup.body.append(js_tag)
 
@@ -2553,12 +3718,53 @@ def rebrand_chrome(soup: BeautifulSoup, posts: List[Dict[str, object]], pinned: 
         if updated != s:
             node.replace_with(updated)
 
-    # 3. Sidebar letter count badge ("06" -> "23")
+    # 3. Sidebar letter count badge ("06" -> "23") & inject "Books" nav item
     nav_letters = soup.select_one('aside nav a[name="Letters"], aside nav a[data-framer-name="Letters"]')
     if nav_letters:
         for p in nav_letters.find_all("p"):
             if p.get_text(strip=True).isdigit():
                 p.string = f"{len(posts):02d}"
+        if not soup.select_one('aside nav a[data-framer-name="Books"]'):
+            books_nav = BeautifulSoup(str(nav_letters), "html.parser").find("a")
+            if books_nav:
+                books_nav["data-framer-name"] = "Books"
+                books_nav["href"] = "/books"
+                if books_nav.has_attr("data-framer-page-link-current"):
+                    del books_nav["data-framer-page-link-current"]
+                h3_el = books_nav.find("h3")
+                if h3_el:
+                    h3_el.string = "Books"
+                for p in books_nav.find_all("p"):
+                    if p.get_text(strip=True):
+                        p.string = f"{len(PUBLISHED_BOOKS):02d}"
+                for sp in books_nav.find_all("span"):
+                    if sp.has_attr("style"):
+                        sp["style"] = re.sub(r"--framer-text-color:[^;]+", "--framer-text-color:var(--token-m29CqtcFk)", sp["style"])
+                nav_letters.insert_after(books_nav)
+
+    # 3b. Top Bar & Footer "Books" navigation links
+    for nav_a in soup.select('header nav a[href="/letters"], footer a[href="/letters"]'):
+        if nav_a.find_parent(attrs={"class": "hidm-books-section"}):
+            continue
+        p_parent = nav_a.find_parent("p")
+        if p_parent and p_parent.parent and not p_parent.parent.find("a", href="/books"):
+            b_copy = BeautifulSoup(str(p_parent.parent if p_parent.parent.name == "div" and p_parent.parent.get("data-framer-component-type") == "RichTextContainer" else p_parent), "html.parser")
+            b_link = b_copy.find("a")
+            if b_link:
+                b_link["href"] = "/books"
+                if b_link.has_attr("data-framer-page-link-current"):
+                    del b_link["data-framer-page-link-current"]
+                sp = b_link.find("span")
+                if sp:
+                    sp.string = "Books"
+                    if sp.has_attr("style"):
+                        sp["style"] = re.sub(r"--framer-text-color:[^;]+", "--framer-text-color:var(--token-m29CqtcFk)", sp["style"])
+                else:
+                    b_link.string = "Books"
+                target_container = p_parent.parent if (p_parent.parent.name == "div" and p_parent.parent.get("data-framer-component-type") == "RichTextContainer") else p_parent
+                first_child = next(iter(b_copy.contents), None)
+                if first_child:
+                    target_container.insert_after(first_child)
 
     # 4. Sidebar Pinned item
     pinned_sidebar = soup.select_one('aside [data-framer-name="Pinned Item"]')
@@ -2826,17 +4032,13 @@ def build_home_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
         if sub_p:
             sub_p.string = f"All {len(posts)} letters & essays, newest first"
         if hdr:
-            pills_wrap = soup.new_tag("div", attrs={"class": "hidm-hub-pills", "aria-label": "Browse letters by topic"})
-            all_pill = soup.new_tag("a", attrs={"href": "/letters", "class": "hidm-hub-pill"})
-            all_pill.string = f"All Letters ({len(posts)})"
-            pills_wrap.append(all_pill)
-            for hub in TOPIC_HUBS:
-                hp = soup.new_tag("a", attrs={"href": str(hub["path"]), "class": "hidm-hub-pill"})
-                hp.string = str(hub["label"])
-                pills_wrap.append(hp)
-            hdr.append(pills_wrap)
+            toolbar = soup.new_tag("div", attrs={"class": "hidm-archive-toolbar"})
 
             search_wrap = soup.new_tag("div", attrs={"class": "hidm-archive-search"})
+            s_icon = BeautifulSoup(
+                '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>',
+                "html.parser",
+            ).find("svg")
             s_input = soup.new_tag(
                 "input",
                 attrs={
@@ -2848,9 +4050,23 @@ def build_home_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
             )
             s_cnt = soup.new_tag("span", attrs={"id": "hidm-archive-count", "class": "hidm-archive-search-count"})
             s_cnt.string = f"{len(posts)} of {len(posts)}"
+            if s_icon:
+                search_wrap.append(s_icon)
             search_wrap.append(s_input)
             search_wrap.append(s_cnt)
-            hdr.append(search_wrap)
+            toolbar.append(search_wrap)
+
+            pills_wrap = soup.new_tag("div", attrs={"class": "hidm-hub-pills", "aria-label": "Browse letters by topic"})
+            all_pill = soup.new_tag("a", attrs={"href": "/letters", "class": "hidm-hub-pill is-active"})
+            all_pill.string = f"All Letters ({len(posts)})"
+            pills_wrap.append(all_pill)
+            for hub in TOPIC_HUBS:
+                hp = soup.new_tag("a", attrs={"href": str(hub["path"]), "class": "hidm-hub-pill"})
+                hp.string = str(hub["label"])
+                pills_wrap.append(hp)
+            toolbar.append(pills_wrap)
+
+            hdr.insert_after(toolbar)
 
         row_template = arch_sec.select_one('a[data-framer-name="Archive Row"]')
         if row_template and row_template.parent:
@@ -2881,6 +4097,23 @@ def build_home_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) -
     # Mission section copy
     mission_sec = soup.select_one('section[data-framer-name="Mission"]')
     if mission_sec:
+        # Insert "Books written by Me" showcase right before Mission
+        books_sec = BeautifulSoup(
+            f'<section id="books" class="hidm-books-section" aria-labelledby="books-heading">'
+            f'<div class="hidm-books-header">'
+            f'<div>'
+            f'<p class="hidm-books-eyebrow">Published Works · 03 Editions</p>'
+            f'<h2 id="books-heading" class="hidm-books-heading">Books written by Me</h2>'
+            f'</div>'
+            f'<a href="/books" class="hidm-books-sub">View dedicated Books page \u2197</a>'
+            f'</div>'
+            f'{render_books_grid_html()}'
+            f'</section>',
+            "html.parser",
+        ).find("section")
+        if books_sec:
+            mission_sec.insert_before(books_sec)
+
         replace_heading_variants(
             mission_sec,
             "h2",
@@ -2992,6 +4225,212 @@ def build_about_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) 
                         ps[1].string = facts_map[fname]
 
     out_dir = OUTPUT_DIR / "about"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(str(soup), encoding="utf-8")
+
+
+def render_books_grid_html() -> str:
+    """Render the interactive Cue 3D Book Carousel Reading Mode + quick-buy shelf index."""
+    open_w = 230
+    shelf_items: List[str] = []
+    cards: List[str] = []
+    for idx, bk in enumerate(PUBLISHED_BOOKS):
+        sw = int(bk.get("spineW") or 48)
+        bh = int(bk.get("h") or 340)
+        rot_z = float(bk.get("rotZ") or 0)
+        title_str = str(bk["title"])
+        author_str = str(bk["author"])
+        blurb_str = str(bk["blurb"])
+        spread_links = "".join(
+            f'<a href="{html_lib.escape(str(lk["url"]))}" target="_blank" rel="noopener noreferrer" '
+            f'class="bc-page-link{" is-primary" if lk.get("primary") else ""}">'
+            f'<span>{html_lib.escape(str(lk["label"]))}</span><span>\u2197</span></a>'
+            for lk in bk["links"]  # type: ignore[index]
+        )
+        img_url = str(bk.get("img") or "")
+        front_cls = "bc-face bc-front has-cover-img" if img_url else "bc-face bc-front"
+        front_body = (
+            f'<img src="{html_lib.escape(img_url)}" alt="{html_lib.escape(title_str)}" class="bc-cover-img" draggable="false">'
+            f'<div class="bc-overlay" style="z-index:2"></div>'
+            if img_url
+            else f'<div class="bc-overlay"></div>'
+            f'<div class="bc-front-vol" style="color:{bk["accent"]}">{html_lib.escape(str(bk["num"]))}</div>'
+            f'<div class="bc-front-mid">'
+            f'<div class="bc-front-title">{html_lib.escape(str(bk["cover_title"]))}</div>'
+            f'<div class="bc-front-sub">{html_lib.escape(str(bk["cover_sub"]))}</div>'
+            f'</div>'
+            f'<div class="bc-front-author">{html_lib.escape(author_str)}</div>'
+        )
+        shelf_items.append(
+            f'<div class="bc-wrapper" data-spine-w="{sw}" data-rot-z="{rot_z}" data-title="{html_lib.escape(title_str)}">'
+            f'<div class="bc-book" style="height:{bh}px">'
+            f'<div class="bc-face bc-hinge" style="transform:translateZ({sw / 2}px)">'
+            f'<div class="{front_cls}" style="width:{open_w}px;background:{bk["spine_bg"]};color:{bk["spine_ink"]}">'
+            f'{front_body}'
+            f'</div>'
+            f'<div class="bc-face bc-inside" style="width:{open_w}px">'
+            f'<p class="bc-inside-quote">\u201c{html_lib.escape(blurb_str)}\u201d</p>'
+            f'<div class="bc-inside-mark">{html_lib.escape(str(bk["num"]))} \u00b7 {html_lib.escape(str(bk["language"]))}</div>'
+            f'</div>'
+            f'</div>'
+            f'<div class="bc-face bc-page" style="transform:translateZ({sw / 2 - 1}px)">'
+            f'<div class="bc-page-inner">'
+            f'<div>'
+            f'<div class="bc-page-eyebrow">{html_lib.escape(author_str)}</div>'
+            f'<h3 class="bc-page-title">{html_lib.escape(title_str)}</h3>'
+            f'<div class="bc-page-rule"></div>'
+            f'<p class="bc-page-blurb">{html_lib.escape(blurb_str)}</p>'
+            f'</div>'
+            f'<div class="bc-page-links">{spread_links}</div>'
+            f'</div>'
+            f'</div>'
+            f'<div class="bc-face bc-back" style="width:{open_w}px;background:{bk["color"]};transform:rotateY(180deg) translateZ({sw / 2}px)"></div>'
+            f'<div class="bc-face bc-spine" style="width:{sw}px;left:{-sw / 2}px;background:{bk["color"]}">'
+            f'<div class="bc-spine-text" style="color:{bk["textColor"]}">{html_lib.escape(title_str)}</div>'
+            f'</div>'
+            f'<div class="bc-face bc-pages bc-pages-right" style="width:{sw}px;left:{open_w - sw / 2}px"></div>'
+            f'<div class="bc-face bc-pages bc-pages-top" style="height:{sw}px;top:{-sw / 2}px"></div>'
+            f'<div class="bc-face bc-pages bc-pages-bottom" style="height:{sw}px;bottom:{-sw / 2}px"></div>'
+            f'</div>'
+            f'</div>'
+        )
+
+        links_html = "".join(
+            f'<a href="{html_lib.escape(str(lk["url"]))}" target="_blank" rel="noopener noreferrer" '
+            f'class="hidm-book-link{" is-primary" if lk.get("primary") else ""}">'
+            f'{html_lib.escape(str(lk["label"]))} \u2197</a>'
+            for lk in bk["links"]  # type: ignore[index]
+        )
+        thumb_html = (
+            f'<img src="{html_lib.escape(img_url)}" alt="{html_lib.escape(title_str)}" class="hidm-book-thumb">'
+            if img_url
+            else ""
+        )
+        cards.append(
+            f'<article class="hidm-book-card" data-bc-jump="{idx}">'
+            f'<div>'
+            f'<div class="hidm-book-head">'
+            f'{thumb_html}'
+            f'<div>'
+            f'<p class="hidm-book-meta">{html_lib.escape(str(bk["num"]))} \u00b7 {html_lib.escape(author_str)} \u00b7 {html_lib.escape(str(bk["language"]))}</p>'
+            f'<h3 class="hidm-book-title">{html_lib.escape(title_str)}</h3>'
+            f'</div>'
+            f'</div>'
+            f'<p class="hidm-book-blurb">{html_lib.escape(blurb_str)}</p>'
+            f'</div>'
+            f'<div class="hidm-book-links">{links_html}</div>'
+            f'</article>'
+        )
+
+    stage_html = (
+        f'<div class="bc-stage" data-bc-stage="1" data-bc-initial="1" data-reading="false">'
+        f'<div class="bc-ambient-orb" aria-hidden="true"></div>'
+        f'<div class="bc-spotlight" aria-hidden="true"></div>'
+        f'<div class="bc-floor-shadow" aria-hidden="true"></div>'
+        f'<div class="bc-tl">Ayaan</div>'
+        f'<div class="bc-tr">BOOKS WRITTEN BY ME</div>'
+        f'<button type="button" class="bc-close" aria-label="Close book">'
+        f'<div class="bc-close-wrap"><span class="bc-line bc-line-1"></span><span class="bc-line bc-line-2"></span></div>'
+        f'</button>'
+        f'<div class="bc-header">'
+        f'<h3 class="bc-title">{html_lib.escape(str(PUBLISHED_BOOKS[1]["title"]))}</h3>'
+        f'<p class="bc-hint">Drag shelf, click a spine, or click the front cover to open reading spread</p>'
+        f'</div>'
+        f'<div class="bc-scene"><div class="bc-track">{"".join(shelf_items)}</div></div>'
+        f'<div class="bc-controls">'
+        f'<button type="button" class="bc-nav-btn" data-bc-prev="1" aria-label="Previous book">\u2190</button>'
+        f'<div class="bc-progress"><div class="bc-progress-bar"></div></div>'
+        f'<button type="button" class="bc-nav-btn" data-bc-next="1" aria-label="Next book">\u2192</button>'
+        f'</div>'
+        f'</div>'
+    )
+    return f'{stage_html}<div class="hidm-books-index">{"".join(cards)}</div>'
+
+
+def build_books_page(posts: List[Dict[str, object]], pinned: Dict[str, object]) -> None:
+    """Build dedicated /books page ('Books written by Me')."""
+    books_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            person_schema(),
+            {
+                "@type": "CollectionPage",
+                "@id": f"{SITE_URL}/books#page",
+                "url": f"{SITE_URL}/books",
+                "name": f"Books written by Me — {AUTHOR_NAME} | {SITE_NAME}",
+                "description": (
+                    "Published books by Ayaan (MD Aslam): Esho Amar Shohore (এসো আমার শহরে), "
+                    "I Was There, But I Was Never Home, and I WILL LOVE YOU AS LONG AS LIFE LETS ME."
+                ),
+                "hasPart": [
+                    {
+                        "@type": "Book",
+                        "name": str(bk["title"]),
+                        "author": {"@type": "Person", "name": str(bk["author"]).replace("by ", "")},
+                        "url": str(bk["links"][0]["url"]),  # type: ignore[index]
+                    }
+                    for bk in PUBLISHED_BOOKS
+                ],
+            },
+        ],
+    }
+    soup = prepare_shell_soup(
+        "about/index.html",
+        f"Books written by Me — {AUTHOR_NAME} | {SITE_NAME}",
+        "Three published books by Ayaan (MD Aslam): Esho Amar Shohore (এসো আমার শহরে), I Was There, But I Was Never Home, and I WILL LOVE YOU AS LONG AS LIFE LETS ME.",
+        canonical_path="/books",
+        og_type="website",
+        image_path="/images/ava.png",
+        keywords="Esho Amar Shohore, এসো আমার শহরে, I Was There But I Was Never Home, I Will Love You As Long As Life Lets Me, Ayaan books, MD Aslam books",
+        json_ld=books_ld,
+    )
+    rebrand_chrome(soup, posts, pinned)
+
+    # Highlight Books as active instead of About on /books
+    for a in soup.select("header nav a, aside nav a"):
+        href = a.get("href", "")
+        if href == "/about":
+            if a.has_attr("data-framer-page-link-current"):
+                del a["data-framer-page-link-current"]
+            for sp in a.find_all("span"):
+                if sp.has_attr("style"):
+                    sp["style"] = re.sub(r"--framer-text-color:[^;]+", "--framer-text-color:var(--token-m29CqtcFk)", sp["style"])
+        elif href == "/books":
+            a["data-framer-page-link-current"] = "true"
+            for sp in a.find_all("span"):
+                if sp.has_attr("style"):
+                    sp["style"] = re.sub(r"--framer-text-color:[^;]+", "--framer-text-color:var(--token-sOPqJHfMr, #e8501c)", sp["style"])
+
+    sec = soup.select_one('section[data-framer-name="About"]')
+    if sec:
+        top_bar = sec.select_one('[data-framer-name="Top Bar"]')
+        if top_bar:
+            ps = top_bar.find_all("p")
+            if len(ps) >= 2:
+                ps[0].string = "Published Works"
+                ps[1].string = f"03 Books · {AUTHOR_LOCATION}"
+
+        replace_heading_variants(sec, "h1", "Books written by Me.")
+
+        split = sec.select_one("div.framer-1nt4rc")
+        facts = sec.select_one('[data-framer-name="Facts"]')
+        if facts:
+            facts.decompose()
+
+        books_shell = BeautifulSoup(
+            f'<div class="hidm-hub-shell">'
+            f'<p class="hidm-hub-intro">Long before letters lived online, some stories found their permanence in print. Here are the three books I have published—available across Amazon, Flipkart, and Pothi.</p>'
+            f'{render_books_grid_html()}'
+            f'</div>',
+            "html.parser",
+        ).find("div")
+
+        if split and books_shell:
+            split.replace_with(books_shell)
+        elif books_shell:
+            sec.append(books_shell)
+
+    out_dir = OUTPUT_DIR / "books"
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "index.html").write_text(str(soup), encoding="utf-8")
 
@@ -3766,6 +5205,13 @@ def write_seo_files(posts: List[Dict[str, object]]) -> None:
     <xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}/"/>
   </url>""",
         f"""  <url>
+    <loc>{SITE_URL}/books</loc>
+    <lastmod>{latest_date}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}/books"/>
+  </url>""",
+        f"""  <url>
     <loc>{SITE_URL}/en/about</loc>
     <lastmod>{latest_date}</lastmod>
     <changefreq>monthly</changefreq>
@@ -3897,9 +5343,10 @@ def main() -> None:
 
     pinned = next((p for p in posts if p["slug"] == "a-moment-or-life"), posts[0])
 
-    print("[3/4] Generating Home, About, Sign-up, and all 23 Letter pages + SEO files...")
+    print("[3/4] Generating Home, About, Books, Sign-up, and all 23 Letter pages + SEO files...")
     build_home_page(posts, pinned)
     build_about_page(posts, pinned)
+    build_books_page(posts, pinned)
     build_signup_page(posts, pinned)
     build_hub_pages(posts, pinned)
     build_letter_pages(posts, pinned)
