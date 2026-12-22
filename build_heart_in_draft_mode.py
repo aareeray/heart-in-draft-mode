@@ -1154,21 +1154,21 @@ a.framer-nbjh6z:hover .hidm-book-inner {
     --framer-font-size: 16px !important;
     white-space: nowrap !important;
   }
-  main [data-framer-name="Top Bar"] {
+  div[data-framer-name="Top Bar"] {
     flex-wrap: wrap !important;
     justify-content: space-between !important;
     align-items: center !important;
     gap: 8px 14px !important;
     padding: 0 0 12px !important;
   }
-  main [data-framer-name="Top Bar"] [data-framer-name="Meta"] {
+  div[data-framer-name="Top Bar"] [data-framer-name="Meta"] {
     flex-wrap: wrap !important;
     gap: 4px 12px !important;
     width: auto !important;
     max-width: 100% !important;
   }
-  main [data-framer-name="Top Bar"] p,
-  main [data-framer-name="Top Bar"] a {
+  div[data-framer-name="Top Bar"] p,
+  div[data-framer-name="Top Bar"] a {
     font-size: 11px !important;
     letter-spacing: 0.06em !important;
   }
@@ -1182,12 +1182,12 @@ a.framer-nbjh6z:hover .hidm-book-inner {
     padding-top: 8px !important;
     border-top: 1px solid rgba(22, 20, 18, 0.08);
   }
-  main [data-framer-name="Top Bar"] {
+  div[data-framer-name="Top Bar"] {
     flex-direction: column !important;
     align-items: flex-start !important;
     gap: 6px !important;
   }
-  main [data-framer-name="Top Bar"] [data-framer-name="Meta"] {
+  div[data-framer-name="Top Bar"] [data-framer-name="Meta"] {
     width: 100% !important;
     justify-content: space-between !important;
   }
